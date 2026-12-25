@@ -626,7 +626,7 @@
   .src-synced { background: #ede9fe; color: #5b21b6; }
   .src-builtin { background: #e0f2fe; color: #075985; }
   .src-user { background: #fef3c7; color: #92400e; }
-  .act-keep { color: var(--green); font-weight: 700; }
+  .act-keep { color: var(--green); font-weight: 700; white-space: nowrap; }
   .act-cut { color: var(--red); font-weight: 700; }
   .act-eval { color: var(--amber); font-weight: 700; }
 
@@ -805,7 +805,7 @@
           <tr>
             <th>施工項目</th>
             <th>實測 Before → After</th>
-            <th>狀態</th>
+            <th style="min-width:96px;">狀態</th>
           </tr>
         </thead>
         <tbody>
