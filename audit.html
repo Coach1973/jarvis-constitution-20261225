@@ -130,11 +130,12 @@
     text-align: center;
   }
   .kpi-num {
-    font-size: 40px;
+    font-size: clamp(28px, 3.6vw, 40px);
     font-weight: 900;
     line-height: 1.1;
     color: var(--navy);
     margin-bottom: 6px;
+    white-space: nowrap;
   }
   .kpi-num.accent-red { color: var(--red); }
   .kpi-num.accent-green { color: var(--green); }
@@ -510,8 +511,8 @@
   </section>
 
   <!-- Section 3: All 12 Mines -->
-  <section class="reveal">
-    <h2 class="sec-title"><span class="bar"></span>三、12 顆隱藏地雷逐顆拆彈總覽（全部已修復並實測）</h2>
+  <section>
+    <h2 class="sec-title reveal"><span class="bar"></span>三、12 顆隱藏地雷逐顆拆彈總覽（全部已修復並實測）</h2>
     <div class="filter-bar" role="tablist" aria-label="篩選地雷分類">
       <button class="filter-btn active" data-filter="all">全部 12 顆地雷</button>
       <button class="filter-btn" data-filter="critical">🔴 高危正面矛盾（6 顆）</button>
@@ -761,7 +762,7 @@
     });
   });
 
-  // Effect 4: Reveal on scroll
+  // Effect 4: Reveal on scroll (threshold 0 + fallback so tall mobile sections never stay invisible)
   const reveals = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
@@ -771,8 +772,9 @@
           io.unobserve(e.target);
         }
       });
-    }, { threshold: 0.08 });
+    }, { threshold: 0, rootMargin: '0px 0px 100px 0px' });
     reveals.forEach(el => io.observe(el));
+    setTimeout(() => reveals.forEach(el => el.classList.add('visible')), 1800);
   } else {
     reveals.forEach(el => el.classList.add('visible'));
   }
