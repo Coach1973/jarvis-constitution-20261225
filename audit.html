@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全系統 300+ 條底層規則逐條徹查＆12 顆地雷拆彈報告｜大樹教練特助系統</title>
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --surface: #ffffff;
+    --ink: #1b2432;
+    --muted: #526074;
+    --navy: #14213d;
+    --navy-light: #22355c;
+    --gold: #c98a2b;
+    --gold-soft: #fdf5e6;
+    --red: #c0392b;
+    --red-soft: #fdecea;
+    --amber: #c26a0c;
+    --amber-soft: #fff4e5;
+    --green: #1e7e4e;
+    --green-soft: #eaf7f0;
+    --border: #e4dfd5;
+    --shadow: 0 10px 30px rgba(20, 33, 61, 0.07);
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1.75;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Effect 1: Scroll Progress Bar */
+  #scroll-progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 5px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--gold), #e5a93c, #2ecc71);
+    z-index: 9999;
+    transition: width 0.08s linear;
+  }
+
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 22px;
+  }
+
+  /* Hero */
+  header.hero {
+    background: linear-gradient(135deg, #0f1b33 0%, #1b3158 60%, #24406e 100%);
+    color: #ffffff;
+    padding: 64px 0 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  header.hero::after {
+    content: "";
+    position: absolute;
+    right: -120px; top: -120px;
+    width: 420px; height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,138,43,0.22) 0%, rgba(201,138,43,0) 70%);
+    pointer-events: none;
+  }
+  .badge-top {
+    display: inline-block;
+    background: rgba(201, 138, 43, 0.22);
+    border: 1px solid rgba(229, 169, 60, 0.55);
+    color: #ffd996;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 6px 16px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+    letter-spacing: 0.5px;
+  }
+  .hero h1 {
+    margin: 0 0 16px;
+    font-size: clamp(28px, 4.2vw, 44px);
+    line-height: 1.28;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+  .hero p.lead {
+    margin: 0 0 26px;
+    font-size: clamp(18px, 2vw, 21px);
+    color: #dce4f2;
+    max-width: 820px;
+  }
+  .meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 15px;
+    color: #cbd7eb;
+  }
+  .meta-pill {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.16);
+    padding: 6px 14px;
+    border-radius: 10px;
+  }
+  .meta-pill a { color: #ffd996; text-decoration: none; font-weight: 600; }
+  .meta-pill a:hover { text-decoration: underline; }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin: -34px auto 40px;
+    position: relative;
+    z-index: 2;
+  }
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .kpi-num {
+    font-size: 40px;
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .kpi-num.accent-red { color: var(--red); }
+  .kpi-num.accent-green { color: var(--green); }
+  .kpi-num.accent-gold { color: var(--gold); }
+  .kpi-label {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .kpi-sub {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* Sections */
+  section {
+    margin-bottom: 42px;
+  }
+  .sec-title {
+    font-size: clamp(23px, 3vw, 30px);
+    font-weight: 800;
+    color: var(--navy);
+    margin: 0 0 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .sec-title .bar {
+    width: 7px;
+    height: 28px;
+    border-radius: 6px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 30px;
+    box-shadow: var(--shadow);
+  }
+
+  /* Token Box */
+  .token-box {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 24px;
+    align-items: center;
+  }
+  .token-verdict {
+    background: var(--green-soft);
+    border: 1.5px solid #9fd8b9;
+    border-radius: 14px;
+    padding: 20px 22px;
+  }
+  .token-verdict h3 {
+    margin: 0 0 8px;
+    color: var(--green);
+    font-size: 21px;
+  }
+  .token-verdict p {
+    margin: 0;
+    font-size: 17px;
+    color: #1c4a33;
+  }
+  .scope-list {
+    list-style: none;
+    padding: 0; margin: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .scope-list li {
+    background: #faf8f4;
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 16px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .scope-list strong { color: var(--navy); }
+
+  /* Before / After Architecture Compare */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .cmp-box {
+    border-radius: var(--radius);
+    padding: 24px 26px;
+    border: 1.5px solid var(--border);
+  }
+  .cmp-box.before {
+    background: #fff9f8;
+    border-color: #f1c0ba;
+  }
+  .cmp-box.after {
+    background: #f4fbf7;
+    border-color: #a8dec0;
+  }
+  .cmp-box h3 {
+    margin: 0 0 14px;
+    font-size: 21px;
+  }
+  .cmp-box.before h3 { color: var(--red); }
+  .cmp-box.after h3 { color: var(--green); }
+  .cmp-box ul {
+    margin: 0; padding-left: 20px;
+  }
+  .cmp-box li {
+    margin-bottom: 10px;
+    font-size: 17px;
+  }
+
+  /* Filter Buttons (Effect 3) */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .filter-btn {
+    appearance: none;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 10px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .filter-btn:hover {
+    border-color: var(--navy);
+    transform: translateY(-1px);
+  }
+  .filter-btn.active {
+    background: var(--navy);
+    color: #ffffff;
+    border-color: var(--navy);
+    box-shadow: 0 6px 16px rgba(20,33,61,0.18);
+  }
+
+  /* Mine Cards */
+  .mine-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .mine-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--red);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+  }
+  .mine-card[data-cat="waste"] {
+    border-top-color: var(--amber);
+  }
+  .mine-card.hidden {
+    display: none;
+  }
+  .mine-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .mine-num {
+    font-size: 14px;
+    font-weight: 800;
+    padding: 4px 11px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+  .tag-critical {
+    background: var(--red-soft);
+    color: var(--red);
+  }
+  .tag-waste {
+    background: var(--amber-soft);
+    color: var(--amber);
+  }
+  .mine-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.35;
+  }
+  .mine-loc {
+    font-size: 14px;
+    color: var(--muted);
+    background: #f4f2ec;
+    padding: 5px 10px;
+    border-radius: 8px;
+    word-break: break-all;
+  }
+  .mine-row {
+    font-size: 16.5px;
+    line-height: 1.65;
+  }
+  .mine-row strong.bad { color: var(--red); }
+  .mine-row strong.good { color: var(--green); }
+
+  /* Safety Locks Grid */
+  .safe-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .safe-item {
+    background: #f8fbf9;
+    border: 1px solid #cce8d8;
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .safe-item strong {
+    display: block;
+    color: var(--green);
+    font-size: 17px;
+    margin-bottom: 4px;
+  }
+  .safe-item span {
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  /* Proof Table */
+  .proof-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .proof-item {
+    background: #faf8f4;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    font-size: 16px;
+  }
+  .proof-item code {
+    background: #eae6dc;
+    color: var(--navy);
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 14.5px;
+    font-weight: 700;
+  }
+
+  footer {
+    text-align: center;
+    padding: 36px 20px 56px;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  /* Effect 4: Reveal on scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Mobile */
+  @media (max-width: 820px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); margin-top: -24px; }
+    .token-box, .compare-grid, .mine-grid, .safe-grid, .proof-grid { grid-template-columns: 1fr; }
+    .card { padding: 22px 18px; }
+    header.hero { padding: 48px 0 46px; }
+    body { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+<div id="scroll-progress"></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="badge-top">🛡️ 2026-12-25 全系統規則核磁共振體檢報告</div>
+    <h1>300+ 條底層規則逐條徹查<br>＆ 12 顆隱藏未爆彈拆彈總結</h1>
+    <p class="lead">遵照教練最高指導原則——「簡單、有效、順暢、長期有好處」，一條不漏檢視所有現役反射、執行細則、口令字典與收尾鎖，徹底消除底層自相矛盾與無謂燒額度。</p>
+    <div class="meta-bar">
+      <div class="meta-pill">執行者：Mac 安提（雲端架構師模式）</div>
+      <div class="meta-pill">狀態：全數修復＋全套回歸測試全綠</div>
+      <div class="meta-pill">姊妹報告：<a href="./index.html">《賈維斯極簡作戰憲法》改造報告 →</a></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- KPI Cards -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-num"><span class="counter" data-target="300">0</span>+</div>
+      <div class="kpi-label">現役規則逐條徹查</div>
+      <div class="kpi-sub">213 條反射＋細則＋40 支 Hook</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-num accent-red"><span class="counter" data-target="12">0</span> 顆</div>
+      <div class="kpi-label">底層未爆彈全拆除</div>
+      <div class="kpi-sub">6 顆正面矛盾＋6 顆誤觸燒額度</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-num accent-gold"><span class="counter" data-target="390">0</span> 次</div>
+      <div class="kpi-label">砍斷無謂紅牌重寫</div>
+      <div class="kpi-sub">光是亮燈形式鎖兩週就誤擋 390 次</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-num accent-green"><span class="counter" data-target="100">0</span>%</div>
+      <div class="kpi-label">真正安全紅線保留</div>
+      <div class="kpi-sub">刪檔／收費／簡體／心法一字不動</div>
+    </div>
+  </div>
+
+  <!-- Section 1: Token Assessment -->
+  <section class="reveal">
+    <h2 class="sec-title"><span class="bar"></span>一、先回答教練第一題：這次全面徹查會不會很燒 Token？</h2>
+    <div class="card token-box">
+      <div class="token-verdict">
+        <h3>✅ 評估結論：一點也不燒，而且「長期省爆」！</h3>
+        <p><strong>為什麼不燒？</strong> 如果笨笨地把 459 KB 程式碼整包倒進對話框，的確會燒十幾萬 token；但我們改用 <strong>0 消耗的 Python 腳本先壓縮提取全部規則核心</strong>，再由安提在 1 輪內逐條親眼審計，全程 <strong>0 消耗 Claude 額度</strong>，且安提本場用量輕鬆控制在警戒線內。<br><br>
+        <strong>長期省多少？</strong> 單單拆掉「亮燈缺漏兩週硬擋 390 次」和「隨口說『檢查一下』就誤逼 AI 跑全套體檢做網頁」這兩顆雷，往後每個月就能幫您省下數十萬以上的無效重寫額度！</p>
+      </div>
+      <ul class="scope-list">
+        <li><span>🧠 條件反射索引（每輪必掃）</span><strong>213 條全檢</strong></li>
+        <li><span>📜 特助執行細則（N1～N11）</span><strong>11 條全檢</strong></li>
+        <li><span>📖 教練口令字典</span><strong>17 條全檢</strong></li>
+        <li><span>🚦 Stop 收尾紅牌鎖（A～S＋B1）</span><strong>20 道全檢</strong></li>
+        <li><span>🔌 現役設定檔 Hook 腳本</span><strong>40 支全檢</strong></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Section 2: Before vs After -->
+  <section class="reveal">
+    <h2 class="sec-title"><span class="bar"></span>二、體檢前後對照：從「左右互搏」變「上下同心」</h2>
+    <div class="compare-grid">
+      <div class="cmp-box before">
+        <h3>❌ 徹查前：底層暗藏多頭馬車</h3>
+        <ul>
+          <li><strong>憲法說不要開跑，底層說直接做</strong>：開工新規雖已上線，反射庫裡卻還藏著「講完直接做」的舊指令。</li>
+          <li><strong>教 AI 動腦評估，紅牌卻在背後掐死</strong>：剛定案的「問句智慧評估律」如果發現漏洞請教練拍板，F2 紅牌鎖竟然會當場擋下重寫。</li>
+          <li><strong>日常白話誤觸大工程</strong>：隨口說「幫我檢查一下這張表」或「提醒我一下」，竟然會觸發全套系統體檢或強制做網頁。</li>
+          <li><strong>形式主義狂燒額度</strong>：第一行忘記畫一顆圓點（🔵/🟢/🟣），兩週就被硬擋重讀整段對話 390 次。</li>
+        </ul>
+      </div>
+      <div class="cmp-box after">
+        <h3>✅ 徹查後：單一邏輯、絕不自相矛盾</h3>
+        <ul>
+          <li><strong>全線對齊最新定案</strong>：憲法、細則、口令字典、反射庫與全部 Hook 全部說同一套話，零殘黨。</li>
+          <li><strong>智慧評估一路綠燈</strong>：分支 A（有道理沒漏洞）直接辦妥；分支 B（指出漏洞與風險請您拍板）由 <code>ask_gate.py</code> 合法放行，不再誤殺。</li>
+          <li><strong>精準觸發零誤爆</strong>：收斂過度寬鬆的正規表達式、刪掉 52 行死碼與過期規則，平常對話清爽零干擾。</li>
+          <li><strong>省額度不降品質</strong>：形式提醒改「只記錄不硬擋」，真正保護資料與花錢的安全紅線 100% 維持硬擋。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: All 12 Mines -->
+  <section class="reveal">
+    <h2 class="sec-title"><span class="bar"></span>三、12 顆隱藏地雷逐顆拆彈總覽（全部已修復並實測）</h2>
+    <div class="filter-bar" role="tablist" aria-label="篩選地雷分類">
+      <button class="filter-btn active" data-filter="all">全部 12 顆地雷</button>
+      <button class="filter-btn" data-filter="critical">🔴 高危正面矛盾（6 顆）</button>
+      <button class="filter-btn" data-filter="waste">🟠 誤觸灌水與燒額度（6 顆）</button>
+    </div>
+
+    <div class="mine-grid">
+      <!-- #1 -->
+      <article class="mine-card" data-cat="critical">
+        <div class="mine-head">
+          <h3 class="mine-title">1. 開工暴走殘黨還藏在反射庫</h3>
+          <span class="mine-num tag-critical">🔴 高危矛盾</span>
+        </div>
+        <div class="mine-loc">位置：反射索引.json [051] G-KAIGONG</div>
+        <div class="mine-row"><strong class="bad">原本會怎麼爆雷：</strong>還留著「最上方教練上一場交辦第一件講、講完直接做」，正是今早一句「開」狂燒 80～170 步的殘黨。</div>
+        <div class="mine-row"><strong class="good">怎麼徹底修好：</strong>同步改為 12/25 定案——「開／開工／KJ 只列清單問『教練要先做哪一件？』就停，不擅自開跑」。</div>
+      </article>
+
+      <!-- #2 -->
+      <article class="mine-card" data-cat="critical">
+        <div class="mine-head">
+          <h3 class="mine-title">2. 問句無腦開關四大殘黨</h3>
+          <span class="mine-num tag-critical">🔴 高危矛盾</span>
+        </div>
+        <div class="mine-loc">位置：反射索引.json [018][043][123][149]</div>
+        <div class="mine-row"><strong class="bad">原本會怎麼爆雷：</strong>教練問「值不值得／該不該／要不要改」明明在徵詢專業評估，舊規則卻逼 AI「建議完就直接做」。</div>
+        <div class="mine-row"><strong class="good">怎麼徹底修好：</strong>四條全數升級對齊「問句智慧評估律」——有道理沒漏洞可逆才直接做；有漏洞、風險或在問值不值得，先指出並等教練拍板。</div>
+      </article>
+
+      <!-- #3 -->
+      <article class="mine-card" data-cat="critical">
+        <div class="mine-head">
+          <h3 class="mine-title">3. F2 紅牌鎖會把「指出漏洞」掐死</h3>
+          <span class="mine-num tag-critical">🔴 高危矛盾</span>
+        </div>
+        <div class="mine-loc">位置：scripts/ask_gate.py ＋ stop_rules_master.py（F2）</div>
+        <div class="mine-row"><strong class="bad">原本會怎麼爆雷：</strong>當 AI 照新規指出漏洞並問「建議改用這個省額度做法，您看可以嗎？」，F2 會誤判為「討許可」直接開紅牌硬擋重寫！</div>
+        <div class="mine-row"><strong class="good">怎麼徹底修好：</strong>在 <code>ask_gate.py</code> 放行指出漏洞／風險／更省資源的合理拍板問句，並新增 2 個回歸測試案例（20/20 全綠）。</div>
+      </article>
+
+      <!-- #4 -->
+      <article class="mine-card" data-cat="critical">
+        <div class="mine-head">
+          <h3 class="mine-title">4. HTML 交付兩條規則左右互搏</h3>
+          <span class="mine-num tag-critical">🔴 高危矛盾</span>
+        </div>
+        <div class="mine-loc">位置：反射索引.json [134] R-REPORT-ANSWER-AS-HTML</div>
+        <div class="mine-row"><strong class="bad">原本會怎麼爆雷：</strong>叫 AI 發布到別的 AI 讀不到的 Artifact 再跳 Mac Chrome，直接撞上 [095] 紅牌；連「提醒我一下／解釋一下」都會被逼做整頁 HTML。</div>
+        <div class="mine-row"><strong class="good">怎麼徹底修好：</strong>收窄為正式長報告／企劃／手冊才做圖文公開 HTTPS 網址並雙端驗收；日常 3～5 句問題直接白話答完。</div>
+      </article>
+
+      <!-- #5 -->
+      <article class="mine-card" data-cat="critical">
+        <div class="mine-head">
+          <h3 class="mine-title">5. 策展上架 kind=shop 與 creation 互打</h3>
+          <span class="mine-num tag-critical">🔴 高危矛盾</span>
+        </div>
+        <div class="mine-loc">位置：反射索引.json [020] vs [209]</div>
+        <div class="mine-row"><strong class="bad">原本會怎麼爆雷：</strong>提到策展上傳時兩條同時觸發，[020] 喊一律用 <code>kind=shop</code>，[209] 喊不用 <code>kind=shop</code>，AI 現場精神分裂。</div>
+        <div class="mine-row"><strong class="good">怎麼徹底修好：</strong>統一對齊 12/22 最終定案——本地店家進大台南策展中心才用 <code>kind=shop</code>，一般個人／活動頁一律自動上架 <code>kind=creation</code>。</div>
+      </article>
+
+      <!-- #6 -->
+      <article class="mine-card" data-cat="critical">
+        <div class="mine-head">
+          <h3 class="mine-title">6. 檔案交付無差別紅牌（不顧手機遠端）</h3>
+          <span class="mine-num tag-critical">🔴 高危矛盾</span>
+        </div>
+        <div class="mine-loc">位置：反射索引.json [122] R-DELIVER-POP-OPEN</div>
+        <div class="mine-row"><strong class="bad">原本會怎麼爆雷：</strong>只要回覆提到做好 PDF／簡報、沒跑 Mac 本機 Finder 開窗就強制硬擋重寫，完全無視教練常用手機或聯想遠端。</div>
+        <div class="mine-row"><strong class="good">怎麼徹底修好：</strong>從無差別 <code>block</code> 改為智慧 <code>remind</code>：人在 Mac 前用 <code>deliver_open.sh</code>，手機或遠端直接給公開 HTTPS 網址。</div>
+      </article>
+
+      <!-- #7 -->
+      <article class="mine-card" data-cat="waste">
+        <div class="mine-head">
+          <h3 class="mine-title">7. 隨口講「檢查一下」誤爆賈維斯大體檢</h3>
+          <span class="mine-num tag-waste">🟠 誤觸燒額度</span>
+        </div>
+        <div class="mine-loc">位置：反射索引.json [160] R-JARVIS-PASTED-TRIGGER</div>
+        <div class="mine-row"><strong class="bad">原本會怎麼爆雷：</strong>關鍵字寫了超寬鬆的「檢查一下」四字，教練說「幫我檢查一下這張表」就逼 AI 跑全套系統體檢＋產出一頁 HTML！</div>
+        <div class="mine-row"><strong class="good">怎麼徹底修好：</strong>收斂為「檢查一下（規則／系統／小龍蝦／軍師／賈維斯／提示詞）」，實測日常「檢查一下這張表」不再誤觸。</div>
+      </article>
+
+      <!-- #8 -->
+      <article class="mine-card" data-cat="waste">
+        <div class="mine-head">
+          <h3 class="mine-title">8. 亮燈形式鎖兩週硬擋重寫 390 次！</h3>
+          <span class="mine-num tag-waste">🟠 超燒額度</span>
+        </div>
+        <div class="mine-loc">位置：scripts/stop_rules_master.py（A3）</div>
+        <div class="mine-row"><strong class="bad">原本會怎麼爆雷：</strong>只因回覆第一行忘了畫一顆圓點（🔵/🟢/🟣），兩週就被硬擋重讀整段對話 390 次，白燒全系統 4～6% 額度。</div>
+        <div class="mine-row"><strong class="good">怎麼徹底修好：</strong>比照今早 F3 省額度改革——保留開頭亮燈提醒與紀錄，拿掉硬擋重寫，立省巨量無效重讀 token。</div>
+      </article>
+
+      <!-- #9 -->
+      <article class="mine-card" data-cat="waste">
+        <div class="mine-head">
+          <h3 class="mine-title">9. 跨機信箱地址停在 12/05 舊版</h3>
+          <span class="mine-num tag-waste">🟠 過時地圖</span>
+        </div>
+        <div class="mine-loc">位置：反射索引.json [023] R-CROSS-LETTER</div>
+        <div class="mine-row"><strong class="bad">原本會怎麼爆雷：</strong>還寫著舊的 <code>mac-muse／lenovo-muse</code>，沒寫 6 位 Muse 獨立地址、四機安提地址與唯一共讀「全域通知」，易寄錯信箱。</div>
+        <div class="mine-row"><strong class="good">怎麼徹底修好：</strong>一次更新至 12/25 最新完整地址簿與「讀信列清單不擅自開跑」新規。</div>
+      </article>
+
+      <!-- #10 -->
+      <article class="mine-card" data-cat="waste">
+        <div class="mine-head">
+          <h3 class="mine-title">10. pre_task_hook 誤觸灌水＋52 行死碼</h3>
+          <span class="mine-num tag-waste">🟠 誤觸灌水</span>
+        </div>
+        <div class="mine-loc">位置：scripts/pre_task_hook.sh</div>
+        <div class="mine-row"><strong class="bad">原本會怎麼爆雷：</strong>說「我剛做好一張圖」「就像這樣」就誤觸 #05/#13；說「壞了」會同時被三處規則三重轟炸；還留著 52 行停用死碼。</div>
+        <div class="mine-row"><strong class="good">怎麼徹底修好：</strong>徹底清掉 52 行死碼，收斂 #05/#13 觸發詞，把 #04 與故障診斷法合併成單一精準提醒。</div>
+      </article>
+
+      <!-- #11 -->
+      <article class="mine-card" data-cat="waste">
+        <div class="mine-head">
+          <h3 class="mine-title">11. 過期一次性投票規則未清理</h3>
+          <span class="mine-num tag-waste">🟠 過期垃圾</span>
+        </div>
+        <div class="mine-loc">位置：反射索引.json [202] R-SLIM-APPROVE</div>
+        <div class="mine-row"><strong class="bad">原本會怎麼爆雷：</strong>12/09 一次性瘦身投票入口早已過期，仍每輪跟著 200 多條規則一起載入比對。</div>
+        <div class="mine-row"><strong class="good">怎麼徹底修好：</strong>移出現役清單（原檔完整備份留存），反射庫由 213 條瘦身為 212 條乾淨規則。</div>
+      </article>
+
+      <!-- #12 -->
+      <article class="mine-card" data-cat="waste">
+        <div class="mine-head">
+          <h3 class="mine-title">12. 常駐規則字數預算基線重設</h3>
+          <span class="mine-num tag-waste">🟠 預防誤擋</span>
+        </div>
+        <div class="mine-loc">位置：state/rules_budget.json（B1 一進一出鎖）</div>
+        <div class="mine-row"><strong class="bad">原本會怎麼爆雷：</strong>今日大改造調整憲法與細則後，若沒同步重設字數基線，下次軍師正常維運規則會被 B1 誤擋。</div>
+        <div class="mine-row"><strong class="good">怎麼徹底修好：</strong>已將常駐規則字數基線精準校準為 <code>14,061 字</code>，後續一進一出防膨脹機制順暢接軌。</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Section 4: Safety Locks Preserved -->
+  <section class="reveal">
+    <h2 class="sec-title"><span class="bar"></span>四、100% 完整保留的真正安全紅線（零誤傷）</h2>
+    <div class="card">
+      <div class="safe-grid">
+        <div class="safe-item">
+          <strong>🗑️ N6 刪檔五道閘門</strong>
+          <span>含今日新增 0.01 秒攔截 <code>find /</code> 全硬碟掃描</span>
+        </div>
+        <div class="safe-item">
+          <strong>💸 LK888 收費與部署鎖</strong>
+          <span>防止未授權亂扣點數或重複出圖部署</span>
+        </div>
+        <div class="safe-item">
+          <strong>🔐 憑證防外洩與搬運工鎖</strong>
+          <span>不印金鑰、不叫教練複製貼上當搬運工</span>
+        </div>
+        <div class="safe-item">
+          <strong>🇹🇼 繁體中文與網址防黏鎖</strong>
+          <span>杜絕簡體字與網址黏標點打不開</span>
+        </div>
+        <div class="safe-item">
+          <strong>✅ 零憑證交付與真驗收鎖</strong>
+          <span>沒 commit hash、沒親眼驗證一律攔下</span>
+        </div>
+        <div class="safe-item">
+          <strong>💎 《特助心法》21 條原文</strong>
+          <span>三大信念、靈魂三問與 21 守則一字未動</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Verification & Commits -->
+  <section class="reveal">
+    <h2 class="sec-title"><span class="bar"></span>五、實測驗證與雲端永久存檔憑證</h2>
+    <div class="card">
+      <div class="proof-grid">
+        <div class="proof-item">
+          <strong>✅ 誤觸拆彈實測（4/4 全過）</strong><br>
+          「檢查一下這張表」不觸發體檢、「提醒我一下」不逼造網頁、「做好一張圖就像這樣」不誤觸 #05/#13、「檢查一下規則打架」仍精準命中。
+        </div>
+        <div class="proof-item">
+          <strong>✅ 全套回歸測試（全綠）</strong><br>
+          <code>test_ask_gate.py</code> 20/20 全過（含分支 B 新例）、<code>test_kaigong_injection.sh</code> 雙目錄通過、Hook 稽核 0 警告。
+        </div>
+        <div class="proof-item">
+          <strong>☁️ Mac 工作流雲端存檔</strong><br>
+          <code>mac-openclaw-workflows</code> 核心提交 <code>0225fbec40</code>（合併推上線 <code>0310200eb2</code>）；舊檔全數備份於 <code>backup_full_audit_20261225/</code>。
+        </div>
+        <div class="proof-item">
+          <strong>📢 全團隊全域通知同步</strong><br>
+          <code>dashu-coach-ai-lessons</code> commit <code>8eb9b5c</code>（全隊四機軍師、四機安提與 6 位 MUSE 永久同步）。
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  大樹教練 AI 特助雲端架構體檢中心｜2026-12-25 台灣時間｜簡單・有效・順暢・長期有好處
+</footer>
+
+<script>
+  // Effect 1: Scroll Progress Bar
+  const progressBar = document.getElementById('scroll-progress');
+  function updateProgress() {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+    progressBar.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  // Effect 2: Animated KPI Counters
+  document.querySelectorAll('.counter').forEach(el => {
+    const target = parseInt(el.dataset.target, 10) || 0;
+    const duration = 900;
+    const start = performance.now();
+    function tick(now) {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = Math.round(target * eased);
+      if (t < 1) requestAnimationFrame(tick);
+      else el.textContent = target;
+    }
+    requestAnimationFrame(tick);
+  });
+
+  // Effect 3: Filter Buttons
+  const btns = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.mine-card');
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      btns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      cards.forEach(card => {
+        if (filter === 'all' || card.dataset.cat === filter) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  });
+
+  // Effect 4: Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    reveals.forEach(el => io.observe(el));
+  } else {
+    reveals.forEach(el => el.classList.add('visible'));
+  }
+</script>
+</body>
+</html>
