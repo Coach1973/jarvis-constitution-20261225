@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>1225 聖誕特別版《無限遊戲 × 人才軍火庫》完整計畫書｜TAVA AI 整合專用</title>
+<meta name="description" content="大樹教練 1225 聖誕特別版完整計畫書：六幕討論誕生全紀錄、三個網站定位對照、逆思維 10 秒 AI 媒合架構與 TAVA AI 整合執行指南，支援一鍵複製與下載純文字檔。" />
+<style>
+  :root {
+    --bg: #faf8f4;
+    --surface: #ffffff;
+    --ink: #1a2234;
+    --muted: #526077;
+    --navy: #14213d;
+    --navy-deep: #0c1528;
+    --gold: #c8963e;
+    --gold-light: #f5e6c8;
+    --gold-soft: #fdf8ee;
+    --crimson: #9e2a2b;
+    --crimson-soft: #fdf2f2;
+    --emerald: #1b6b50;
+    --emerald-soft: #eef8f4;
+    --border: #e6dfd3;
+    --shadow: 0 10px 30px rgba(20, 33, 61, 0.08);
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.75;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Top Hero */
+  .hero {
+    background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 55%, #1e355e 100%);
+    color: #fff;
+    padding: 48px 20px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 85% 20%, rgba(200, 150, 62, 0.22), transparent 52%),
+                radial-gradient(circle at 12% 85%, rgba(27, 107, 80, 0.22), transparent 45%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1020px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.22);
+    color: #f8ecd5;
+  }
+  .badge.gold {
+    background: rgba(200, 150, 62, 0.25);
+    border-color: rgba(245, 230, 200, 0.55);
+    color: #ffe7b8;
+  }
+  .hero h1 {
+    margin: 0 0 14px;
+    font-size: clamp(26px, 4.4vw, 42px);
+    line-height: 1.28;
+    letter-spacing: 0.01em;
+    font-weight: 800;
+  }
+  .hero-sub {
+    font-size: clamp(16px, 2.2vw, 19px);
+    color: #dbe4f3;
+    max-width: 820px;
+    margin: 0 0 24px;
+  }
+  .quote-pill {
+    display: inline-block;
+    background: rgba(200, 150, 62, 0.16);
+    border-left: 4px solid var(--gold);
+    padding: 12px 18px;
+    border-radius: 0 12px 12px 0;
+    color: #fff6e5;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 28px;
+  }
+
+  /* TAVA AI Action Dock */
+  .action-dock {
+    background: rgba(255, 255, 255, 0.97);
+    color: var(--ink);
+    border-radius: 16px;
+    padding: 20px 22px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+    border: 1px solid rgba(200, 150, 62, 0.35);
+  }
+  .dock-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .dock-title {
+    font-weight: 800;
+    font-size: 16px;
+    color: var(--navy);
+  }
+  .dock-tip {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    font-family: inherit;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary {
+    background: linear-gradient(135deg, #c8963e, #a97822);
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(169, 120, 34, 0.35);
+  }
+  .btn-primary:hover { background: linear-gradient(135deg, #d4a147, #b48228); }
+  .btn-navy {
+    background: var(--navy);
+    color: #fff;
+  }
+  .btn-navy:hover { background: #20335c; }
+  .btn-outline {
+    background: var(--gold-soft);
+    color: #7c5613;
+    border: 1px solid #e0c48e;
+  }
+  .btn-outline:hover { background: #f6e7c7; }
+  .url-strip {
+    margin-top: 12px;
+    padding: 9px 12px;
+    background: #f4f6fa;
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    word-break: break-all;
+  }
+  .url-strip code {
+    color: var(--navy);
+    font-weight: 600;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.5px;
+  }
+
+  /* Sticky Quick Nav */
+  .quick-nav {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(250, 248, 244, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .quick-nav-inner {
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 10px 16px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .quick-nav a {
+    flex: 0 0 auto;
+    text-decoration: none;
+    color: var(--navy);
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid var(--border);
+  }
+  .quick-nav a:hover {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 28px 18px 64px;
+  }
+
+  /* KPI Strip */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 34px;
+  }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 16px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .kpi-num {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1.2;
+  }
+  .kpi-num span { color: var(--gold); }
+  .kpi-label {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+    font-weight: 600;
+  }
+
+  /* Section Styling */
+  section.card-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px 26px;
+    margin-bottom: 26px;
+    box-shadow: var(--shadow);
+  }
+  .sec-eyebrow {
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .sec-title {
+    margin: 0 0 14px;
+    font-size: clamp(20px, 3vw, 26px);
+    color: var(--navy);
+    line-height: 1.35;
+    font-weight: 800;
+  }
+  .sec-lead {
+    margin: 0 0 20px;
+    color: var(--muted);
+    font-size: 15.5px;
+  }
+
+  /* 3 Sites Comparison */
+  .sites-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .site-card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    background: #fcfbf9;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .site-card.featured {
+    background: linear-gradient(180deg, #fffdf8 0%, #fdf5e3 100%);
+    border: 2px solid var(--gold);
+  }
+  .site-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--navy);
+    color: #fff;
+    margin-bottom: 10px;
+  }
+  .site-card.featured .site-tag {
+    background: var(--gold);
+    color: #fff;
+  }
+  .site-card h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+    color: var(--navy);
+  }
+  .site-card p {
+    margin: 0 0 10px;
+    font-size: 14px;
+    color: #364152;
+  }
+  .site-meta {
+    font-size: 13px;
+    color: var(--muted);
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+  }
+  .site-link {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--navy);
+    text-decoration: underline;
+    word-break: break-all;
+  }
+
+  /* Timeline (6 Acts) */
+  .timeline {
+    position: relative;
+    padding-left: 26px;
+    border-left: 3px solid var(--gold-light);
+    margin-left: 8px;
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 22px;
+    padding: 16px 18px;
+    background: #fbfaf7;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+  .tl-item:last-child { margin-bottom: 0; }
+  .tl-item::before {
+    content: "";
+    position: absolute;
+    left: -35px;
+    top: 20px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 2px var(--gold);
+  }
+  .tl-time {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .tl-item h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+    color: var(--navy);
+  }
+  .tl-item p {
+    margin: 0 0 8px;
+    font-size: 14.5px;
+    color: #2f3a4d;
+  }
+  .coach-quote {
+    margin: 10px 0 6px;
+    padding: 10px 14px;
+    background: var(--gold-soft);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 10px 10px 0;
+    font-size: 14px;
+    color: #4a3512;
+  }
+
+  /* Reverse Funnel Visual */
+  .funnel-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 16px 0 22px;
+  }
+  .f-step {
+    background: linear-gradient(180deg, #14213d 0%, #1d3158 100%);
+    color: #fff;
+    border-radius: 14px;
+    padding: 16px 14px;
+    position: relative;
+  }
+  .f-step .num {
+    display: inline-block;
+    background: var(--gold);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .f-step h4 {
+    margin: 0 0 6px;
+    font-size: 15.5px;
+    color: #ffe8bd;
+  }
+  .f-step p {
+    margin: 0;
+    font-size: 13.5px;
+    color: #dbe4f3;
+    line-height: 1.55;
+  }
+
+  /* 8 Blocks Grid */
+  .blocks-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .block-card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    background: #fff;
+  }
+  .block-card.highlight {
+    background: var(--emerald-soft);
+    border-color: #a8d8c6;
+  }
+  .block-num {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--emerald);
+    margin-bottom: 4px;
+  }
+  .block-card h4 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    color: var(--navy);
+  }
+  .block-card ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 14px;
+    color: #334155;
+  }
+  .block-card li { margin-bottom: 4px; }
+
+  /* Redlines & Golden Assets */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .box-keep {
+    background: var(--emerald-soft);
+    border: 1px solid #a6d6c3;
+    border-radius: 14px;
+    padding: 18px;
+  }
+  .box-ban {
+    background: var(--crimson-soft);
+    border: 1px solid #eabcbc;
+    border-radius: 14px;
+    padding: 18px;
+  }
+  .box-keep h3 { margin: 0 0 10px; color: var(--emerald); font-size: 17px; }
+  .box-ban h3 { margin: 0 0 10px; color: var(--crimson); font-size: 17px; }
+  .box-keep ul, .box-ban ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 14.5px;
+  }
+  .box-keep li, .box-ban li { margin-bottom: 6px; }
+
+  /* TAVA AI Checklist */
+  .tava-list {
+    counter-reset: tava;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 12px;
+  }
+  .tava-list li {
+    counter-increment: tava;
+    padding: 14px 16px 14px 52px;
+    background: #f8f9fc;
+    border: 1px solid #dfe5f0;
+    border-radius: 12px;
+    position: relative;
+    font-size: 14.5px;
+  }
+  .tava-list li::before {
+    content: counter(tava);
+    position: absolute;
+    left: 14px;
+    top: 14px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: #fff;
+    font-weight: 800;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Raw Preview */
+  details.raw-box {
+    margin-top: 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #f7f5f0;
+    padding: 12px 16px;
+  }
+  details.raw-box summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 14.5px;
+  }
+  pre.raw-text {
+    margin: 14px 0 0;
+    padding: 16px;
+    background: #111827;
+    color: #e5e7eb;
+    border-radius: 10px;
+    overflow-x: auto;
+    font-size: 12.5px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-height: 460px;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--navy);
+    color: #fff;
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 14.5px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.28);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 99;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13.5px;
+    padding: 20px 16px 40px;
+  }
+
+  @media (max-width: 820px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .sites-grid { grid-template-columns: 1fr; }
+    .funnel-steps { grid-template-columns: repeat(2, 1fr); }
+    .blocks-grid { grid-template-columns: 1fr; }
+    .two-col { grid-template-columns: 1fr; }
+    section.card-section { padding: 20px 16px; }
+  }
+  @media (max-width: 480px) {
+    .funnel-steps { grid-template-columns: 1fr; }
+    .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="badge-row">
+      <span class="badge gold">🎄 1225 聖誕特別版完整計畫書</span>
+      <span class="badge">🤖 TAVA AI 整合專用基準</span>
+      <span class="badge">📅 2026-12-25 立碑定案</span>
+    </div>
+    <h1>《無限遊戲 × 人才軍火庫》<br />1225 聖誕特別版整合計畫書</h1>
+    <p class="hero-sub">
+      完整還原 2026 年 12 月 25 日大樹教練與跨 AI 團隊的六幕深度討論、三個網站的演進分工、逆思維 10 秒 AI 媒合架構，以及給 TAVA AI 的直接整合指南。
+    </p>
+    <div class="quote-pill">
+      總招牌：「市場那麼大，唯有合作拿得下！」｜破題金句：「就算你自認為是小人物，你依然是這個世界的大禮物。」
+    </div>
+
+    <div class="action-dock">
+      <div class="dock-head">
+        <div class="dock-title">🚀 傳給 TAVA AI 讀取（三種方式任選，一秒搞定）</div>
+        <div class="dock-tip">本網頁給教練舒服閱讀，下方檔案給 TAVA AI 完整吞讀</div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="copyPlan()">📋 一鍵複製完整計畫書（直接貼給 TAVA AI）</button>
+        <button class="btn btn-navy" onclick="downloadPlan('txt')">⬇️ 下載純文字檔 (.txt)</button>
+        <button class="btn btn-outline" onclick="downloadPlan('md')">⬇️ 下載結構檔 (.md)</button>
+      </div>
+      <div class="url-strip">
+        <span>🔗 若 TAVA AI 支援讀網址，也可直接貼純文字檔網址：</span>
+        <code id="txtUrl">https://coach1973.github.io/jarvis-constitution-20261225/plan-1225-tava.txt</code>
+        <button class="btn btn-outline" style="padding:5px 10px;font-size:12.5px;" onclick="copyUrl()">複製網址</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="quick-nav">
+  <div class="quick-nav-inner">
+    <a href="#sites">① 三個網站對照</a>
+    <a href="#story">② 六幕討論全紀錄</a>
+    <a href="#redlines">③ 金句與紅線</a>
+    <a href="#blueprint">④ 8 大區塊藍圖</a>
+    <a href="#tava">⑤ 給 TAVA AI 指南</a>
+    <a href="#raw">⑥ 純文字原稿預覽</a>
+  </div>
+</nav>
+
+<main class="container">
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-num">173<span>位</span></div>
+      <div class="kpi-label">真實授權在架顧問夥伴</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-num">477<span>則</span></div>
+      <div class="kpi-label">YouTube 真人實戰見證</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-num">27<span>年</span></div>
+      <div class="kpi-label">零負評・6,000+ 場演講</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-num">10<span>秒</span></div>
+      <div class="kpi-label">2 步驟逆思維出專屬資源圖</div>
+    </div>
+  </div>
+
+  <!-- Section 1: 3 Sites -->
+  <section class="card-section" id="sites">
+    <div class="sec-eyebrow">Part 1 · Three-Site Ecosystem</div>
+    <h2 class="sec-title">三個參考網站的定位與演進（原版全保留，精華合而為一）</h2>
+    <p class="sec-lead">後續教練會將這三個網站內容一併提供給 TAVA AI 參考。三站各有不可替代的資產，整合目標是「取 A 的靈魂、留 B 的肌肉、放大 C 的逆思維破題」。</p>
+    <div class="sites-grid">
+      <div class="site-card">
+        <div>
+          <span class="site-tag">網站 A｜信念頁・思想的家</span>
+          <h3>你有才華，我有資源</h3>
+          <p><strong>強項：</strong>溫度與共鳴最高——點出「被埋沒的實力派」、27 年零負評、三階資源、78 國球場與狀態卡牌。</p>
+          <p><strong>舊版限制：</strong>人數停在舊數字 186 位、說明會日期停在 12/20–12/21、略帶有限思維用詞。</p>
+        </div>
+        <div class="site-meta">
+          上線：2026-12-14（原網址保留不動）
+          <a class="site-link" href="https://event.bymyway.com/curated/talent-resource/" target="_blank" rel="noopener">event.bymyway.com/curated/talent-resource/</a>
+        </div>
+      </div>
+
+      <div class="site-card">
+        <div>
+          <span class="site-tag">網站 B｜原型頁・人才軍火庫</span>
+          <h3>人才資源合作邀請</h3>
+          <p><strong>強項：</strong>互動肌肉感強——真人人才分類瀏覽、AI 媒合、自選夢幻團隊、跨界生態圈與政府補助 5 棒接力。</p>
+          <p><strong>舊版限制：</strong>傳統先講計畫再邀加入較費勁；組隊後需手動複製跳站貼上，流失率高。</p>
+        </div>
+        <div class="site-meta">
+          上線：2026-12-24（原網址保留不動）
+          <a class="site-link" href="https://event.bymyway.com/curated/talent-match/" target="_blank" rel="noopener">event.bymyway.com/curated/talent-match/</a>
+        </div>
+      </div>
+
+      <div class="site-card featured">
+        <div>
+          <span class="site-tag">網站 C｜1225 聖誕合體版</span>
+          <h3>無限遊戲 × 人才軍火庫 1225</h3>
+          <p><strong>重大進化：</strong>保留「軍火庫」犀利定位，整合 VisionStory 首屏片、逆思維 10 秒 2 步出專屬資源圖、《無限遊戲》源頭鏈、兩大護城河與真後端留單。</p>
+          <p><strong>TAVA AI 任務：</strong>吸納三站之長，將視覺美學、星圖震撼感與轉換流暢度推至頂峰！</p>
+        </div>
+        <div class="site-meta">
+          上線：2026-12-25 19:11（聖誕夜首版）
+          <a class="site-link" href="https://event.bymyway.com/curated/talent-match-1225/" target="_blank" rel="noopener">event.bymyway.com/curated/talent-match-1225/</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: 6 Acts Story -->
+  <section class="card-section" id="story">
+    <div class="sec-eyebrow">Part 2 · How We Co-Created This</div>
+    <h2 class="sec-title">我們是怎麼討論、怎麼商量的？（12/25 六幕決策全紀錄）</h2>
+    <p class="sec-lead">這份計畫誕生於 2026 年 12 月 25 日傍晚 17:36 至 19:13，由大樹教練口述 27 年實戰心法，串聯 MUSE（COACH）與安提（mac-antigravity）六輪深度激盪而成。</p>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">第一幕｜17:36 – 17:38（靈感對齊）</div>
+        <h3>《無限遊戲》正是大樹教練 27 年的核心底層邏輯</h3>
+        <p>教練從《有限與無限的遊戲》（James Carse 1986）切入，與 COACH 對齊：「市場那麼大，唯有合作拿得下」骨子裡就是無限遊戲——不以打敗對手為目標，而是邀共玩者把局做大。同時診斷出舊版兩頁人數未對齊（186 vs 173）與過期場次問題。</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">第二幕｜17:51（關鍵糾偏）</div>
+        <h3>砍掉否定句「不打敗任何人」，建立可查證的世界級思想源頭鏈</h3>
+        <div class="coach-quote">教練拍板：「『打敗任何人』本身就是有限思維的邏輯，聽眾記住的是打敗！主線絕不改，就是『市場那麼大，唯有合作拿得下』！」</div>
+        <p>同時定案不寫浮誇句，改以嚴謹可查證的四棒傳承呈現高度：<strong>1986 詹姆斯・卡斯 → 凱文・凱利／史都華・布蘭德 → 2019 賽門・西奈克 → 2026 大樹教練落地實踐</strong>。</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">第三幕｜18:06（護城河覺醒）</div>
+        <h3>「馬斯克火箭發射場」理論 ＋ 借力四大經典比喻（OPE）</h3>
+        <div class="coach-quote">教練原話：「書公開 40 年每個人都知道，為什麼多數人玩不起來？就像馬斯克發射火箭，除了技術還要有發射場！我不怕人家學，因為你在學、但我會進步。」</div>
+        <p>定調 BNI 13 年 78 國「付出者收穫」與 27 年零負評就是現成的發射場；並借力影片四大比喻骨架（下棋 vs 跳舞、失敗是終點 vs 數據點、對手 vs 共玩者、終點詛咒 vs 內部計分牌），換寫成商務合作血肉。</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">第四幕｜18:16 – 18:55（跨 AI 接棒：MUSE → 安提）</div>
+        <h3>挖出別人抄不走的「兩大笨功夫護城河」與誠實授權紅線</h3>
+        <p>COACH 將前四輪原話打包寄給安提接棒深化架構。教練揭露兩大真實護城河：<strong>① 超過 100 小時一對一真人深聊</strong>（自 5 月百人導師計畫起每人深聊 30–60 分鐘才上架）；<strong>② 離會仍留情誼</strong>（離會後依然免費幫夥伴做品牌頁曝光）。並核定實數 <strong>173 位</strong>、堅守<strong>零負評、不搞拉人頭分潤</strong>底線。</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">第五幕｜18:55 – 19:03（最大破局：逆思維反直覺）</div>
+        <h3>從「費勁推銷不到 10 人」翻轉成「10 秒出資源圖，讓對方主動叩門」</h3>
+        <div class="coach-quote">教練原話：「以前先講計畫介紹得好費勁！現在逆思考：先問他專業類別＋純勾選需要什麼資源，一鍵 AI 媒合出一張圖，讓他驚呼這裡有這麼多資源能幫他，主動來問我『教練，我要怎麼加入？』」</div>
+        <p>同步拍板：保留舊版、開立聖誕紀念版 `talent-match-1225`、沿用「顧問師天團／人才軍火庫」、首屏放入 VisionStory 破題片、預約表單直接入庫堵死 60% 跳站流失。</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">第六幕｜19:03 – 19:13（規格交付與閃電上線）</div>
+        <h3>精準規格書交棒 MUSE 落地，並正式立碑《1225 關鍵思維》</h3>
+        <p>安提將全套規格寄交 MUSE（COACH），19:11 聖誕版初版火速上線；團隊將今天所有思想正式存為永久里程碑。接下來交由 <strong>TAVA AI</strong> 整合本計畫書與三個網站，鍛造終極震撼版！</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Golden Assets & Redlines -->
+  <section class="card-section" id="redlines">
+    <div class="sec-eyebrow">Part 3 · Brand Assets &amp; Guardrails</div>
+    <h2 class="sec-title">核心品牌資產與「絕不可踩」的 6 條紅線</h2>
+    <div class="two-col">
+      <div class="box-keep">
+        <h3>✅ 必須原汁原味保留的王牌資產</h3>
+        <ul>
+          <li><strong>總招牌：</strong>「市場那麼大，唯有合作拿得下！」</li>
+          <li><strong>破題金句：</strong>「就算你自認為是小人物，你依然是這個世界的大禮物。」</li>
+          <li><strong>核心主軸與稱謂：</strong>「你有才華，我有資源」×「顧問師天團」×「人才軍火庫」（保留軍火庫犀利感）</li>
+          <li><strong>首屏破題片：</strong>VisionStory 影片（<code>visionstory.ai/s/e8P7QxKMusE</code>）</li>
+          <li><strong>誠實統一數據：</strong>173 位真實授權夥伴、477 則 YouTube 見證、27 年零負評、6,000+ 場演講、100+ 小時真人深聊、12/26–12/30 創始席次深度訪談。</li>
+        </ul>
+      </div>
+      <div class="box-ban">
+        <h3>🚫 TAVA AI 絕對禁止踩踏的 6 條紅線</h3>
+        <ul>
+          <li><strong>禁否定式有限句：</strong>不寫「不打敗任何人」、「打敗對手」。</li>
+          <li><strong>禁誇大無法查證句：</strong>不寫「所有科技大佬都讀過」，一律用可驗證源頭鏈。</li>
+          <li><strong>禁焦慮速成話術：</strong>移除「時間壓縮器」、「1 年速成達標」、「淘汰評選」。</li>
+          <li><strong>零分潤零傳直銷感：</strong>純粹合作與付出者收穫，無聘階、無拉人頭獎金。</li>
+          <li><strong>零假資料零過期場：</strong>只用真實 173 人資料庫，清零 12/20、12/21 舊日期。</li>
+          <li><strong>禁干擾體驗特效：</strong>不用滑鼠跟隨圓圈與大卡 3D 傾斜，嚴禁裁切人臉。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: 8 Blocks Blueprint -->
+  <section class="card-section" id="blueprint">
+    <div class="sec-eyebrow">Part 4 · Website Architecture</div>
+    <h2 class="sec-title">網站要怎麼做出來？「逆思維漏斗」× 8 大區塊藍圖</h2>
+    <p class="sec-lead">徹底翻轉傳統「先講大道理再推銷」的沉悶順序，改採 4 步逆思維轉換節奏：</p>
+
+    <div class="funnel-steps">
+      <div class="f-step">
+        <span class="num">STEP 1</span>
+        <h4>3 秒破題</h4>
+        <p>大招牌＋小人物大禮物金句＋教練 1 分鐘破題片，立刻定調高度。</p>
+      </div>
+      <div class="f-step">
+        <span class="num">STEP 2</span>
+        <h4>10 秒給資源驚艷</h4>
+        <p>填專業＋純勾選 5 大需求 → 一鍵生成專屬真人資源星圖，馬上動心。</p>
+      </div>
+      <div class="f-step">
+        <span class="num">STEP 3</span>
+        <h4>高度＋護城河鎖信</h4>
+        <p>無限遊戲源頭鏈、四大比喻對照、100 小時深聊與離會情誼、477 見證。</p>
+      </div>
+      <div class="f-step">
+        <span class="num">STEP 4</span>
+        <h4>主動叩門收單</h4>
+        <p>自動帶入專業與配對隊友，直連後端 API 預約 12/26–12/30 創始訪談。</p>
+      </div>
+    </div>
+
+    <div class="blocks-grid">
+      <div class="block-card">
+        <div class="block-num">區塊 01｜首屏破題區</div>
+        <h4>招牌主軸 ＋ VisionStory 1 分鐘片</h4>
+        <ul>
+          <li>主標：市場那麼大，唯有合作拿得下</li>
+          <li>副標：你有才華，我有資源 × 173 位人才軍火庫</li>
+          <li>嵌入教練破題影片，一鍵滑至 10 秒試算區</li>
+        </ul>
+      </div>
+
+      <div class="block-card highlight">
+        <div class="block-num">區塊 02｜🔥 全站核心引擎</div>
+        <h4>逆思維 10 秒 2 步一鍵 AI 媒合出圖</h4>
+        <ul>
+          <li><strong>步驟 1：</strong>專業類別輸入＋6 熱門快捷標籤</li>
+          <li><strong>步驟 2：</strong>純勾選 5 大資源（客戶／廠商／夥伴／顧問／執行單位）</li>
+          <li><strong>輸出：</strong>放射星狀／圓桌專屬資源圖（4–6 位真人專家＋互補理由＋品牌頁連結＋換一批）</li>
+          <li><strong>反向收口：</strong>圖下直接接「預約 30 分鐘創始席次訪談」按鈕</li>
+        </ul>
+      </div>
+
+      <div class="block-card">
+        <div class="block-num">區塊 03｜自由探索肌肉</div>
+        <h4>173 位人才軍火庫 × 自組夢幻團隊</h4>
+        <ul>
+          <li>行業分類篩選與關鍵字搜尋</li>
+          <li>手動勾選欣賞對象、即時計算團隊專業互補度</li>
+          <li>每人皆連至真實個人品牌介紹頁</li>
+        </ul>
+      </div>
+
+      <div class="block-card">
+        <div class="block-num">區塊 04｜世界級思想高度</div>
+        <h4>《無限遊戲》源頭鏈 × 火箭發射場</h4>
+        <ul>
+          <li>1986 卡斯 → 凱文・凱利／布蘭德 → 2019 西奈克 → 2026 大樹教練</li>
+          <li>馬斯克火箭發射場比喻：BNI 13 年 78 國基礎設施＋「不怕人家學」格局</li>
+        </ul>
+      </div>
+
+      <div class="block-card">
+        <div class="block-num">區塊 05｜3 秒看懂差別</div>
+        <h4>四大無限遊戲互動對照卡</h4>
+        <ul>
+          <li>下棋 vs 跳舞（零和算計 ↔ 彼此成就節奏）</li>
+          <li>失敗是終點 vs 數據點（孤身退場 ↔ 團隊快速迭代）</li>
+          <li>對手 vs 共玩者（搶餅 ↔ 專業不同顧客相同）</li>
+          <li>終點詛咒 vs 內部計分牌（只看眼前 ↔ 長期複利）</li>
+        </ul>
+      </div>
+
+      <div class="block-card">
+        <div class="block-num">區塊 06｜不可複製的信任</div>
+        <h4>別人抄不走的兩大真實護城河</h4>
+        <ul>
+          <li><strong>超過 100 小時真人深聊：</strong>每人 30–60 分鐘一對一確認理念才上架</li>
+          <li><strong>離會仍留情誼：</strong>離開分會仍免費做品牌頁曝光，真無限賽局實證</li>
+        </ul>
+      </div>
+
+      <div class="block-card">
+        <div class="block-num">區塊 07｜實戰變現與佐證</div>
+        <h4>生態圈 × 三階資源 × 補助 × 477 見證</h4>
+        <ul>
+          <li>青椒肉絲炒飯比喻（跨界組隊賣高價）與汪洋大海小蝦米變大鯨魚</li>
+          <li>政府補助 400–1000 億 5 棒接力（保留務實不保證聲明）</li>
+          <li>477 則 YouTube 真人見證牆</li>
+        </ul>
+      </div>
+
+      <div class="block-card">
+        <div class="block-num">區塊 08｜精準篩選與收口</div>
+        <h4>我們只找四種人 ＋ 直連後端預約表單</h4>
+        <ul>
+          <li>四種人雙向篩選（上進、壯大事業、善用團隊、重長期口碑）</li>
+          <li>自動夾帶專業、勾選需求、AI 媒合名單入庫（<code>talent-match-1225</code>）</li>
+          <li>送出後再附一鍵複製組局簡報＋加 LINE，徹底堵死流失</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: TAVA AI Guide -->
+  <section class="card-section" id="tava">
+    <div class="sec-eyebrow">Part 5 · Action Brief for TAVA AI</div>
+    <h2 class="sec-title">給 TAVA AI 的 6 點整合執行指南</h2>
+    <p class="sec-lead">當教練把三個網站內容一併交給 TAVA AI 時，這 6 條就是最精準的整合指揮棒：</p>
+    <ol class="tava-list">
+      <li><strong>融合減法，拒絕硬拼貼</strong>：以「8 大區塊逆思維漏斗」為唯一骨架，吸收 <code>talent-resource</code> 的溫度、<code>talent-match</code> 的肌肉、<code>talent-match-1225</code> 的靈魂，絕不重複堆疊同質段落。</li>
+      <li><strong>把「10 秒專屬資源星圖」做成最驚艷亮點</strong>：讓訪客輸入專業＋勾選需求後，畫面即時展開「自己居於中央、4–6 位真實專家環繞連線」的高質感視覺卡片，手機上也要清晰好讀、讓人想截圖分享。</li>
+      <li><strong>100% 接軌真實 173 位專家資料庫</strong>：不編造虛擬名單，完整保留真人頭像、專長標籤與個人品牌頁連結，以及 477 則真實見證。</li>
+      <li><strong>交付前逐條過紅線自檢</strong>：確認招牌句零改動、零否定句、零過期場次、零分潤話術、零誇大不可查證語句、人臉零裁切。</li>
+      <li><strong>表單與互動零斷層</strong>：訪客在區塊 2 與區塊 3 互動產出的專業、需求與隊友清單，點擊預約時自動帶入表單備註，保留 <code>data-works-form</code> / <code>talent-match-1225</code> 後端 API 介面。</li>
+      <li><strong>手機優先（Mobile-First）雙端極致體驗</strong>：台灣商務邀約超過 70% 從 LINE 手機開啟，務必把手機閱讀節奏、按鈕觸控與資源圖排版做到無懈可擊。</li>
+    </ol>
+  </section>
+
+  <!-- Section 6: Raw Text Preview & Bottom Export -->
+  <section class="card-section" id="raw">
+    <div class="sec-eyebrow">Part 6 · Direct Export for TAVA AI</div>
+    <h2 class="sec-title">準備好了！直接把計畫書交給 TAVA AI</h2>
+    <p class="sec-lead">下方按鈕匯出的純文字檔，與本頁內容 100% 同步，專為大型語言模型解析優化（結構清晰、層級明確、零多餘 HTML 雜訊）。</p>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="copyPlan()">📋 一鍵複製完整計畫書全文</button>
+      <button class="btn btn-navy" onclick="downloadPlan('txt')">⬇️ 下載 plan-1225-tava.txt</button>
+      <button class="btn btn-outline" onclick="downloadPlan('md')">⬇️ 下載 plan-1225-tava.md</button>
+    </div>
+
+    <details class="raw-box">
+      <summary>👁️ 展開預覽給 TAVA AI 讀取的純文字原稿（與下載檔 100% 一致）</summary>
+      <pre class="raw-text"># 1225 聖誕特別版《無限遊戲 × 人才軍火庫》完整網站整合計畫書（TAVA AI 專用參考文件）
+
+- **文件用途**：提供給 TAVA AI 作為頂層企劃書、決策脈絡與整合開發基準；後續將搭配三個現有網站內容共同參考，整合成更具視覺衝擊力、流暢度與轉化率的終極版本。
+- **專案代號**：`talent-match-1225`（聖誕紀念版／1225 關鍵思維里程碑）
+- **立碑與定案日期**：2026 年 12 月 25 日（聖誕節）
+- **發起與總設計師**：大樹教練（27 年零負評培訓顧問、6,000+ 場演講、13 年 BNI 資歷、54 歲實戰落地者）
+- **協作起草記錄**：大樹教練口述原典 × 安提（mac-antigravity 雲端架構師）× MUSE（COACH 視覺與前端設計）
+
+---
+
+## 一、專案緣起與戰略目標（為什麼做 1225 聖誕特別版？）
+
+1. **當務之急（5 天衝刺目標）**：
+   - 2026 年 12 月 26 日至 12 月 30 日期間，大樹教練要展開大量高效率邀約與 30 分鐘深度訪談，目標在 5 天內組建全新的**「線上 AI 商務分會」與跨界合作團隊**。
+   - 需要一個**「一進門就破題、10 秒就讓人驚艷、自動把對的人篩出來、讓對方主動敲門想加入」**的旗艦級入口網站。
+2. **長遠戰略（「1225 關鍵思維」雙引擎無限遊戲）**：
+   - **右手（本網站核心）**：《你有才華，我有資源》×《人才軍火庫》×《無限遊戲》——集結 173 位真實授權的各領域專家（顧問師天團），讓單打獨鬥的實力派一秒看見身邊的跨界隊友與大案資源，組隊拿下原本個人拿不下的市場與政府補助。
+   - **左手（相輔相成的學習引擎）**：《頂級特助 AI》純學習實戰營——幫各行各業實力派用 AI 武裝自己、打造個人品牌頁、放大 10 倍產出；學得好的夥伴自然升級進入右手「人才軍火庫」組隊接案。
+   - **核心信念**：貌似兩件事，核心是同一顆心臟——**真誠、善良、忍讓；不搞拉人頭分潤，只做純粹學習與純粹合作；守護 27 年零負評羽毛。**
+
+---
+
+## 二、三個參考網站的完整定位與演進對照（供 TAVA AI 整合參考）
+
+後續教練會將以下三個現有網站的內容一併提供給 TAVA AI 參考。請先掌握三站各自扮演的角色與演進脈絡：
+
+| 項目 | 網站 A（信念頁・思想的家） | 網站 B（原型頁・人才軍火庫） | 網站 C（1225 聖誕合體版） |
+| :--- | :--- | :--- | :--- |
+| **網址** | `https://event.bymyway.com/curated/talent-resource/` | `https://event.bymyway.com/curated/talent-match/` | `https://event.bymyway.com/curated/talent-match-1225/` |
+| **原標題** | 你有才華，我有資源｜大樹教練 線上 AI 商務團隊招募計畫 | 人才資源合作邀請｜市場這麼大，唯有合作拿得下 | 人才軍火庫合作邀請・聖誕1225特別版｜市場那麼大，唯有合作拿得下 |
+| **上線日期** | 2026-12-14 | 2026-12-24 | 2026-12-25 19:11 |
+| **核心優勢（應吸收保留）** | 信念溫度極高；清楚講透「被埋沒的實力派」、27 年零負評、三階資源、78 國球場、狀態卡牌共鳴、500+ 真實見證。 | 互動肌肉感強；173 位真人人才庫分類瀏覽、AI 媒合、自選組夢幻團隊、生態圈合作概念、政府補助 5 棒接力、我們只找四種人。 | 首次將 A 的靈魂＋B 的肌肉＋《無限遊戲》思想高度打通；首屏加入 VisionStory 破題片與「逆思維 10 秒 2 步一鍵 AI 媒合出資源圖」；新增兩大護城河與直接送單 API。 |
+| **原版痛點（整合時須根治）** | ① 仍寫舊數字 186 位（與實數對不齊）；② 說明會場次停在 12/20、12/21 已過期；③ 少數用詞略帶有限遊戲色彩（如時間壓縮器、1 年達標）。 | ① 傳統由上而下「先講計畫再邀加入」，轉化吃力；② 靜態組隊後要訪客手動複製文字、跳別站貼上，造成嚴重流失；③ 缺《無限遊戲》頂層思想高度。 | 首版趕在聖誕夜 24:00 前搶先上線，功能與文案已齊備，但仍期待透過 TAVA AI 重新整合三站精華，把視覺美學、互動資源圖震撼感、敘事節奏與轉換流暢度推升至世界級水準。 |
+
+**鐵律提醒**：網站 A（`talent-resource`）與網站 B（`talent-match`）原網址務必永久保留不覆蓋；所有升級整合以 `1225` 聖誕特別版（或教練指定的新整合版）為基準推進。
+
+---
+
+## 三、我們是怎麼討論、怎麼商量的？（2026-12-25 六幕決策還原）
+
+這份網站計畫不是憑空套模板生出來的，而是 2026 年 12 月 25 日傍晚 17:36 至 19:13，大樹教練親自口述 27 年實戰智慧，與 MUSE（COACH）及安提（mac-antigravity）進行六輪跨 AI 深度激盪、逐字打磨定案的結晶：
+
+### 第一幕（17:36–17:38）｜《無限遊戲》靈感對齊
+- **起因**：教練從 FB Reel《有限與無限的遊戲》（源頭為 James P. Carse 1986 年經典著作）切入，發現所有頂尖企業家與科技領袖都讀過這本書，也與自己 27 年的核心信念完全共振。
+- **教練原話精華**：
+  &gt; 「人生本來就是一場無限遊戲。我做這個網站，我的整體思路就是為了無限遊戲——我們不是要來競爭，我們是來合作的。『市場那麼大，唯有合作拿得下』這句話已經證明了我完全符合無限遊戲的精神。」
+- **討論定調**：教練要求集合行銷學、市場學、心理學、團隊組建、領導力與影響力大師的最高智慧，把《無限遊戲》的思想注入「你有才華，我有資源」與「人才軍火庫」兩大脈絡。
+- **AI 診斷回饋**：指出教練的機制骨子裡本就是無限遊戲（第一步問「欣賞誰」、深度專訪不淘汰、建立長期信任網），但舊頁文案仍殘留「有限遊戲外殼」（如 1 年達標、時間壓縮器），容易吸引只想撈一票的有限玩家進來產生內耗；同時點出兩站人數（186 vs 173）與過期日期（12/20、12/21）必須誠實對齊。
+
+### 第二幕（17:51）｜行銷心理學關鍵糾偏：砍掉否定句、建立「思想源頭鏈」
+- **衝突與修正**：AI 初稿曾提議主標改為「我們不打敗任何人，我們邀請更多人一起玩」。教練一眼識破行銷學上的破綻，當場否決！
+- **教練原話精華**：
+  &gt; 「在行銷學上，『打敗任何人』本身就是有限思維的邏輯，我不想用。主線還是那句話：『市場那麼大，唯有合作拿得下。』這才是最棒、最響亮的招牌！」
+  &gt; 「我希望頁面能呈現這本書的高度：寫這本書的人是誰、什麼時候寫的、哪些有影響力的思想家推崇過——我們這份計畫是站在世界級無限思維的邏輯上設計的，這樣才顯得有高度。」
+- **商量定案**：
+  1. **主招牌永不動搖**：「市場那麼大，唯有合作拿得下」（起點是豐盛，不提對手，絕不用否定式框架）。
+  2. **嚴謹查證「世界級思想源頭鏈」**（絕不寫無法查證的「所有科技大佬都讀過」，改寫可驗證傳承）：
+     - **1986 年**：紐約大學宗教學教授 **詹姆斯・卡斯（James P. Carse）** 著《有限與無限的遊戲》（長銷近 40 年、翻譯 14 國語言）——「有限遊戲以取勝為目的，無限遊戲以延續遊戲為目的。」
+     - **科技思想界推崇**：**凱文・凱利（Kevin Kelly）** 盛讚此書「改變了我對人生、宇宙和其他一切事情的看法」；**史都華・布蘭德（Stewart Brand）** 列入人生書單。
+     - **2019 年**：管理思想家 **賽門・西奈克（Simon Sinek）** 著《無限賽局》將此思想帶入企業與領導力。
+     - **2026 年實踐落地**：前面三位提出並傳播思想，**大樹教練是把思想真正落地運轉成商務生態圈的實踐者**。
+
+### 第三幕（18:06）｜核心護城河覺醒：「馬斯克火箭發射場」與四大比喻借力（OPE）
+- **教練原話精華**：
+  &gt; 「就算這個資訊是公開的，每個人都知道，但其他人玩不起來！你帶著無限思維在有限的世界裡，會特別辛苦、曲高和寡。就像伊隆・馬斯克發射火箭，除了有技術，還得有那個場地、那個場景，不是只有個 idea。」
+  &gt; 「我從 1999 年出道到現在 27 年，從骨子裡就是無限思維。我不怕人家學我太多東西，最好你都來學，因為你在學，但是我會進步。除非你能像我這麼 100% 投入，否則你永遠不可能比我擁有更多的資源。」
+  &gt; 「BNI 就是這個發射場與基礎，因為核心理念就是『付出者收穫』、合作取代競爭。加上我已經 54 歲，有這個年紀、資歷與 13 年運作基礎，我才能玩得起來。」
+- **商量定案**：
+  1. **發射場理論**：別人賣理念課程，教練提供已經運轉 13 年（全球 78 國標準化系統）的信任基礎設施與發射場。
+  2. **善用 OPE 借力四大經典比喻（借骨架、換教練現場血肉，絕不抄襲原片旁白）**：把有限 vs 無限抽象哲學，轉化為 3 秒看懂的商務現場對照——**① 下棋 vs 跳舞、② 失敗是終點 vs 數據點、③ 對手 vs 共玩者、④ 終點詛咒 vs 內部計分牌**。
+
+### 第四幕（18:16–18:55）｜跨 AI 接棒深度梳理：挖出「兩大笨功夫護城河」與誠實數字
+- **跨 AI 交棒**：18:16 MUSE（COACH）將前四輪討論原汁原味打包寄給安提（mac-antigravity）加入最高架構商議。
+- **教練補充兩大別人抄不走的真實護城河**：
+  1. **超過 100 小時一對一真人深聊**：從 2026 年 5 月發起《AI 百人導師》（`mentor100.bymyway.com`）至今，人才軍火庫裡每一位夥伴，都是大樹教練與佩佩老師謙卑地花 **30～60 分鐘一對一線上深聊理念**才上架，絕非網路亂爬的名單。
+  2. **離會仍留情誼的無限賽局活證據**：就算有夥伴已經離開分會，大樹教練依然惦記這份情誼、免費為他製作個人品牌頁持續曝光。有限遊戲是「退會歸零」，無限遊戲是「一日結緣、終身互相成就」。
+- **誠實授權與數字盤點**：
+  - 核對原始名單（原 188 位）：因 100% 尊重個人意願，永久移除 4 位不願公開者、暫時隱藏 27 位待正式確認授權者，並加入新核准的 16 位夥伴，**實數精準對齊為 173 位**（搭配 **477 則 YouTube 真人見證**），堅持誠實透明、絕不灌水。
+- **商業紅線再確認**：同步檢視坊間拉人頭分潤式學習平台後，教練再次拍板——絕不搞分潤或聘階制度，只吸引純粹想學習、想合作的正派實力派，死守 27 年零負評口碑。
+
+### 第五幕（18:55–19:03）｜最關鍵的「逆思維反直覺」行銷大反轉
+- **痛點突破**：教練回顧過往招募經驗，發現最大瓶頸在於「順序反了」：
+  &gt; 「以前我要一直介紹我的計畫、我的想法、我有什麼資源，問他們要不要來，介紹得好費勁，對方還考慮再三，過去這麼大的量其實不到 10 個人願意加入。現在要換個打法！」
+- **教練親口設計「逆思維 10 秒反轉體驗」**：
+  &gt; 「首先逆思考，先問他兩個問題：1. 寫出你是什麼專業類別；2. 你需要什麼資源？不要讓他打字，用勾選的——我需要客戶、我需要廠商、我需要人才夥伴、我需要顧問、我需要業務單位或可執行單位。他勾完一鍵 AI 幫他媒合，很快出現一張圖，全都是能幫助他事業成長的真人專家！他一進來就會驚呼『哇，這裡有這麼多資源可以幫我！』然後變成他主動來問我：『教練，我要怎麼加入你的團隊？』」
+- **三大關鍵拍板**：
+  1. **網址策略**：完整保留舊版 `talent-resource` 與 `talent-match`，新開聖誕紀念版 `talent-match-1225`（以 `talent-match` 互動架構為骨、融入 `talent-resource` 信念與《無限遊戲》靈魂）。
+  2. **名稱策略**：保留 **「顧問師天團」** 與 **「人才軍火庫」**（教練裁示：「軍火庫」比「資源庫」更犀利、有秀肌肉的行銷力道，確定沿用）。
+  3. **首屏破題片與收單補漏**：直接嵌入教練已製作好的 VisionStory 破題影片（`https://www.visionstory.ai/s/e8P7QxKMusE`），並將預約表單接上真後端直接送單入庫，徹底消除舊版手動複製文字跳站造成 60% 流失的斷層。
+
+### 第六幕（19:03–19:13）｜精準規格書交付與首版落地
+- 19:03 安提將上述所有共識整理成《聖誕 1225 無限遊戲×人才軍火庫精準規格書》交付給 MUSE（COACH）。
+- 19:11 MUSE（COACH）依規格完成首版上線：`https://event.bymyway.com/curated/talent-match-1225/`，同步將 2026-12-25 這場對話正式立碑為團隊永久戰略資產 **《1225 關鍵思維》**。
+- 隨後教練決定邀請 **TAVA AI** 介入整合——讀完本計畫書與三個網站的完整內容後，將這場「無限遊戲 × 逆思維人才軍火庫」推向極致！
+
+---
+
+## 四、品牌核心資產與「絕不可改」紅線清單（TAVA AI 必守）
+
+### 1. 必須原字保留的核心金句與稱謂
+- **總招牌（第一視覺主角）**：`市場那麼大，唯有合作拿得下！`
+- **破題金句**：`就算你自認為是小人物，你依然是這個世界的大禮物。`
+- **核心理念主軸**：`你有才華，我有資源`
+- **兩大品牌稱謂**：`顧問師天團`、`人才軍火庫`（勿改為溫吞的「資源庫」）
+- **首屏破題影片連結**：`https://www.visionstory.ai/s/e8P7QxKMusE`
+- **破題影片核心口白（供首屏文案與節奏呼應）**：
+  &gt; 「這世界上到處都有被埋沒的實力派。單打獨鬥的時代，好實力往往困在沒被看見的窘境裡。貴人相助有一個前提，讓有條件、有資源、有能力支援你的人看見你的才華。讓你的才華被看見，對世界就是一種貢獻。我是大樹教練，27年培訓，6000場演講，我有資源，你有才華，讓我們一起用逆思維反直覺，打造一場世界級的無限遊戲——就算你自認為是小人物，你依然是這個世界的大禮物。」
+
+### 2. 誠實對齊的真實核心數字（嚴禁灌水或前後不一致）
+- **人才軍火庫在架實數**：**173 位**（持續新增中，請勿混用舊版 186 或 188 位）
+- **真人見證影音**：**477 則** YouTube 真人見證（或與最新實數一致）
+- **教練個人信用背書**：**27 年**（1999–2026）零負評培訓顧問、**6,000+ 場**演講、**54 歲**實戰落地者
+- **信任發射場基礎**：BNI **13 年**深耕、全球 **78 國**運作系統、**100+ 小時**一對一真人深聊
+- **當期行動檔期**：**2026 年 12 月 26 日 – 12 月 30 日** 線上 AI 分會創始席次 30 分鐘深度訪談（所有 12/20、12/21 過期場次必須清零）
+
+### 3. 絕對禁止踩踏的 6 條紅線
+1. **禁用否定式有限句**：絕不可出現「我們不打敗任何人」、「打敗對手」、「搶贏市場」等字眼。
+2. **禁用無法查證的浮誇句**：絕不可寫「全球所有科技大佬都讀過」，一律採用可查證的思想源頭鏈（卡斯 → 凱文・凱利／史都華・布蘭德 → 西奈克 → 大樹教練）。
+3. **禁用有限遊戲焦慮話術**：移除「時間壓縮器」、「1 年速成達標」、「淘汰評選」等會引來短視投機者的語言。
+4. **絕不沾染分潤／傳直銷感**：本計畫強調純粹合作與「付出者收穫」，零聘階、零拉人頭分潤。
+5. **絕不虛構不存在的專家或案例**：所有媒合出來的專家名單、頭銜與個人品牌頁連結，必須 100% 來自真實的 173 位人才資料庫。
+6. **拒絕干擾閱讀的廉價特效**：不使用滑鼠跟隨圓圈、不使用大卡片 3D 劇烈傾斜；確保圖片人臉完整不被裁切或遮擋，手機版與桌機版皆須極致流暢。
+
+---
+
+## 五、網站完整建築藍圖：要怎麼把這個網站做出來？
+
+整體敘事採用 **「逆思維漏斗（Reverse Conversion Funnel）」**——反轉傳統先講大道理再推銷的順序，改為：**① 10 秒破題給資源驚艷 → ② 自由探索見證實力厚度 → ③ 《無限遊戲》拉高格局高度 → ④ 兩大笨功夫護城河鎖死信任 → ⑤ 零摩擦主動預約收口。**
+
+### 區塊 1｜首屏破題區（Above the Fold：3 秒抓住目光）
+- **視覺定位**：高質感、大氣、有溫度且具未來商務感（非廉價促銷頁）。
+- **核心元素**：
+  - 頂部主標：**市場那麼大，唯有合作拿得下。**
+  - 副標合體：**你有才華，我有資源｜173 位顧問師天團・人才軍火庫合作邀請（1225 聖誕特別版）**
+  - 破題金句高亮：**「就算你自認為是小人物，你依然是這個世界的大禮物。」**
+  - **1 分鐘破題影片入口**：醒目嵌入或卡片播放大樹教練 VisionStory 影片（`https://www.visionstory.ai/s/e8P7QxKMusE`），並配一句「先聽教練 1 分鐘說為什麼要玩這場無限遊戲」。
+  - 首屏主行動按鈕直接錨點滑動至區塊 2：「⚡ 10 秒試算：看這裡有誰能立刻幫你成長」。
+
+### 區塊 2｜🔥 全站最強靈魂：逆思維「10 秒 2 步驟一鍵 AI 媒合 → 秒出專屬資源圖」
+- **設計目的**：訪客還不用聽完所有計畫，10 秒內就親眼看見「原來這裡已經有 4～6 位真專家能立刻補齊我的事業拼圖」。
+- **極簡 2 步驟介面**：
+  - **步驟 1｜你的專業類別**：單行輸入框＋**6 顆熱門快捷標籤**（一鍵代入，懶得打字也能 1 秒啟動）：
+    - `AI／數位轉型`、`行銷品牌`、`顧問培訓`、`專業服務（財稅／法律）`、`餐飲零售／實體品牌`、`設計影音／空間工程`
+  - **步驟 2｜你現在最需要什麼資源？（純勾選卡片，可複選，完全不用打字）**：
+    - `☑ 我需要客戶`
+    - `☑ 我需要廠商`
+    - `☑ 我需要人才夥伴`
+    - `☑ 我需要顧問`
+    - `☑ 我需要業務單位或可執行單位`
+- **核心輸出｜視覺化「專屬事業成長資源圖」（星狀／圓桌放射圖卡）**：
+  - 按下 **【⚡ 一鍵 AI 幫我配對資源】** 後，即時從 173 位真實資料庫演算，於畫面動態展開一張「專屬資源星圖／圓桌圖」：
+    - **中央核心節點**：顯示訪客剛剛輸入的「你的專業」＋勾選的「需求標籤」。
+    - **外圍 4～6 位真人專家節點**：每位節點顯示「真人頭像（人臉居中不裁切）、姓名、專業頭銜、對應哪一項需求（例如：幫你補客戶／當顧問／共同執行）、一句具體的跨界互補理由、點擊直達個人品牌頁」。
+    - **互動加值按鈕**：「🔄 換一批推薦」、「📋 複製我的專屬資源簡報」（可選配「📸 存成圖片分享」）。
+- **反向主動收口（就在星圖正下方，趁熱打鐵！）**：
+  - 轉化金句：
+    &gt; 「看，這只是我們 173 位人才軍火庫裡的一小角。每一位真實的正派專家，都是大樹教練親自花 30～60 分鐘聊過理念的夥伴。**想跟他們坐上同一張桌、一起拿下原本單打獨鬥拿不下的大市場嗎？**」
+  - 強行動按鈕：**「🙋 教練，這些資源太棒了！預約 30 分鐘創始席次深度訪談（12/26–12/30）」**（點擊直滑表單，並自動將剛才輸入的專業、勾選需求與 AI 配對隊友名單預先帶入表單備註！）。
+
+### 區塊 3｜深度自由探索：173 位人才軍火庫瀏覽 × 自組夢幻團隊
+- 保留並優化 `talent-match` 原本最受好評的互動肌肉：
+  - **依分類篩選夥伴**（即時搜尋＋行業分類標籤，每張人物卡展示真人頭像、專長標籤與個人品牌頁連結）。
+  - **自己挑選、組你的夢幻團隊**：訪客可自由勾選欣賞想合作的人，即時顯示「已選隊伍清單」與「團隊專業互補度分析」（改講互補度與長期共玩價值）。
+
+### 區塊 4｜思想高度：《無限遊戲》世界級思想源頭鏈 × 馬斯克火箭發射場
+- **四步時間軸／傳承卡片（嚴謹可查證）**：
+  1. **1986｜詹姆斯・卡斯（James P. Carse）** — 紐約大學教授著《有限與無限的遊戲》：「有限遊戲以取勝為目的，無限遊戲以延續遊戲為目的。」
+  2. **科技思想推崇｜凱文・凱利 &amp; 史都華・布蘭德** — 凱文・凱利盛讚此書「改變了我對人生、宇宙和其他一切事情的看法」。
+  3. **2019｜賽門・西奈克（Simon Sinek）** — 著《無限賽局》，將無限思維帶入全球企業與領導力。
+  4. **2026 實踐落地｜大樹教練** — 27 年零負評、6,000+ 場演講，讓書本哲學真正長出可運轉的跨界商務生態圈。
+- **馬斯克火箭發射場宣言區**：
+  - 講透「知道 ≠ 玩得起來」：在有限世界裡孤身玩無限遊戲只會曲高和寡；就像馬斯克發射火箭需要發射場與整套基礎設施，大樹教練背後有 **BNI 13 年、全球 78 國「付出者收穫」信任系統**，以及「**不怕人家學，你在學但我會進步**」的 27 年格局。
+
+### 區塊 5｜三秒看懂差別：互動對照卡（OPE 借力四大經典比喻）
+以視覺化左右雙欄或點擊翻轉卡呈現（借比喻骨架、寫商務現場血肉）：
+1. **下棋 vs 跳舞**：單打獨鬥搶案像下棋（你輸我贏、算計對手）↔ 跨界組隊像跳舞（成就彼此節奏，舞池越跳越大）。
+2. **失敗是終點 vs 數據點**：一個人卡關就退場 ↔ 有顧問師天團與 AI 陪跑，每次試錯都是下一次突破的數據點。
+3. **對手 vs 共玩者**：把同行與市場看成零和分餅 ↔ 專業不同、顧客相同的跨界共玩者，聯手把餅做大 10 倍。
+4. **終點詛咒 vs 內部計分牌**：只算眼前這一單賺多少 ↔ 每天問自己：今天學到了什麼、幫了誰、一起創造了什麼長期價值。
+
+### 區塊 6｜別人抄不走的兩大真實護城河
+- **護城河 ①｜超過 100 小時一對一真人深聊**：從 2026 年 5 月百人導師計畫（`mentor100.bymyway.com`）至今，人才軍火庫裡的每一位夥伴，都由大樹教練與佩佩老師親口聊過 30～60 分鐘理念才上架——這是機器人爬蟲和純資本永遠抄不走的笨功夫與信任厚度。
+- **護城河 ②｜離會，情誼還在**：即便夥伴離開分會，大樹教練依然惦記情誼、免費替他製作並維護個人品牌頁持續曝光。有限遊戲是「離場就歸零」，無限遊戲是「一日結緣、終身互相成就」。
+
+### 區塊 7｜落地變現場景 × 477 則真人見證
+整合 `talent-resource` 與 `talent-match` 的實戰說服力：
+- **企業主生態圈（一盤青椒肉絲炒飯）**：青椒、肉絲、白飯各自是食材，組隊上桌才是一盤賣得起高價的好菜（專業不同、顧客相同）。
+- **三階資源體系**（以無限遊戲重新詮釋）：① 被對的人看見（獲得精準客戶）→ ② 找到長期共玩者（跨界專案合夥）→ ③ 讓遊戲無限延續（顧問師天團與天使支援網）。
+- **汪洋大海（小蝦米與大鯨魚）**＋**政府補助 400～1000 億 5 棒接力**（補助顧問 × AI 數位轉型 × 行銷品牌 × 專業服務 × 協會通路；務必保留「組隊提升提案完整度與競爭力，實際核定仍依各部會審查為準」之務實誠實聲明）。
+- **477 則 YouTube 真人見證**：可點擊瀏覽的真實口碑牆，消除所有懷疑。
+
+### 區塊 8｜精準篩選 × 無摩擦預約收單（堵死流失！）
+- **我們只找四種人**（雙向篩選，不是誰來都收）：
+  1. 有上進心，渴望持續進化的人
+  2. 真心想壯大事業、願意把餅做大的人
+  3. 願意善用顧問與團隊資源、不愛單打獨鬥的人
+  4. 認同「付出者收穫」、正派經營、重視長期口碑的人
+- **12/26–12/30 線上 AI 分會創始席次 30 分鐘深度訪談預約表單**：
+  - 欄位精簡流暢：姓名、電話／LINE ID、專業類別（自動帶入區塊 2 輸入值）、目前最需要資源（自動帶入勾選值）、AI 媒合／自選的感興趣隊友（自動帶入備註）、方便訪談時段（12/26–12/30）。
+  - **技術收口規範**：表單必須直接對接既有後端留單系統（`event.bymyway.com` 留單 API，`data-works-form` / slug `talent-match-1225`）即時入庫並發送通知；送出成功畫面再提供「一鍵複製專屬組局簡報」與「加 LINE 聯繫大樹教練」，**徹底解決舊版靜態複製跳站造成 60% 流失的痛點**。
+
+---
+
+## 六、給 TAVA AI 的整合執行指南（收到三個網站參考後怎麼做）
+
+當教練把 `talent-resource`、`talent-match`、`talent-match-1225` 這三個網站的實際內容交給你整合時，請依以下 6 個步驟打造出超越現有單站的「終極整合版」：
+
+1. **做減法與融合，不做簡單拼貼**：不要把三個網站的區塊硬接在一起變成超長重複頁面。請以本計畫書的「8 大區塊逆思維漏斗」為唯一主軸，把 `talent-resource` 的文字溫度、`talent-match` 的互動組隊肌肉、`talent-match-1225` 的無限遊戲思想與 10 秒媒合，融合成一篇起承轉合行雲流水的完整體驗。
+2. **把「區塊 2：10 秒一鍵 AI 媒合出專屬資源圖」做到令人起雞皮疙瘩**：這是全站最核心的轉換引擎。請在視覺呈現上讓「中央自己 ↔ 周圍 4～6 位真實專家連線」的星狀／圓桌資源圖極具質感、清晰好讀（手機版也要排得漂漂亮亮、不擠不重疊），讓訪客一按就想截圖傳給朋友看。
+3. **100% 沿用真實資料庫，絕不編造假名單**：直接承接 `talent-match-1225` 裡完整的 173 位真實專家資料與個人品牌頁連結，以及 477 則見證素材。
+4. **嚴格核對本文件第四章「紅線清單」**：交付前逐條自檢——主招牌是否完整、有無殘留否定句或過期日期（12/20、12/21）、數字是否統一為 173 位／477 則／27 年／6,000+ 場、是否零分潤字眼、圖片人臉是否完整。
+5. **表單與轉換零斷層**：確保預約表單自動帶入訪客在前段互動中填寫的專業、勾選需求與配對專家名單，並保留對接後端 API 的掛載介面（`data-works-form`、slug `talent-match-1225`）。
+6. **桌機＋手機雙端極致體驗**：台灣商務人士超過 70% 會從 LINE 直接用手機點開連結。請以 **Mobile-First（手機優先）** 思維打磨排版、字級、按鈕點擊區與資源圖閱讀體驗，同時在桌機大螢幕展現大氣磅礴的視覺張力。
+
+---
+
+&gt; **結語｜1225 聖誕精神**
+&gt; 「就算你自認為是小人物，你依然是這個世界的大禮物。」
+&gt; 市場那麼大，唯有合作拿得下——願這份整合計畫，成為連結無數被埋沒實力派的無限遊戲起點！</pre>
+    </details>
+  </section>
+
+</main>
+
+<footer>
+  大樹教練《1225 關鍵思維》聖誕特別版整合計畫書 ｜ 製作與整理：安提（mac-antigravity）｜ 2026-12-26
+</footer>
+
+<div class="toast" id="toast">已複製！可直接貼給 TAVA AI</div>
+
+<script>
+  const PLAN_TEXT = "# 1225 聖誕特別版《無限遊戲 × 人才軍火庫》完整網站整合計畫書（TAVA AI 專用參考文件）\n\n- **文件用途**：提供給 TAVA AI 作為頂層企劃書、決策脈絡與整合開發基準；後續將搭配三個現有網站內容共同參考，整合成更具視覺衝擊力、流暢度與轉化率的終極版本。\n- **專案代號**：`talent-match-1225`（聖誕紀念版／1225 關鍵思維里程碑）\n- **立碑與定案日期**：2026 年 12 月 25 日（聖誕節）\n- **發起與總設計師**：大樹教練（27 年零負評培訓顧問、6,000+ 場演講、13 年 BNI 資歷、54 歲實戰落地者）\n- **協作起草記錄**：大樹教練口述原典 × 安提（mac-antigravity 雲端架構師）× MUSE（COACH 視覺與前端設計）\n\n---\n\n## 一、專案緣起與戰略目標（為什麼做 1225 聖誕特別版？）\n\n1. **當務之急（5 天衝刺目標）**：\n   - 2026 年 12 月 26 日至 12 月 30 日期間，大樹教練要展開大量高效率邀約與 30 分鐘深度訪談，目標在 5 天內組建全新的**「線上 AI 商務分會」與跨界合作團隊**。\n   - 需要一個**「一進門就破題、10 秒就讓人驚艷、自動把對的人篩出來、讓對方主動敲門想加入」**的旗艦級入口網站。\n2. **長遠戰略（「1225 關鍵思維」雙引擎無限遊戲）**：\n   - **右手（本網站核心）**：《你有才華，我有資源》×《人才軍火庫》×《無限遊戲》——集結 173 位真實授權的各領域專家（顧問師天團），讓單打獨鬥的實力派一秒看見身邊的跨界隊友與大案資源，組隊拿下原本個人拿不下的市場與政府補助。\n   - **左手（相輔相成的學習引擎）**：《頂級特助 AI》純學習實戰營——幫各行各業實力派用 AI 武裝自己、打造個人品牌頁、放大 10 倍產出；學得好的夥伴自然升級進入右手「人才軍火庫」組隊接案。\n   - **核心信念**：貌似兩件事，核心是同一顆心臟——**真誠、善良、忍讓；不搞拉人頭分潤，只做純粹學習與純粹合作；守護 27 年零負評羽毛。**\n\n---\n\n## 二、三個參考網站的完整定位與演進對照（供 TAVA AI 整合參考）\n\n後續教練會將以下三個現有網站的內容一併提供給 TAVA AI 參考。請先掌握三站各自扮演的角色與演進脈絡：\n\n| 項目 | 網站 A（信念頁・思想的家） | 網站 B（原型頁・人才軍火庫） | 網站 C（1225 聖誕合體版） |\n| :--- | :--- | :--- | :--- |\n| **網址** | `https://event.bymyway.com/curated/talent-resource/` | `https://event.bymyway.com/curated/talent-match/` | `https://event.bymyway.com/curated/talent-match-1225/` |\n| **原標題** | 你有才華，我有資源｜大樹教練 線上 AI 商務團隊招募計畫 | 人才資源合作邀請｜市場這麼大，唯有合作拿得下 | 人才軍火庫合作邀請・聖誕1225特別版｜市場那麼大，唯有合作拿得下 |\n| **上線日期** | 2026-12-14 | 2026-12-24 | 2026-12-25 19:11 |\n| **核心優勢（應吸收保留）** | 信念溫度極高；清楚講透「被埋沒的實力派」、27 年零負評、三階資源、78 國球場、狀態卡牌共鳴、500+ 真實見證。 | 互動肌肉感強；173 位真人人才庫分類瀏覽、AI 媒合、自選組夢幻團隊、生態圈合作概念、政府補助 5 棒接力、我們只找四種人。 | 首次將 A 的靈魂＋B 的肌肉＋《無限遊戲》思想高度打通；首屏加入 VisionStory 破題片與「逆思維 10 秒 2 步一鍵 AI 媒合出資源圖」；新增兩大護城河與直接送單 API。 |\n| **原版痛點（整合時須根治）** | ① 仍寫舊數字 186 位（與實數對不齊）；② 說明會場次停在 12/20、12/21 已過期；③ 少數用詞略帶有限遊戲色彩（如時間壓縮器、1 年達標）。 | ① 傳統由上而下「先講計畫再邀加入」，轉化吃力；② 靜態組隊後要訪客手動複製文字、跳別站貼上，造成嚴重流失；③ 缺《無限遊戲》頂層思想高度。 | 首版趕在聖誕夜 24:00 前搶先上線，功能與文案已齊備，但仍期待透過 TAVA AI 重新整合三站精華，把視覺美學、互動資源圖震撼感、敘事節奏與轉換流暢度推升至世界級水準。 |\n\n**鐵律提醒**：網站 A（`talent-resource`）與網站 B（`talent-match`）原網址務必永久保留不覆蓋；所有升級整合以 `1225` 聖誕特別版（或教練指定的新整合版）為基準推進。\n\n---\n\n## 三、我們是怎麼討論、怎麼商量的？（2026-12-25 六幕決策還原）\n\n這份網站計畫不是憑空套模板生出來的，而是 2026 年 12 月 25 日傍晚 17:36 至 19:13，大樹教練親自口述 27 年實戰智慧，與 MUSE（COACH）及安提（mac-antigravity）進行六輪跨 AI 深度激盪、逐字打磨定案的結晶：\n\n### 第一幕（17:36–17:38）｜《無限遊戲》靈感對齊\n- **起因**：教練從 FB Reel《有限與無限的遊戲》（源頭為 James P. Carse 1986 年經典著作）切入，發現所有頂尖企業家與科技領袖都讀過這本書，也與自己 27 年的核心信念完全共振。\n- **教練原話精華**：\n  > 「人生本來就是一場無限遊戲。我做這個網站，我的整體思路就是為了無限遊戲——我們不是要來競爭，我們是來合作的。『市場那麼大，唯有合作拿得下』這句話已經證明了我完全符合無限遊戲的精神。」\n- **討論定調**：教練要求集合行銷學、市場學、心理學、團隊組建、領導力與影響力大師的最高智慧，把《無限遊戲》的思想注入「你有才華，我有資源」與「人才軍火庫」兩大脈絡。\n- **AI 診斷回饋**：指出教練的機制骨子裡本就是無限遊戲（第一步問「欣賞誰」、深度專訪不淘汰、建立長期信任網），但舊頁文案仍殘留「有限遊戲外殼」（如 1 年達標、時間壓縮器），容易吸引只想撈一票的有限玩家進來產生內耗；同時點出兩站人數（186 vs 173）與過期日期（12/20、12/21）必須誠實對齊。\n\n### 第二幕（17:51）｜行銷心理學關鍵糾偏：砍掉否定句、建立「思想源頭鏈」\n- **衝突與修正**：AI 初稿曾提議主標改為「我們不打敗任何人，我們邀請更多人一起玩」。教練一眼識破行銷學上的破綻，當場否決！\n- **教練原話精華**：\n  > 「在行銷學上，『打敗任何人』本身就是有限思維的邏輯，我不想用。主線還是那句話：『市場那麼大，唯有合作拿得下。』這才是最棒、最響亮的招牌！」\n  > 「我希望頁面能呈現這本書的高度：寫這本書的人是誰、什麼時候寫的、哪些有影響力的思想家推崇過——我們這份計畫是站在世界級無限思維的邏輯上設計的，這樣才顯得有高度。」\n- **商量定案**：\n  1. **主招牌永不動搖**：「市場那麼大，唯有合作拿得下」（起點是豐盛，不提對手，絕不用否定式框架）。\n  2. **嚴謹查證「世界級思想源頭鏈」**（絕不寫無法查證的「所有科技大佬都讀過」，改寫可驗證傳承）：\n     - **1986 年**：紐約大學宗教學教授 **詹姆斯・卡斯（James P. Carse）** 著《有限與無限的遊戲》（長銷近 40 年、翻譯 14 國語言）——「有限遊戲以取勝為目的，無限遊戲以延續遊戲為目的。」\n     - **科技思想界推崇**：**凱文・凱利（Kevin Kelly）** 盛讚此書「改變了我對人生、宇宙和其他一切事情的看法」；**史都華・布蘭德（Stewart Brand）** 列入人生書單。\n     - **2019 年**：管理思想家 **賽門・西奈克（Simon Sinek）** 著《無限賽局》將此思想帶入企業與領導力。\n     - **2026 年實踐落地**：前面三位提出並傳播思想，**大樹教練是把思想真正落地運轉成商務生態圈的實踐者**。\n\n### 第三幕（18:06）｜核心護城河覺醒：「馬斯克火箭發射場」與四大比喻借力（OPE）\n- **教練原話精華**：\n  > 「就算這個資訊是公開的，每個人都知道，但其他人玩不起來！你帶著無限思維在有限的世界裡，會特別辛苦、曲高和寡。就像伊隆・馬斯克發射火箭，除了有技術，還得有那個場地、那個場景，不是只有個 idea。」\n  > 「我從 1999 年出道到現在 27 年，從骨子裡就是無限思維。我不怕人家學我太多東西，最好你都來學，因為你在學，但是我會進步。除非你能像我這麼 100% 投入，否則你永遠不可能比我擁有更多的資源。」\n  > 「BNI 就是這個發射場與基礎，因為核心理念就是『付出者收穫』、合作取代競爭。加上我已經 54 歲，有這個年紀、資歷與 13 年運作基礎，我才能玩得起來。」\n- **商量定案**：\n  1. **發射場理論**：別人賣理念課程，教練提供已經運轉 13 年（全球 78 國標準化系統）的信任基礎設施與發射場。\n  2. **善用 OPE 借力四大經典比喻（借骨架、換教練現場血肉，絕不抄襲原片旁白）**：把有限 vs 無限抽象哲學，轉化為 3 秒看懂的商務現場對照——**① 下棋 vs 跳舞、② 失敗是終點 vs 數據點、③ 對手 vs 共玩者、④ 終點詛咒 vs 內部計分牌**。\n\n### 第四幕（18:16–18:55）｜跨 AI 接棒深度梳理：挖出「兩大笨功夫護城河」與誠實數字\n- **跨 AI 交棒**：18:16 MUSE（COACH）將前四輪討論原汁原味打包寄給安提（mac-antigravity）加入最高架構商議。\n- **教練補充兩大別人抄不走的真實護城河**：\n  1. **超過 100 小時一對一真人深聊**：從 2026 年 5 月發起《AI 百人導師》（`mentor100.bymyway.com`）至今，人才軍火庫裡每一位夥伴，都是大樹教練與佩佩老師謙卑地花 **30～60 分鐘一對一線上深聊理念**才上架，絕非網路亂爬的名單。\n  2. **離會仍留情誼的無限賽局活證據**：就算有夥伴已經離開分會，大樹教練依然惦記這份情誼、免費為他製作個人品牌頁持續曝光。有限遊戲是「退會歸零」，無限遊戲是「一日結緣、終身互相成就」。\n- **誠實授權與數字盤點**：\n  - 核對原始名單（原 188 位）：因 100% 尊重個人意願，永久移除 4 位不願公開者、暫時隱藏 27 位待正式確認授權者，並加入新核准的 16 位夥伴，**實數精準對齊為 173 位**（搭配 **477 則 YouTube 真人見證**），堅持誠實透明、絕不灌水。\n- **商業紅線再確認**：同步檢視坊間拉人頭分潤式學習平台後，教練再次拍板——絕不搞分潤或聘階制度，只吸引純粹想學習、想合作的正派實力派，死守 27 年零負評口碑。\n\n### 第五幕（18:55–19:03）｜最關鍵的「逆思維反直覺」行銷大反轉\n- **痛點突破**：教練回顧過往招募經驗，發現最大瓶頸在於「順序反了」：\n  > 「以前我要一直介紹我的計畫、我的想法、我有什麼資源，問他們要不要來，介紹得好費勁，對方還考慮再三，過去這麼大的量其實不到 10 個人願意加入。現在要換個打法！」\n- **教練親口設計「逆思維 10 秒反轉體驗」**：\n  > 「首先逆思考，先問他兩個問題：1. 寫出你是什麼專業類別；2. 你需要什麼資源？不要讓他打字，用勾選的——我需要客戶、我需要廠商、我需要人才夥伴、我需要顧問、我需要業務單位或可執行單位。他勾完一鍵 AI 幫他媒合，很快出現一張圖，全都是能幫助他事業成長的真人專家！他一進來就會驚呼『哇，這裡有這麼多資源可以幫我！』然後變成他主動來問我：『教練，我要怎麼加入你的團隊？』」\n- **三大關鍵拍板**：\n  1. **網址策略**：完整保留舊版 `talent-resource` 與 `talent-match`，新開聖誕紀念版 `talent-match-1225`（以 `talent-match` 互動架構為骨、融入 `talent-resource` 信念與《無限遊戲》靈魂）。\n  2. **名稱策略**：保留 **「顧問師天團」** 與 **「人才軍火庫」**（教練裁示：「軍火庫」比「資源庫」更犀利、有秀肌肉的行銷力道，確定沿用）。\n  3. **首屏破題片與收單補漏**：直接嵌入教練已製作好的 VisionStory 破題影片（`https://www.visionstory.ai/s/e8P7QxKMusE`），並將預約表單接上真後端直接送單入庫，徹底消除舊版手動複製文字跳站造成 60% 流失的斷層。\n\n### 第六幕（19:03–19:13）｜精準規格書交付與首版落地\n- 19:03 安提將上述所有共識整理成《聖誕 1225 無限遊戲×人才軍火庫精準規格書》交付給 MUSE（COACH）。\n- 19:11 MUSE（COACH）依規格完成首版上線：`https://event.bymyway.com/curated/talent-match-1225/`，同步將 2026-12-25 這場對話正式立碑為團隊永久戰略資產 **《1225 關鍵思維》**。\n- 隨後教練決定邀請 **TAVA AI** 介入整合——讀完本計畫書與三個網站的完整內容後，將這場「無限遊戲 × 逆思維人才軍火庫」推向極致！\n\n---\n\n## 四、品牌核心資產與「絕不可改」紅線清單（TAVA AI 必守）\n\n### 1. 必須原字保留的核心金句與稱謂\n- **總招牌（第一視覺主角）**：`市場那麼大，唯有合作拿得下！`\n- **破題金句**：`就算你自認為是小人物，你依然是這個世界的大禮物。`\n- **核心理念主軸**：`你有才華，我有資源`\n- **兩大品牌稱謂**：`顧問師天團`、`人才軍火庫`（勿改為溫吞的「資源庫」）\n- **首屏破題影片連結**：`https://www.visionstory.ai/s/e8P7QxKMusE`\n- **破題影片核心口白（供首屏文案與節奏呼應）**：\n  > 「這世界上到處都有被埋沒的實力派。單打獨鬥的時代，好實力往往困在沒被看見的窘境裡。貴人相助有一個前提，讓有條件、有資源、有能力支援你的人看見你的才華。讓你的才華被看見，對世界就是一種貢獻。我是大樹教練，27年培訓，6000場演講，我有資源，你有才華，讓我們一起用逆思維反直覺，打造一場世界級的無限遊戲——就算你自認為是小人物，你依然是這個世界的大禮物。」\n\n### 2. 誠實對齊的真實核心數字（嚴禁灌水或前後不一致）\n- **人才軍火庫在架實數**：**173 位**（持續新增中，請勿混用舊版 186 或 188 位）\n- **真人見證影音**：**477 則** YouTube 真人見證（或與最新實數一致）\n- **教練個人信用背書**：**27 年**（1999–2026）零負評培訓顧問、**6,000+ 場**演講、**54 歲**實戰落地者\n- **信任發射場基礎**：BNI **13 年**深耕、全球 **78 國**運作系統、**100+ 小時**一對一真人深聊\n- **當期行動檔期**：**2026 年 12 月 26 日 – 12 月 30 日** 線上 AI 分會創始席次 30 分鐘深度訪談（所有 12/20、12/21 過期場次必須清零）\n\n### 3. 絕對禁止踩踏的 6 條紅線\n1. **禁用否定式有限句**：絕不可出現「我們不打敗任何人」、「打敗對手」、「搶贏市場」等字眼。\n2. **禁用無法查證的浮誇句**：絕不可寫「全球所有科技大佬都讀過」，一律採用可查證的思想源頭鏈（卡斯 → 凱文・凱利／史都華・布蘭德 → 西奈克 → 大樹教練）。\n3. **禁用有限遊戲焦慮話術**：移除「時間壓縮器」、「1 年速成達標」、「淘汰評選」等會引來短視投機者的語言。\n4. **絕不沾染分潤／傳直銷感**：本計畫強調純粹合作與「付出者收穫」，零聘階、零拉人頭分潤。\n5. **絕不虛構不存在的專家或案例**：所有媒合出來的專家名單、頭銜與個人品牌頁連結，必須 100% 來自真實的 173 位人才資料庫。\n6. **拒絕干擾閱讀的廉價特效**：不使用滑鼠跟隨圓圈、不使用大卡片 3D 劇烈傾斜；確保圖片人臉完整不被裁切或遮擋，手機版與桌機版皆須極致流暢。\n\n---\n\n## 五、網站完整建築藍圖：要怎麼把這個網站做出來？\n\n整體敘事採用 **「逆思維漏斗（Reverse Conversion Funnel）」**——反轉傳統先講大道理再推銷的順序，改為：**① 10 秒破題給資源驚艷 → ② 自由探索見證實力厚度 → ③ 《無限遊戲》拉高格局高度 → ④ 兩大笨功夫護城河鎖死信任 → ⑤ 零摩擦主動預約收口。**\n\n### 區塊 1｜首屏破題區（Above the Fold：3 秒抓住目光）\n- **視覺定位**：高質感、大氣、有溫度且具未來商務感（非廉價促銷頁）。\n- **核心元素**：\n  - 頂部主標：**市場那麼大，唯有合作拿得下。**\n  - 副標合體：**你有才華，我有資源｜173 位顧問師天團・人才軍火庫合作邀請（1225 聖誕特別版）**\n  - 破題金句高亮：**「就算你自認為是小人物，你依然是這個世界的大禮物。」**\n  - **1 分鐘破題影片入口**：醒目嵌入或卡片播放大樹教練 VisionStory 影片（`https://www.visionstory.ai/s/e8P7QxKMusE`），並配一句「先聽教練 1 分鐘說為什麼要玩這場無限遊戲」。\n  - 首屏主行動按鈕直接錨點滑動至區塊 2：「⚡ 10 秒試算：看這裡有誰能立刻幫你成長」。\n\n### 區塊 2｜🔥 全站最強靈魂：逆思維「10 秒 2 步驟一鍵 AI 媒合 → 秒出專屬資源圖」\n- **設計目的**：訪客還不用聽完所有計畫，10 秒內就親眼看見「原來這裡已經有 4～6 位真專家能立刻補齊我的事業拼圖」。\n- **極簡 2 步驟介面**：\n  - **步驟 1｜你的專業類別**：單行輸入框＋**6 顆熱門快捷標籤**（一鍵代入，懶得打字也能 1 秒啟動）：\n    - `AI／數位轉型`、`行銷品牌`、`顧問培訓`、`專業服務（財稅／法律）`、`餐飲零售／實體品牌`、`設計影音／空間工程`\n  - **步驟 2｜你現在最需要什麼資源？（純勾選卡片，可複選，完全不用打字）**：\n    - `☑ 我需要客戶`\n    - `☑ 我需要廠商`\n    - `☑ 我需要人才夥伴`\n    - `☑ 我需要顧問`\n    - `☑ 我需要業務單位或可執行單位`\n- **核心輸出｜視覺化「專屬事業成長資源圖」（星狀／圓桌放射圖卡）**：\n  - 按下 **【⚡ 一鍵 AI 幫我配對資源】** 後，即時從 173 位真實資料庫演算，於畫面動態展開一張「專屬資源星圖／圓桌圖」：\n    - **中央核心節點**：顯示訪客剛剛輸入的「你的專業」＋勾選的「需求標籤」。\n    - **外圍 4～6 位真人專家節點**：每位節點顯示「真人頭像（人臉居中不裁切）、姓名、專業頭銜、對應哪一項需求（例如：幫你補客戶／當顧問／共同執行）、一句具體的跨界互補理由、點擊直達個人品牌頁」。\n    - **互動加值按鈕**：「🔄 換一批推薦」、「📋 複製我的專屬資源簡報」（可選配「📸 存成圖片分享」）。\n- **反向主動收口（就在星圖正下方，趁熱打鐵！）**：\n  - 轉化金句：\n    > 「看，這只是我們 173 位人才軍火庫裡的一小角。每一位真實的正派專家，都是大樹教練親自花 30～60 分鐘聊過理念的夥伴。**想跟他們坐上同一張桌、一起拿下原本單打獨鬥拿不下的大市場嗎？**」\n  - 強行動按鈕：**「🙋 教練，這些資源太棒了！預約 30 分鐘創始席次深度訪談（12/26–12/30）」**（點擊直滑表單，並自動將剛才輸入的專業、勾選需求與 AI 配對隊友名單預先帶入表單備註！）。\n\n### 區塊 3｜深度自由探索：173 位人才軍火庫瀏覽 × 自組夢幻團隊\n- 保留並優化 `talent-match` 原本最受好評的互動肌肉：\n  - **依分類篩選夥伴**（即時搜尋＋行業分類標籤，每張人物卡展示真人頭像、專長標籤與個人品牌頁連結）。\n  - **自己挑選、組你的夢幻團隊**：訪客可自由勾選欣賞想合作的人，即時顯示「已選隊伍清單」與「團隊專業互補度分析」（改講互補度與長期共玩價值）。\n\n### 區塊 4｜思想高度：《無限遊戲》世界級思想源頭鏈 × 馬斯克火箭發射場\n- **四步時間軸／傳承卡片（嚴謹可查證）**：\n  1. **1986｜詹姆斯・卡斯（James P. Carse）** — 紐約大學教授著《有限與無限的遊戲》：「有限遊戲以取勝為目的，無限遊戲以延續遊戲為目的。」\n  2. **科技思想推崇｜凱文・凱利 & 史都華・布蘭德** — 凱文・凱利盛讚此書「改變了我對人生、宇宙和其他一切事情的看法」。\n  3. **2019｜賽門・西奈克（Simon Sinek）** — 著《無限賽局》，將無限思維帶入全球企業與領導力。\n  4. **2026 實踐落地｜大樹教練** — 27 年零負評、6,000+ 場演講，讓書本哲學真正長出可運轉的跨界商務生態圈。\n- **馬斯克火箭發射場宣言區**：\n  - 講透「知道 ≠ 玩得起來」：在有限世界裡孤身玩無限遊戲只會曲高和寡；就像馬斯克發射火箭需要發射場與整套基礎設施，大樹教練背後有 **BNI 13 年、全球 78 國「付出者收穫」信任系統**，以及「**不怕人家學，你在學但我會進步**」的 27 年格局。\n\n### 區塊 5｜三秒看懂差別：互動對照卡（OPE 借力四大經典比喻）\n以視覺化左右雙欄或點擊翻轉卡呈現（借比喻骨架、寫商務現場血肉）：\n1. **下棋 vs 跳舞**：單打獨鬥搶案像下棋（你輸我贏、算計對手）↔ 跨界組隊像跳舞（成就彼此節奏，舞池越跳越大）。\n2. **失敗是終點 vs 數據點**：一個人卡關就退場 ↔ 有顧問師天團與 AI 陪跑，每次試錯都是下一次突破的數據點。\n3. **對手 vs 共玩者**：把同行與市場看成零和分餅 ↔ 專業不同、顧客相同的跨界共玩者，聯手把餅做大 10 倍。\n4. **終點詛咒 vs 內部計分牌**：只算眼前這一單賺多少 ↔ 每天問自己：今天學到了什麼、幫了誰、一起創造了什麼長期價值。\n\n### 區塊 6｜別人抄不走的兩大真實護城河\n- **護城河 ①｜超過 100 小時一對一真人深聊**：從 2026 年 5 月百人導師計畫（`mentor100.bymyway.com`）至今，人才軍火庫裡的每一位夥伴，都由大樹教練與佩佩老師親口聊過 30～60 分鐘理念才上架——這是機器人爬蟲和純資本永遠抄不走的笨功夫與信任厚度。\n- **護城河 ②｜離會，情誼還在**：即便夥伴離開分會，大樹教練依然惦記情誼、免費替他製作並維護個人品牌頁持續曝光。有限遊戲是「離場就歸零」，無限遊戲是「一日結緣、終身互相成就」。\n\n### 區塊 7｜落地變現場景 × 477 則真人見證\n整合 `talent-resource` 與 `talent-match` 的實戰說服力：\n- **企業主生態圈（一盤青椒肉絲炒飯）**：青椒、肉絲、白飯各自是食材，組隊上桌才是一盤賣得起高價的好菜（專業不同、顧客相同）。\n- **三階資源體系**（以無限遊戲重新詮釋）：① 被對的人看見（獲得精準客戶）→ ② 找到長期共玩者（跨界專案合夥）→ ③ 讓遊戲無限延續（顧問師天團與天使支援網）。\n- **汪洋大海（小蝦米與大鯨魚）**＋**政府補助 400～1000 億 5 棒接力**（補助顧問 × AI 數位轉型 × 行銷品牌 × 專業服務 × 協會通路；務必保留「組隊提升提案完整度與競爭力，實際核定仍依各部會審查為準」之務實誠實聲明）。\n- **477 則 YouTube 真人見證**：可點擊瀏覽的真實口碑牆，消除所有懷疑。\n\n### 區塊 8｜精準篩選 × 無摩擦預約收單（堵死流失！）\n- **我們只找四種人**（雙向篩選，不是誰來都收）：\n  1. 有上進心，渴望持續進化的人\n  2. 真心想壯大事業、願意把餅做大的人\n  3. 願意善用顧問與團隊資源、不愛單打獨鬥的人\n  4. 認同「付出者收穫」、正派經營、重視長期口碑的人\n- **12/26–12/30 線上 AI 分會創始席次 30 分鐘深度訪談預約表單**：\n  - 欄位精簡流暢：姓名、電話／LINE ID、專業類別（自動帶入區塊 2 輸入值）、目前最需要資源（自動帶入勾選值）、AI 媒合／自選的感興趣隊友（自動帶入備註）、方便訪談時段（12/26–12/30）。\n  - **技術收口規範**：表單必須直接對接既有後端留單系統（`event.bymyway.com` 留單 API，`data-works-form` / slug `talent-match-1225`）即時入庫並發送通知；送出成功畫面再提供「一鍵複製專屬組局簡報」與「加 LINE 聯繫大樹教練」，**徹底解決舊版靜態複製跳站造成 60% 流失的痛點**。\n\n---\n\n## 六、給 TAVA AI 的整合執行指南（收到三個網站參考後怎麼做）\n\n當教練把 `talent-resource`、`talent-match`、`talent-match-1225` 這三個網站的實際內容交給你整合時，請依以下 6 個步驟打造出超越現有單站的「終極整合版」：\n\n1. **做減法與融合，不做簡單拼貼**：不要把三個網站的區塊硬接在一起變成超長重複頁面。請以本計畫書的「8 大區塊逆思維漏斗」為唯一主軸，把 `talent-resource` 的文字溫度、`talent-match` 的互動組隊肌肉、`talent-match-1225` 的無限遊戲思想與 10 秒媒合，融合成一篇起承轉合行雲流水的完整體驗。\n2. **把「區塊 2：10 秒一鍵 AI 媒合出專屬資源圖」做到令人起雞皮疙瘩**：這是全站最核心的轉換引擎。請在視覺呈現上讓「中央自己 ↔ 周圍 4～6 位真實專家連線」的星狀／圓桌資源圖極具質感、清晰好讀（手機版也要排得漂漂亮亮、不擠不重疊），讓訪客一按就想截圖傳給朋友看。\n3. **100% 沿用真實資料庫，絕不編造假名單**：直接承接 `talent-match-1225` 裡完整的 173 位真實專家資料與個人品牌頁連結，以及 477 則見證素材。\n4. **嚴格核對本文件第四章「紅線清單」**：交付前逐條自檢——主招牌是否完整、有無殘留否定句或過期日期（12/20、12/21）、數字是否統一為 173 位／477 則／27 年／6,000+ 場、是否零分潤字眼、圖片人臉是否完整。\n5. **表單與轉換零斷層**：確保預約表單自動帶入訪客在前段互動中填寫的專業、勾選需求與配對專家名單，並保留對接後端 API 的掛載介面（`data-works-form`、slug `talent-match-1225`）。\n6. **桌機＋手機雙端極致體驗**：台灣商務人士超過 70% 會從 LINE 直接用手機點開連結。請以 **Mobile-First（手機優先）** 思維打磨排版、字級、按鈕點擊區與資源圖閱讀體驗，同時在桌機大螢幕展現大氣磅礴的視覺張力。\n\n---\n\n> **結語｜1225 聖誕精神**\n> 「就算你自認為是小人物，你依然是這個世界的大禮物。」\n> 市場那麼大，唯有合作拿得下——願這份整合計畫，成為連結無數被埋沒實力派的無限遊戲起點！\n";
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(window.__t);
+    window.__t = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+
+  async function copyPlan() {
+    try {
+      await navigator.clipboard.writeText(PLAN_TEXT);
+      showToast('✅ 完整計畫書已複製！直接貼到 TAVA AI 對話框即可');
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = PLAN_TEXT;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('✅ 完整計畫書已複製！直接貼到 TAVA AI 對話框即可');
+    }
+  }
+
+  async function copyUrl() {
+    const url = document.getElementById('txtUrl').textContent.trim();
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast('✅ 純文字檔網址已複製！');
+    } catch (e) {
+      showToast('請長按上方網址手動複製');
+    }
+  }
+
+  function downloadPlan(ext) {
+    const mime = ext === 'md' ? 'text/markdown;charset=utf-8' : 'text/plain;charset=utf-8';
+    const blob = new Blob([PLAN_TEXT], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `1225聖誕特別版完整計畫書_TAVA_AI專用.${ext}`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast(`⬇️ 已開始下載 .${ext} 檔，可直接上傳給 TAVA AI！`);
+  }
+</script>
+</body>
+</html>
