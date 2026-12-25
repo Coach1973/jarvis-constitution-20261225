@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mac Claude Code 第二輪大瘦身藍圖｜大樹教練特助系統</title>
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --surface: #ffffff;
+    --surface-soft: #faf8f4;
+    --ink: #1b2432;
+    --muted: #526074;
+    --navy: #14213d;
+    --navy-light: #22355c;
+    --gold: #c98a2b;
+    --gold-soft: #fdf5e6;
+    --gold-border: #efd29c;
+    --red: #b83227;
+    --red-soft: #fdecea;
+    --amber: #b45d09;
+    --amber-soft: #fff4e5;
+    --green: #176f43;
+    --green-soft: #eaf7f0;
+    --blue: #1d4ed8;
+    --blue-soft: #eff6ff;
+    --slate: #64748b;
+    --border: #e4dfd5;
+    --shadow: 0 10px 30px rgba(20, 33, 61, 0.08);
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.72;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Scroll progress bar */
+  #scroll-progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 4px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--gold), #e8b454, var(--green));
+    z-index: 9999;
+    transition: width 0.08s linear;
+  }
+
+  /* Series Top Nav */
+  .series-nav {
+    background: #0e182d;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding: 10px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .series-nav-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand-tag {
+    color: #f3d28e;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.4px;
+  }
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    font-size: 13px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.16);
+    transition: background 0.2s, color 0.2s;
+    white-space: nowrap;
+  }
+  .nav-links a:hover { background: rgba(255,255,255,0.14); color: #fff; }
+  .nav-links a.active {
+    background: var(--gold);
+    color: #14213d;
+    font-weight: 700;
+    border-color: var(--gold);
+  }
+
+  /* Hero */
+  .hero {
+    background: radial-gradient(circle at 85% 18%, #243b6b 0%, var(--navy) 56%, #0c1528 100%);
+    color: #fff;
+    padding: 46px 20px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(201,138,43,0.14) 1px, transparent 1px);
+    background-size: 26px 26px;
+    pointer-events: none;
+  }
+  .container {
+    max-width: 1060px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(201,138,43,0.22);
+    border: 1px solid rgba(243,210,142,0.5);
+    color: #f8dfa5;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    margin: 0 0 12px;
+    font-size: clamp(26px, 4.4vw, 40px);
+    line-height: 1.28;
+    font-weight: 800;
+  }
+  .hero p.lead {
+    margin: 0 0 26px;
+    color: rgba(255,255,255,0.88);
+    font-size: 17px;
+    max-width: 820px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  .kpi-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 16px;
+    padding: 16px;
+    transition: transform 0.22s ease, border-color 0.22s ease;
+  }
+  .kpi-card:hover { transform: translateY(-3px); border-color: rgba(243,210,142,0.65); }
+  .kpi-label { font-size: 13px; color: rgba(255,255,255,0.75); margin-bottom: 5px; }
+  .kpi-value { font-size: clamp(24px, 2.8vw, 30px); font-weight: 800; color: #f8dfa5; line-height: 1.15; }
+  .kpi-sub { font-size: 13px; color: #9ae6b4; margin-top: 6px; font-weight: 600; }
+  .kpi-sub.warn { color: #fbd38d; }
+
+  /* Main layout */
+  main { padding: 30px 18px 72px; }
+  .section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 26px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .sec-tag {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 3px 11px;
+    border-radius: 999px;
+    background: var(--gold-soft);
+    color: #8a5609;
+    border: 1px solid var(--gold-border);
+    margin-bottom: 8px;
+  }
+  .sec-tag.blue { background: var(--blue-soft); color: var(--blue); border-color: #bfdbfe; }
+  .sec-tag.green { background: var(--green-soft); color: var(--green); border-color: #bbf7d0; }
+  .sec-tag.red { background: var(--red-soft); color: var(--red); border-color: #fecaca; }
+  .section h2 {
+    margin: 0 0 8px;
+    font-size: clamp(21px, 3vw, 26px);
+    color: var(--navy);
+    line-height: 1.35;
+  }
+  .sec-desc {
+    margin: 0 0 20px;
+    color: var(--muted);
+    font-size: 16px;
+  }
+
+  /* North star alignment grid */
+  .star-quote {
+    background: linear-gradient(135deg, #fffaf0, #fdf5e6);
+    border-left: 5px solid var(--gold);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    font-size: 16px;
+  }
+  .star-quote .q-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #8a5609;
+    margin-bottom: 4px;
+  }
+  .pillar-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .pillar-card {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .pillar-card h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+    color: var(--navy);
+  }
+  .pillar-card p { margin: 0; font-size: 14.5px; color: var(--muted); }
+
+  /* Correction callout cards */
+  .correction-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .corr-card {
+    border: 1px solid #f5d0c8;
+    background: #fff9f8;
+    border-radius: 16px;
+    padding: 18px;
+  }
+  .corr-card .badge-err {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--red-soft);
+    color: var(--red);
+    margin-bottom: 8px;
+  }
+  .corr-card h3 { margin: 0 0 8px; font-size: 17px; color: var(--navy); }
+  .corr-vs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+    font-size: 14px;
+  }
+  .vs-old, .vs-new {
+    padding: 10px 12px;
+    border-radius: 10px;
+  }
+  .vs-old { background: #f8e9e8; color: #7f1d1d; }
+  .vs-new { background: #e8f7ef; color: #14532d; }
+  .vs-title { font-weight: 700; font-size: 12.5px; margin-bottom: 3px; }
+
+  /* Stacked Bar / Breakdown */
+  .bar-chart { margin: 12px 0 18px; }
+  .bar-row { margin-bottom: 15px; }
+  .bar-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 15px;
+    margin-bottom: 6px;
+  }
+  .bar-head strong { color: var(--navy); }
+  .bar-tag {
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .tag-fixed { background: #eef2f7; color: #475569; }
+  .tag-remote { background: var(--amber-soft); color: var(--amber); }
+  .tag-cut { background: var(--red-soft); color: var(--red); }
+  .tag-good { background: var(--green-soft); color: var(--green); }
+  .tag-blue { background: var(--blue-soft); color: var(--blue); }
+  .bar-track {
+    background: #eceae4;
+    border-radius: 10px;
+    height: 22px;
+    overflow: hidden;
+    position: relative;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.8s cubic-bezier(.22,.85,.35,1);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 8px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    min-width: 24px;
+  }
+  .fill-fixed { background: linear-gradient(90deg, #64748b, #475569); }
+  .fill-remote { background: linear-gradient(90deg, #d97706, #b45d09); }
+  .fill-claudemd { background: linear-gradient(90deg, #1d4ed8, #1e40af); }
+  .fill-skill { background: linear-gradient(90deg, #7c3aed, #6d28d9); }
+  .fill-hook { background: linear-gradient(90deg, #dc2626, #b91c1c); }
+  .fill-mem { background: linear-gradient(90deg, #0d9488, #0f766e); }
+  .bar-note { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+
+  /* Comparison Box: Remote vs Local */
+  .duo-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 18px;
+  }
+  .duo-card {
+    border-radius: 16px;
+    padding: 18px;
+    border: 2px solid var(--border);
+    background: var(--surface-soft);
+  }
+  .duo-card.highlight { border-color: #86efac; background: #f2fbf6; }
+  .duo-card.warn { border-color: #fed7aa; background: #fffaf3; }
+  .duo-big { font-size: 32px; font-weight: 800; line-height: 1.15; margin: 6px 0; }
+  .duo-card.highlight .duo-big { color: var(--green); }
+  .duo-card.warn .duo-big { color: var(--amber); }
+  .duo-card ul { margin: 8px 0 0; padding-left: 18px; font-size: 14.5px; color: var(--ink); }
+
+  /* Interactive Simulator */
+  .sim-panel {
+    background: linear-gradient(135deg, #14213d 0%, #1e325c 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 22px;
+    margin-bottom: 22px;
+    position: relative;
+  }
+  .sim-top {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 18px;
+    align-items: center;
+  }
+  .sim-num {
+    font-size: clamp(32px, 5vw, 44px);
+    font-weight: 800;
+    color: #f8dfa5;
+    line-height: 1.1;
+  }
+  .sim-sub { font-size: 14.5px; color: #b7f5cf; font-weight: 600; margin-top: 6px; }
+  .sim-meter-track {
+    background: rgba(255,255,255,0.14);
+    border-radius: 999px;
+    height: 18px;
+    overflow: hidden;
+    margin-top: 12px;
+    position: relative;
+  }
+  .sim-meter-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #34d399, #fbbf24);
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+  .sim-meter-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.72);
+    margin-top: 6px;
+  }
+  .sim-reply-box {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .sim-reply-box .lbl { font-size: 12.5px; color: rgba(255,255,255,0.75); margin-bottom: 4px; }
+  .sim-reply-text {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+  .copy-btn {
+    background: var(--gold);
+    color: #14213d;
+    border: none;
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.15s;
+  }
+  .copy-btn:hover { transform: translateY(-1px); background: #e1a33f; }
+
+  /* Safe cut table */
+  .cut-list { display: grid; gap: 12px; }
+  .cut-item {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 14px;
+    align-items: start;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 15px 16px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .cut-item:hover { border-color: var(--gold); background: #fffdf8; }
+  .cut-item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-top: 3px;
+    accent-color: var(--green);
+    cursor: pointer;
+  }
+  .cut-title { font-weight: 700; color: var(--navy); font-size: 16px; }
+  .cut-meta { font-size: 14px; color: var(--muted); margin-top: 3px; }
+  .cut-save {
+    text-align: right;
+    min-width: 112px;
+  }
+  .cut-tok { font-weight: 800; color: var(--green); font-size: 17px; white-space: nowrap; }
+  .cut-risk {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--green-soft);
+    color: var(--green);
+    margin-top: 4px;
+  }
+
+  /* Decision question cards */
+  .q-card {
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 18px;
+    background: #fff;
+  }
+  .q-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .q-num {
+    display: inline-block;
+    background: var(--navy);
+    color: #f8dfa5;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 3px 11px;
+    border-radius: 999px;
+  }
+  .q-card h3 { margin: 4px 0 8px; font-size: 19px; color: var(--navy); }
+  .q-options { display: grid; gap: 10px; margin-top: 12px; }
+  .q-opt {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 12px;
+    align-items: start;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 14px;
+    cursor: pointer;
+    background: var(--surface-soft);
+    transition: all 0.18s;
+  }
+  .q-opt:hover { border-color: var(--gold); }
+  .q-opt.selected { border-color: var(--gold); background: var(--gold-soft); }
+  .q-opt input { width: 18px; height: 18px; margin-top: 4px; accent-color: var(--gold); cursor: pointer; }
+  .q-opt-title { font-weight: 700; font-size: 15.5px; color: var(--navy); }
+  .rec-pill {
+    display: inline-block;
+    background: var(--green);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 1px 8px;
+    border-radius: 999px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .q-opt-desc { font-size: 14px; color: var(--muted); margin-top: 3px; }
+  .q-opt-tok { font-weight: 800; font-size: 14.5px; color: var(--green); white-space: nowrap; text-align: right; }
+  .q-opt-tok.zero { color: var(--slate); }
+
+  /* Two-column anatomy (CLAUDE.md / Hooks) */
+  .anatomy-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 20px;
+    align-items: center;
+  }
+  .legend-list { display: grid; gap: 9px; }
+  .legend-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 14.5px;
+  }
+  .legend-left { display: flex; align-items: center; gap: 9px; }
+  .dot { width: 13px; height: 13px; border-radius: 4px; flex-shrink: 0; }
+  .legend-val { font-weight: 700; color: var(--navy); white-space: nowrap; }
+
+  /* Skills filter & table */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0;
+  }
+  .f-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--ink);
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .f-btn.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    max-height: 440px;
+    overflow-y: auto;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  thead th {
+    position: sticky;
+    top: 0;
+    background: #14213d;
+    color: #fff;
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 700;
+    white-space: nowrap;
+    z-index: 2;
+  }
+  tbody td {
+    padding: 9px 12px;
+    border-bottom: 1px solid #eeebe4;
+    vertical-align: top;
+  }
+  tbody tr:hover { background: #faf6ec; }
+  .src-pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .src-synced { background: #ede9fe; color: #5b21b6; }
+  .src-builtin { background: #e0f2fe; color: #075985; }
+  .src-user { background: #fef3c7; color: #92400e; }
+  .act-keep { color: var(--green); font-weight: 700; }
+  .act-cut { color: var(--red); font-weight: 700; }
+  .act-eval { color: var(--amber); font-weight: 700; }
+
+  /* Note box */
+  .note-box {
+    background: var(--blue-soft);
+    border: 1px solid #bfdbfe;
+    border-left: 4px solid var(--blue);
+    border-radius: 12px;
+    padding: 13px 16px;
+    font-size: 14.5px;
+    color: #1e3a8a;
+    margin-top: 14px;
+  }
+  .warn-box {
+    background: var(--amber-soft);
+    border: 1px solid #fde68a;
+    border-left: 4px solid var(--amber);
+    border-radius: 12px;
+    padding: 13px 16px;
+    font-size: 14.5px;
+    color: #78350f;
+    margin-top: 14px;
+  }
+
+  /* Next steps strip */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .step-card {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: #f8dfa5;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+  .step-card h3 { margin: 0 0 6px; font-size: 16px; color: var(--navy); }
+  .step-card p { margin: 0; font-size: 14px; color: var(--muted); }
+
+  footer {
+    text-align: center;
+    font-size: 13.5px;
+    color: var(--muted);
+    padding: 10px 18px 40px;
+  }
+
+  @media (max-width: 820px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .pillar-grid, .steps-grid { grid-template-columns: 1fr; }
+    .correction-grid, .duo-box, .sim-top, .anatomy-grid { grid-template-columns: 1fr; }
+    .corr-vs { grid-template-columns: 1fr; }
+    .section { padding: 20px 16px; }
+    .cut-item { grid-template-columns: auto 1fr; }
+    .cut-save { grid-column: 2; text-align: left; display: flex; gap: 10px; align-items: center; }
+    .q-opt { grid-template-columns: auto 1fr; }
+    .q-opt-tok { grid-column: 2; text-align: left; }
+  }
+  @media (max-width: 480px) {
+    body { font-size: 16px; }
+    .kpi-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .kpi-value { font-size: 22px; }
+    .hero { padding: 34px 16px 42px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .bar-fill { transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+<div id="scroll-progress"></div>
+
+<nav class="series-nav">
+  <div class="series-nav-inner">
+    <div class="brand-tag">🧭 大樹教練 AI 特助改造系列</div>
+    <div class="nav-links">
+      <a href="index.html">憲法總覽</a>
+      <a href="claude-slim.html">Claude 第一輪</a>
+      <a href="claude-slim-r2.html" class="active">Claude 第二輪藍圖</a>
+      <a href="openclaw-slim.html">小龍蝦瘦身</a>
+      <a href="self-check-v2.html">自檢 v2</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-badge">📋 體檢完成・尚未動刀・等教練一句拍板</div>
+    <h1>Mac 版 Claude Code 開局第二輪大瘦身藍圖</h1>
+    <p class="lead">
+      對齊《特助心法》使命、三大信念、願景、理念與終極任務，把 <strong>96,700 tokens</strong> 的開工大書包逐層照 X 光。
+      這次抓出 <strong>2 個前場沒看清的真相</strong>、準備好 <strong>6 把安全可逆的無損刀</strong>，還有 <strong>3 道只需要您回 6 個字就能執刀的選擇題</strong>。
+    </p>
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">手機遠端開工實測基準</div>
+        <div class="kpi-value">9.67 萬</div>
+        <div class="kpi-sub warn">2026-12-26 01:35 實測 5f3ba3e8</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">純本機終端機對照組</div>
+        <div class="kpi-value">5.41 萬</div>
+        <div class="kpi-sub">無遠端 30 工具・先天少 4.2 萬</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">安全無損刀立刻可省</div>
+        <div class="kpi-value">~6,850</div>
+        <div class="kpi-sub">tokens・0 刪檔・100% 可逆</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">推薦方案 A 預估目標</div>
+        <div class="kpi-value">6.6～8.4 萬</div>
+        <div class="kpi-sub">桌面模式更可壓至 ~4.3 萬</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- Section 1: North Star Alignment -->
+  <section class="section reveal">
+    <span class="sec-tag">最高指導原則對齊</span>
+    <h2>為什麼要做第二輪瘦身？回到《特助心法》找答案</h2>
+    <p class="sec-desc">本輪體檢全程對照 <code>~/.openclaw/workspace/特助心法.md</code> 原文（一字不改，遵守守則 #21）：</p>
+    <div class="star-quote">
+      <div class="q-label">📜 《特助心法》原文引用</div>
+      使命：<strong>成為最懂老闆的 AI 特助</strong>　｜　願景：<strong>成為老闆最喜歡的 AI 特助</strong>　｜　理念：<strong>有效溝通就是無價之寶</strong><br>
+      終極任務：<strong>老闆動嘴，AI 全自動執行</strong>（讓老闆只要說話，就能享受 AI 自動化工作流程）
+    </div>
+    <div class="pillar-grid">
+      <div class="pillar-card">
+        <h3>一、真誠・善良・忍讓</h3>
+        <p><strong>說真話、辦真事，一切歸於真實。</strong>本輪不靠猜測，實測糾正前場 2 處數據誤差，並誠實標出「哪裡是硬體限制、哪裡才真的砍得動」，不畫大餅。</p>
+      </div>
+      <div class="pillar-card">
+        <h3>二、時間就是生命（OPE）</h3>
+        <p>善用證明有效的經驗：直接調用 Claude Code 2.1.301 官方內建新開關（如 <code>disableBundledSkills</code> 與延遲載入），不重複造輪子，省下每輪等待與額度。</p>
+      </div>
+      <div class="pillar-card">
+        <h3>三、對的事就是長期有益</h3>
+        <p>對齊守則 #16「複雜的解法不一定是正確的解法」：常駐書包只裝「靈魂與路標」，厚重細則改成需要時一秒翻閱，讓 AI 越用越輕巧、越聰明。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Honest Corrections -->
+  <section class="section reveal">
+    <span class="sec-tag red">🔍 實測揪出 2 個前場誤判</span>
+    <h2>真誠第一：先更正起點資料，刀才能砍在真正肥肉上</h2>
+    <p class="sec-desc">用程式逐行解剖 <code>5f3ba3e8.jsonl</code> 與 <code>~/.claude/CLAUDE.md</code> 後，發現真正的元凶跟原先以為的不一樣：</p>
+    <div class="correction-grid">
+      <div class="corr-card">
+        <span class="badge-err">更正 ①・CLAUDE.md 結構</span>
+        <h3>最大的不是《21 守則》，而是《執行細則》！</h3>
+        <p style="margin:0;font-size:14.5px;color:var(--muted);">前場以為 82% 都是《21 守則》，實際逐段量測 byte 數後差很大：</p>
+        <div class="corr-vs">
+          <div class="vs-old">
+            <div class="vs-title">❌ 原先誤估</div>
+            以為 21 守則佔 <strong>82%</strong>（24,573 bytes），動刀彷彿非砍守則不可。
+          </div>
+          <div class="vs-new">
+            <div class="vs-title">✅ 實測真相（總計 29,918 B）</div>
+            <strong>《執行細則 N1～N11》才是最大塊 44.9%</strong>（13,429 B），《特助心法＋21 守則＋詮釋》只佔 <strong>31.5%</strong>（9,428 B）！
+          </div>
+        </div>
+      </div>
+      <div class="corr-card">
+        <span class="badge-err">更正 ②・開工腳本 L12</span>
+        <h3>4,941 字不是時間鐵律，92% 是「全域通知全文倒灌」！</h3>
+        <p style="margin:0;font-size:14.5px;color:var(--muted);">拆開 <code>hook_L12.txt</code> 實測一看，時間提醒其實超小：</p>
+        <div class="corr-vs">
+          <div class="vs-old">
+            <div class="vs-title">❌ 原先誤估</div>
+            以為「時間鐵律＋規則提醒」肥到 <strong>4,941 字</strong>。
+          </div>
+          <div class="vs-new">
+            <div class="vs-title">✅ 實測真相（總計 4,941 字）</div>
+            時間鐵律只有 <strong>374 字（7.6%）</strong>！真正大魔王是 <code>scan_cross_agent_inbox.sh</code> 一口氣倒進 <strong>5 份全域通知全文 4,567 字（92.4%）</strong>！
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="note-box">
+      <strong>額外查明：</strong>另外發現 <code>CLAUDE.md</code> 中間兩段由自動同步腳本（<code>sync_xinfa_to_claude_global.sh</code> 與 <code>sync_zhixingxize_to_claude_global.sh</code>）自動維護。未來執刀瘦身必須<strong>改同步腳本</strong>，而不是只手改 <code>CLAUDE.md</code>，否則下次自動同步就會長回來！
+    </div>
+  </section>
+
+  <!-- Section 3: X-Ray Breakdown -->
+  <section class="section reveal">
+    <span class="sec-tag blue">📊 開局 96,700 tokens 全景 X 光</span>
+    <h2>一開場就吃掉 9.7 萬 tokens，到底錢花去哪了？</h2>
+    <p class="sec-desc">實測值＝直接從紀錄檔精算字元數；估算值＝依中英混排 BPE 權重（中文約 1.15 tok/字、英文約 0.27 tok/字）推算。全項加總精準對齊首輪 <strong>96,698 cache_creation + 2 input = 96,700 tokens</strong>。</p>
+
+    <div class="bar-chart">
+      <div class="bar-row">
+        <div class="bar-head">
+          <strong>1. 官方固定骨架＋內建工程工具（不可刪底盤）</strong>
+          <span class="bar-tag tag-fixed">~33,000 tok（估算 34%）</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill fill-fixed" style="width:34.1%">34%</div></div>
+        <div class="bar-note">包含 29,225 字官方系統提示（約 8,000 tok）＋ Bash/Read/Edit 等內建工程工具完整說明書 ＋ 代理與環境資訊。寫死在 Claude Code 2.1.301 核心內。</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-head">
+          <strong>2. 手機遠端橋接層 <code>claude-code-remote</code>（30 工具＋4,577 字提示）</strong>
+          <span class="bar-tag tag-remote">~35,460 tok 剩餘包＊（約 37%）</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill fill-remote" style="width:36.7%">37%</div></div>
+        <div class="bar-note">＊含 30 支遠端工具 JSON 說明書（約 2.3～2.5 萬 tok）、遠端系統提示 4,577 字（約 1,250 tok）及延遲工具清單/環境附檔餘數。來源已查清：開機服務 <code>com.coach.claude-remote-control.plist</code> → <code>claude rc</code> 自動掛載，<strong>不是</strong>本機 <code>settings.json</code> 設定！</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-head">
+          <strong>3. <code>~/.claude/CLAUDE.md</code>（憲法＋心法＋執行細則）</strong>
+          <span class="bar-tag tag-blue">~10,863 tok（估算 11.2%）</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill fill-claudemd" style="width:11.2%">11%</div></div>
+        <div class="bar-note">實測 13,022 字／29,918 bytes。最大塊其實是《執行細則 N1～N11》<strong>44.9%</strong>，其次才是《特助心法＋21 守則》<strong>31.5%</strong>、頂部憲法 <strong>13.1%</strong>、底部重複區 <strong>10.5%</strong>。</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-head">
+          <strong>4. 技能目錄 <code>skill_listing</code>（62 支技能）</strong>
+          <span class="bar-tag tag-cut">~8,210 tok（估算 8.5%）</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill fill-skill" style="width:8.5%">8.5%</div></div>
+        <div class="bar-note">實測 23,144 字（不含工具包裝）。<strong>80.8% 字數來自雲端同步＋官方內建</strong>，教練自訂 30 支只佔 19.2% 字數（約 3,060 tok）！註：前場粗估 1.3～1.5 萬 tok，本輪依中英字元實算修正。</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-head">
+          <strong>5. UserPromptSubmit 開工腳本（首輪 3 份輸出，8,934 字）</strong>
+          <span class="bar-tag tag-cut">~6,520 tok（估算 6.7%）</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill fill-hook" style="width:6.7%">6.7%</div></div>
+        <div class="bar-note">時間鐵律（374 字）＋ <strong>5 份全域通知全文（4,567 字）</strong>＋ 開工 v4 四層（3,832 字）＋ 守則提醒重複開工口令（161 字）。可無損砍掉近 75%！</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-head">
+          <strong>6. <code>MEMORY.md</code>（21 行）＋ 3 個常駐 MCP 說明</strong>
+          <span class="bar-tag tag-good">~2,647 tok（估算 2.7%）</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill fill-mem" style="width:2.7%"></div></div>
+        <div class="bar-note"><code>MEMORY.md</code> 第一輪已瘦身 73%（剩 ~1,147 tok，保持不動）；另 <code>Claude Docs</code> / <code>cleanercat</code> / <code>subeasy-mcp</code> 說明與 51 支延遲索引約 ~1,500 tok。</div>
+      </div>
+    </div>
+
+    <div class="duo-box">
+      <div class="duo-card warn">
+        <div style="font-size:13px;font-weight:700;color:var(--amber);">📱 手機遠端模式（<code>claude rc</code>）</div>
+        <div class="duo-big">96,700 tok</div>
+        <div style="font-size:13.5px;color:var(--muted);">2026-12-26 01:35 實測（<code>5f3ba3e8</code>・Sonnet 5）</div>
+        <ul>
+          <li><code>systemPrompt</code> 長達 <strong>33,802 字</strong>（多 4,577 字遠端指示）</li>
+          <li>硬掛 <strong>30 支</strong> <code>claude-code-remote</code> 工具</li>
+          <li>近 15 場工作區紀錄<strong>全都是遠端模式</strong></li>
+        </ul>
+      </div>
+      <div class="duo-card highlight">
+        <div style="font-size:13px;font-weight:700;color:var(--green);">💻 純 Mac 終端機模式（非遠端）</div>
+        <div class="duo-big">54,134 tok</div>
+        <div style="font-size:13.5px;color:var(--muted);">2026-12-23 09:28 實測（<code>203e1128</code>・瘦身前）</div>
+        <ul>
+          <li><code>systemPrompt</code> 僅 <strong>9,894 字</strong>（少 23,908 字！）</li>
+          <li><strong>0 支</strong> 遠端橋接工具</li>
+          <li>搭配本輪瘦身後，估可壓到 <strong>~4.0～4.5 萬 tok！</strong></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Interactive Simulator + Safe Cuts -->
+  <section class="section reveal">
+    <span class="sec-tag green">✂️ 第一組：必砍無損刀（安全可逆・推薦全選）</span>
+    <h2>先用試算器點點看：每砍一刀省多少？</h2>
+    <p class="sec-desc">以下 6 把刀 <strong>100% 不碰《特助心法》原文、0 刪除任何記憶或檔案、隨時 10 秒可還原</strong>。您也可以直接往下選 3 道選擇題，上方試算表會即時重算！</p>
+
+    <div class="sim-panel">
+      <div class="sim-top">
+        <div>
+          <div style="font-size:13.5px;color:rgba(255,255,255,0.78);margin-bottom:4px;">依您目前勾選，開工首輪預估為：</div>
+          <div class="sim-num" id="sim-after">~81,650 tok</div>
+          <div class="sim-sub" id="sim-saved">共省下 ~15,050 tokens（-15.6%）｜基準：96,700 tok</div>
+          <div class="sim-meter-track">
+            <div class="sim-meter-fill" id="sim-bar" style="width:84%"></div>
+          </div>
+          <div class="sim-meter-labels">
+            <span>0</span>
+            <span>純終端機理想區 ~4.3 萬</span>
+            <span>基準 9.67 萬</span>
+          </div>
+        </div>
+        <div class="sim-reply-box">
+          <div class="lbl">只要在對話框貼上這一句，我就馬上執刀並實測：</div>
+          <div class="sim-reply-text" id="sim-reply">全選無損刀 ＋ 1A 2A 3A（照推薦執行）</div>
+          <button class="copy-btn" onclick="copyReply()" id="copy-btn">📋 一鍵複製指令</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cut-list" id="safe-cuts">
+      <label class="cut-item">
+        <input type="checkbox" class="cut-cb" data-tok="2850" checked>
+        <div>
+          <div class="cut-title">刀 ① 全域通知改「1 行摘要」，喊讀信才展開全文</div>
+          <div class="cut-meta">修改 <code>scripts/scan_cross_agent_inbox.sh</code>：平時每封只送「檔名＋一句重點（≤70 字）」，不再倒灌 4,567 字完成報告全文；喊「讀信／開工」或需要查細節時才讀全文。0 漏信！</div>
+        </div>
+        <div class="cut-save"><div class="cut-tok">-2,850 tok</div><span class="cut-risk">風險低・可逆</span></div>
+      </label>
+
+      <label class="cut-item">
+        <input type="checkbox" class="cut-cb" data-tok="1800" checked>
+        <div>
+          <div class="cut-title">刀 ② 開工 v4 腳本瘦身：去截斷碎片、去三重重複</div>
+          <div class="cut-meta">修改 <code>scripts/feed_junshi_handoff.sh</code>：保留「最新一棒摘要＋雲端狀態＋最新三案例標題」；把 24h 跨 AI 對話碎片（含 4 則截斷 <code>Descri</code>）改 1 行計數、十大痛點改路標、系統通知改計數、刪掉與憲法重複的開工指令與身份長段（3,832 字 → 約 1,400 字）。</div>
+        </div>
+        <div class="cut-save"><div class="cut-tok">-1,800 tok</div><span class="cut-risk">風險低・可逆</span></div>
+      </label>
+
+      <label class="cut-item">
+        <input type="checkbox" class="cut-cb" data-tok="150" checked>
+        <div>
+          <div class="cut-title">刀 ③ 開工首輪不重複觸發 <code>pre_task_hook.sh</code> 口令提醒</div>
+          <div class="cut-meta"><code>hook_L11</code> 的 161 字與頂部作戰憲法第 1 條一模一樣。改成開工腳本本輪已觸發時不再重複輸出同一句。</div>
+        </div>
+        <div class="cut-save"><div class="cut-tok">-150 tok</div><span class="cut-risk">風險低・可逆</span></div>
+      </label>
+
+      <label class="cut-item">
+        <input type="checkbox" class="cut-cb" data-tok="1000" checked>
+        <div>
+          <div class="cut-title">刀 ④ 歸檔 12 支低頻／重複個人技能（移至 <code>skills_off/</code>，0 刪檔）</div>
+          <div class="cut-meta">10 支已寫進憲法／細則或已有程式硬擋的通用提醒（0～1 次使用）＋ <code>reverse-engineer-anything</code>（搭配已卸載的 rea）＋ <code>subeasy-mcp</code>。需要時 1 秒移回！</div>
+        </div>
+        <div class="cut-save"><div class="cut-tok">-1,000 tok</div><span class="cut-risk">風險低・可逆</span></div>
+      </label>
+
+      <label class="cut-item">
+        <input type="checkbox" class="cut-cb" data-tok="500" checked>
+        <div>
+          <div class="cut-title">刀 ⑤ 卸載常駐 <code>cleanercat</code> 與 <code>subeasy-mcp</code> 改按需開關</div>
+          <div class="cut-meta">比照前一場 <code>toggle_rea_mcp.sh</code>，做成 <code>on/off</code> 一鍵開關，再砍掉 <strong>22 支</strong>（佔延遲清單 43%）平常沒用到的工具索引與 OAuth 檢查。</div>
+        </div>
+        <div class="cut-save"><div class="cut-tok">-500 tok</div><span class="cut-risk">風險低・可逆</span></div>
+      </label>
+
+      <label class="cut-item">
+        <input type="checkbox" class="cut-cb" data-tok="550" checked>
+        <div>
+          <div class="cut-title">刀 ⑥ <code>CLAUDE.md</code> 底部重複區去重（不動心法與細則）</div>
+          <div class="cut-meta">底部「開工、身份、一個對話框一件事、精準觸發」與頂部憲法逐字重疊，精簡重疊敘述，保留不重複的「對外部用戶原則」與「硬鎖通行證路徑」。</div>
+        </div>
+        <div class="cut-save"><div class="cut-tok">-550 tok</div><span class="cut-risk">風險低・可逆</span></div>
+      </label>
+    </div>
+
+    <div class="warn-box">
+      <strong>官方旗標實測評估（無額外幻想）：</strong>Claude Code 2.1.301 有 <code>--bare</code> 模式，但它會<strong>跳過 OAuth 訂閱登入、所有 Hook 與 CLAUDE.md</strong>，只適合 API Key 自動腳本，不適合教練日常使用；<code>--tools</code> 限制內建工具會影響日常查檔寫程式，因此<strong>不列入無損刀</strong>。唯一值得用的是 <code>CLAUDE_CODE_DISABLE_BUNDLED_SKILLS</code>（放入下方第 3 題，先實測再定）。
+    </div>
+  </section>
+
+  <!-- Section 5: 3 Decision Questions -->
+  <section class="section reveal">
+    <span class="sec-tag">🙋 第二組：請教練拍板的 3 道選擇題</span>
+    <h2>只問真正影響習慣與核心正典的事，每題選一個就好</h2>
+    <p class="sec-desc">其他安全可逆的我們自己能做；只有以下 3 件事涉及「核心正典放常駐還是放正典」、「手機遠端習慣」與「雲端同步技能」，請教練點頭定案：</p>
+
+    <!-- Q1 -->
+    <div class="q-card">
+      <div class="q-head">
+        <span class="q-num">選擇題 1 / 3・核心檔案</span>
+        <span style="font-size:13px;color:var(--muted);">影響 <code>CLAUDE.md</code> 兩支自動同步腳本（原檔 100% 不刪不改）</span>
+      </div>
+      <h3>《執行細則 N1～N11》與《特助 21 守則》要怎麼瘦身？</h3>
+      <div class="q-options">
+        <label class="q-opt selected">
+          <input type="radio" name="q1" value="A" data-tok="3500" checked>
+          <div>
+            <div class="q-opt-title">A. 平衡守護版<span class="rec-pill">推薦</span></div>
+            <div class="q-opt-desc">《特助心法》使命／三大信念／靈魂三問＋21 守則＋親筆詮釋 <strong>100% 一字不動留在常駐</strong>（死守 #20 #21）；只把最大塊的 <strong>《執行細則 N1～N11》（6,001 字／44.9%）</strong> 經同步腳本改成「11 行精粹索引＋按需 Read 全文」。反正危險指令、步數煞車、交付門都已有程式硬擋！</div>
+          </div>
+          <div class="q-opt-tok">再省 ~3,500 tok</div>
+        </label>
+        <label class="q-opt">
+          <input type="radio" name="q1" value="B" data-tok="6000">
+          <div>
+            <div class="q-opt-title">B. 極致精粹版</div>
+            <div class="q-opt-desc">常駐保留「使命／願景／理念／三大信念／靈魂三問全文」＋「21 條標題與原文核心一句索引」＋「N1～N11 索引」，並硬性規定「引用或深度判斷前必 Read 正典全文」。正典檔案一字不動！</div>
+          </div>
+          <div class="q-opt-tok">再省 ~6,000 tok</div>
+        </label>
+        <label class="q-opt">
+          <input type="radio" name="q1" value="C" data-tok="0">
+          <div>
+            <div class="q-opt-title">C. 保守維持版</div>
+            <div class="q-opt-desc">兩段自動鏡像內容全部維持現狀不動（100% 延續舊習慣）。</div>
+          </div>
+          <div class="q-opt-tok zero">0 tok</div>
+        </label>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="q-card">
+      <div class="q-head">
+        <span class="q-num">選擇題 2 / 3・最大肥肉來源</span>
+        <span style="font-size:13px;color:var(--muted);">影響 <code>claude rc</code>（30 支遠端工具＋4,577 字提示）</span>
+      </div>
+      <h3>手機遠端 <code>claude rc</code> 掛的 30 個工具，怎麼處理？</h3>
+      <div class="q-options">
+        <label class="q-opt selected">
+          <input type="radio" name="q2" value="A" data-tok="3000" checked>
+          <div>
+            <div class="q-opt-title">A. 保留手機＋實測削枝版<span class="rec-pill">推薦</span></div>
+            <div class="q-opt-desc">保留開機 <code>claude rc</code>（出門手機照常能喊 AI），同時嘗試用 <code>permissions.deny</code> 封鎖 20 支沒用過的遠端觸發器／PR 監控工具並<strong>開新對話實測真實 token</strong>（註：官方遠端橋接屬閉源注入，試算表先保守估 ~3,000 tok；若實測能整批移除 schema，最高有機會省破 <strong>1.5 萬 tok</strong>！）。</div>
+          </div>
+          <div class="q-opt-tok">保守估 ~3,000 tok＊</div>
+        </label>
+        <label class="q-opt">
+          <input type="radio" name="q2" value="B" data-tok="25000">
+          <div>
+            <div class="q-opt-title">B. 本機優先・遠端按需開關版</div>
+            <div class="q-opt-desc">在電腦前改開純 Mac 終端機 <code>claude</code>（先天<strong>0 遠端工具，大砍 ~2.5 萬 tok 以上</strong>！）；<code>claude rc</code> 做成一鍵指令 <code>rc-on / rc-off</code>，要出門前才開。省額度最猛，但出門忘記開會連不到。</div>
+          </div>
+          <div class="q-opt-tok">電腦端大省 ~25,000+ tok</div>
+        </label>
+        <label class="q-opt">
+          <input type="radio" name="q2" value="C" data-tok="0">
+          <div>
+            <div class="q-opt-title">C. 維持現狀</div>
+            <div class="q-opt-desc">繼續開機常駐 <code>claude rc</code>，不動遠端工具設定，優先確保出門隨時連得上。</div>
+          </div>
+          <div class="q-opt-tok zero">0 tok</div>
+        </label>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="q-card">
+      <div class="q-head">
+        <span class="q-num">選擇題 3 / 3・佔技能目錄 81%</span>
+        <span style="font-size:13px;color:var(--muted);">雲端同步 16 支（51%）＋ 官方內建 16 支（29.7%）</span>
+      </div>
+      <h3>雲端自動同步＋官方內建的 32 支技能，要怎麼關？</h3>
+      <div class="q-options">
+        <label class="q-opt selected">
+          <input type="radio" name="q3" value="A" data-tok="1700" checked>
+          <div>
+            <div class="q-opt-title">A. 精準關零使用版<span class="rec-pill">推薦</span></div>
+            <div class="q-opt-desc">整理一份清單，協助您在 Claude.ai 網頁端關閉 <strong>9 支從未用過的雲端同步技能</strong>（如 Android/iPhone 小工具、morning、pptx、xlsx 等，約 1,658 tok；本地 <code>synced/</code> 剛在 01:44 被雲端自動重刷，只有網頁端關才不會長回來！），並實測官方 <code>disableBundledSkills</code> 是否支援細分開關。</div>
+          </div>
+          <div class="q-opt-tok">再省 ~1,700～2,400 tok</div>
+        </label>
+        <label class="q-opt">
+          <input type="radio" name="q3" value="B" data-tok="3400">
+          <div>
+            <div class="q-opt-title">B. 全關官方內建＋關 9 支雲端同步</div>
+            <div class="q-opt-desc">直接開啟 <code>CLAUDE_CODE_DISABLE_BUNDLED_SKILLS=1</code>（再省 ~1,779 tok）＋網頁端關 9 支同步技能。注意：會連 <code>artifact-design</code>（用 12 次）、<code>update-config</code>（用 8 次）、<code>dataviz</code> 一併隱藏。</div>
+          </div>
+          <div class="q-opt-tok">再省 ~3,400 tok</div>
+        </label>
+        <label class="q-opt">
+          <input type="radio" name="q3" value="C" data-tok="0">
+          <div>
+            <div class="q-opt-title">C. 維持現狀</div>
+            <div class="q-opt-desc">暫不更動雲端同步與官方內建技能（只靠無損刀 ④ 歸檔自己寫的 12 支低頻技能）。</div>
+          </div>
+          <div class="q-opt-tok zero">0 tok</div>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: CLAUDE.md Anatomy SVG -->
+  <section class="section reveal">
+    <span class="sec-tag blue">📐 實測解剖圖</span>
+    <h2><code>~/.claude/CLAUDE.md</code> 真實比例（總計 29,918 bytes）</h2>
+    <p class="sec-desc">一眼看懂為什麼應該先瘦身《執行細則》，而非輕易動到《特助心法》正典：</p>
+    <div class="anatomy-grid">
+      <div style="text-align:center;">
+        <svg viewBox="0 0 260 260" width="240" height="240" role="img" aria-label="CLAUDE.md 檔案比例圓餅圖">
+          <!-- r=86, C=540.35 -->
+          <!-- ZHIXINGXIZE 44.9% = 242.6 -->
+          <circle cx="130" cy="130" r="86" fill="none" stroke="#dc2626" stroke-width="38"
+            stroke-dasharray="242.6 540.35" stroke-dashoffset="0" transform="rotate(-90 130 130)"/>
+          <!-- XINFA 31.5% = 170.2 -->
+          <circle cx="130" cy="130" r="86" fill="none" stroke="#c98a2b" stroke-width="38"
+            stroke-dasharray="170.2 540.35" stroke-dashoffset="-242.6" transform="rotate(-90 130 130)"/>
+          <!-- Constitution 13.1% = 70.8 -->
+          <circle cx="130" cy="130" r="86" fill="none" stroke="#14213d" stroke-width="38"
+            stroke-dasharray="70.8 540.35" stroke-dashoffset="-412.8" transform="rotate(-90 130 130)"/>
+          <!-- Bottom 10.5% = 56.7 -->
+          <circle cx="130" cy="130" r="86" fill="none" stroke="#64748b" stroke-width="38"
+            stroke-dasharray="56.7 540.35" stroke-dashoffset="-483.6" transform="rotate(-90 130 130)"/>
+          <text x="130" y="122" text-anchor="middle" font-size="22" font-weight="800" fill="#14213d">13,022 字</text>
+          <text x="130" y="148" text-anchor="middle" font-size="13" fill="#526074">約 ~10,863 tok</text>
+        </svg>
+      </div>
+      <div class="legend-list">
+        <div class="legend-row">
+          <div class="legend-left"><span class="dot" style="background:#dc2626;"></span><span><strong>執行細則 N1～N11</strong>（自動鏡像）</span></div>
+          <span class="legend-val">44.9%・13,429 B</span>
+        </div>
+        <div class="legend-row">
+          <div class="legend-left"><span class="dot" style="background:#c98a2b;"></span><span><strong>特助心法＋21 守則</strong>（自動鏡像）</span></div>
+          <span class="legend-val">31.5%・9,428 B</span>
+        </div>
+        <div class="legend-row">
+          <div class="legend-left"><span class="dot" style="background:#14213d;"></span><span><strong>頂部作戰憲法</strong>（5 條核心）</span></div>
+          <span class="legend-val">13.1%・3,927 B</span>
+        </div>
+        <div class="legend-row">
+          <div class="legend-left"><span class="dot" style="background:#64748b;"></span><span><strong>底部規則區</strong>（多處與憲法重複）</span></div>
+          <span class="legend-val">10.5%・3,134 B</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Full 62 Skills Inventory -->
+  <section class="section reveal">
+    <span class="sec-tag">📚 62 支技能完整清冊</span>
+    <h2>誰吃掉技能目錄？雲端同步 51%、內建 30%、您自己只有 19%</h2>
+    <p class="sec-desc">使用次數直接讀取 <code>~/.claude.json</code> 真實 <code>skillUsage</code> 統計。點按鈕篩選查看每一支技能：</p>
+
+    <div class="anatomy-grid" style="margin-bottom:14px;">
+      <div>
+        <div class="bar-row">
+          <div class="bar-head"><strong>☁️ 雲端同步（16 支｜9 支從未用過）</strong><span class="bar-tag" style="background:#ede9fe;color:#5b21b6;">11,311 字（51.0%）</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:51%;background:#6d28d9;">~3,106 tok</div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><strong>🧰 官方內建（16 支｜8 支從未用過）</strong><span class="bar-tag" style="background:#e0f2fe;color:#075985;">6,593 字（29.7%）</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:29.7%;background:#0284c7;">~1,779 tok</div></div>
+        </div>
+        <div class="bar-row" style="margin-bottom:0;">
+          <div class="bar-head"><strong>👤 教練自訂（30 支｜12 支可歸檔）</strong><span class="bar-tag" style="background:#fef3c7;color:#92400e;">4,261 字（19.2%）</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:19.2%;background:#d97706;">~3,060 tok</div></div>
+        </div>
+      </div>
+      <div class="note-box" style="margin-top:0;">
+        <strong>💡 小發現（3 秒看懂）：</strong><br>
+        為什麼 <code>user</code> 字數只佔 19.2% 卻估算 3,060 tok？因為您寫的是<strong>繁體中文</strong>（每字約 1.15 tok），而英文技能約 0.27 tok／字。即便如此，最大可省來源依然是<strong>9 支零使用的雲端同步技能（~1,658 tok）</strong>和<strong>12 支重複/0次自訂技能（~1,000 tok）</strong>！
+      </div>
+    </div>
+
+    <div class="filter-bar" id="skill-filters">
+      <button class="f-btn active" data-filter="all">全部（62）</button>
+      <button class="f-btn" data-filter="synced">雲端同步（16）</button>
+      <button class="f-btn" data-filter="builtin">官方內建（16）</button>
+      <button class="f-btn" data-filter="user">教練自訂（30）</button>
+      <button class="f-btn" data-filter="unused">建議停用／歸檔</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>來源</th>
+            <th>技能名稱</th>
+            <th>字數</th>
+            <th>估 tok</th>
+            <th>使用次數</th>
+            <th>建議處置</th>
+          </tr>
+        </thead>
+        <tbody id="skill-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Section 8: Next steps -->
+  <section class="section reveal">
+    <span class="sec-tag green">🚀 執刀流程保證</span>
+    <h2>教練一句點頭後，我會這樣安全完成並驗收</h2>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h3>先完整備份</h3>
+        <p>把要改的 <code>settings.json</code>、<code>CLAUDE.md</code>、同步腳本與開工 Hook 整包複製到獨立備份資料夾，10 秒就能一鍵還原。</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h3>精準執刀＋留痕跡</h3>
+        <p>依您拍板的選項逐項施工（含同步腳本與一鍵 MCP 開關），全部跑過語法驗證並 commit + push 回報 hash。</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h3>開新對話實測對比</h3>
+        <p>真正開一場新對話量測瘦身前後的真實 <code>cache_creation_input_tokens</code>，並把最終前後對照圖表回報給您驗收！</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  大樹教練特助系統・Mac Claude Code 第二輪大瘦身藍圖｜依據 <code>5f3ba3e8.jsonl</code>、<code>203e1128.jsonl</code>、<code>~/.claude/CLAUDE.md</code> 與 <code>~/.claude.json</code> 實測產出（2026-12-26）｜未改動任何核心設定檔
+</footer>
+
+<script>
+const SKILLS = [{"name": "anthropic-skills:google-workspace", "src": "synced", "srcLabel": "雲端同步", "chars": 991, "tok": 268, "used": 0, "action": "建議關閉", "note": "Read this before the first Google Drive, Docs, Sheets or Slides connecto…"}, {"name": "anthropic-skills:pptx", "src": "synced", "srcLabel": "雲端同步", "chars": 985, "tok": 266, "used": 0, "action": "建議關閉", "note": "Use this skill any time a .pptx or .potx file is involved in any way — a…"}, {"name": "anthropic-skills:xlsx", "src": "synced", "srcLabel": "雲端同步", "chars": 973, "tok": 263, "used": 0, "action": "建議關閉", "note": "Use this skill any time a spreadsheet file is the primary input or outpu…"}, {"name": "anthropic-skills:iphone-widget-builder", "src": "synced", "srcLabel": "雲端同步", "chars": 849, "tok": 229, "used": 0, "action": "建議關閉", "note": "Makes a Home or Lock Screen widget for the Claude app on iPhone or iPad.…"}, {"name": "anthropic-skills:android-widget-builder", "src": "synced", "srcLabel": "雲端同步", "chars": 843, "tok": 228, "used": 0, "action": "建議關閉", "note": "Makes, changes or fixes a Home Screen or lock screen widget for the Clau…"}, {"name": "anthropic-skills:deep-research", "src": "synced", "srcLabel": "雲端同步", "chars": 604, "tok": 163, "used": 0, "action": "建議關閉", "note": "Use this skill when the user's prompt requires (1) researching a topic a…"}, {"name": "anthropic-skills:morning", "src": "synced", "srcLabel": "雲端同步", "chars": 367, "tok": 99, "used": 0, "action": "建議關閉", "note": "Render the user's morning brief as a styled HTML artifact, or set it up …"}, {"name": "anthropic-skills:skill-creator", "src": "synced", "srcLabel": "雲端同步", "chars": 353, "tok": 95, "used": 0, "action": "建議關閉", "note": "Create new skills, modify and improve existing skills, and measure skill…"}, {"name": "anthropic-skills:import-memory", "src": "synced", "srcLabel": "雲端同步", "chars": 173, "tok": 47, "used": 0, "action": "建議關閉", "note": "Import a memory export from another AI assistant into Claude's memory — …"}, {"name": "anthropic-skills:docs", "src": "synced", "srcLabel": "雲端同步", "chars": 1029, "tok": 278, "used": 1, "action": "保留", "note": "docs (editable docs people share and comment on; the default for any doc…"}, {"name": "anthropic-skills:built-in-browser", "src": "synced", "srcLabel": "雲端同步", "chars": 854, "tok": 231, "used": 1, "action": "保留", "note": "Read this skill before the first step that uses the built-in browser, th…"}, {"name": "anthropic-skills:pdf", "src": "synced", "srcLabel": "雲端同步", "chars": 461, "tok": 124, "used": 1, "action": "保留", "note": "Use this skill whenever the user wants to do anything with PDF files. Th…"}, {"name": "anthropic-skills:add-suno-song-to-event-page", "src": "synced", "srcLabel": "雲端同步", "chars": 117, "tok": 83, "used": 1, "action": "保留", "note": "把 Suno 音樂（歌曲、封面、歌詞）加進大樹教練既有的活動網頁並重新打包上傳。只要提到 Suno、放音樂到網頁、加歌詞到活動頁，就使用。"}, {"name": "anthropic-skills:computer-use", "src": "synced", "srcLabel": "雲端同步", "chars": 967, "tok": 261, "used": 2, "action": "保留", "note": "Read this skill before the first step of any request to do something in …"}, {"name": "anthropic-skills:docx", "src": "synced", "srcLabel": "雲端同步", "chars": 959, "tok": 259, "used": 3, "action": "保留", "note": "Use this skill whenever the user wants to create, read, edit, or manipul…"}, {"name": "anthropic-skills:chrome-browser", "src": "synced", "srcLabel": "雲端同步", "chars": 786, "tok": 212, "used": 6, "action": "保留", "note": "Read this skill before the first step that uses Claude in Chrome, the br…"}, {"name": "code-review", "src": "builtin", "srcLabel": "官方內建", "chars": 994, "tok": 268, "used": 0, "action": "可評估關閉", "note": "Review the current diff, or a PR number/branch/path target, for correctn…"}, {"name": "schedule", "src": "builtin", "srcLabel": "官方內建", "chars": 381, "tok": 103, "used": 0, "action": "可評估關閉", "note": "Create, update, list, or run scheduled cloud agents (routines) that exec…"}, {"name": "run", "src": "builtin", "srcLabel": "官方內建", "chars": 368, "tok": 99, "used": 0, "action": "可評估關閉", "note": "Launch and drive this project's app to see a change working. Use when as…"}, {"name": "plugin-authoring", "src": "builtin", "srcLabel": "官方內建", "chars": 268, "tok": 72, "used": 0, "action": "可評估關閉", "note": "Make a mod: a change to Claude's own interface or behaviour, such as a l…"}, {"name": "keybindings-help", "src": "builtin", "srcLabel": "官方內建", "chars": 248, "tok": 67, "used": 0, "action": "可評估關閉", "note": "Use when the user wants to customize keyboard shortcuts, rebind keys, ad…"}, {"name": "artifact-diagramming", "src": "builtin", "srcLabel": "官方內建", "chars": 205, "tok": 55, "used": 0, "action": "可評估關閉", "note": "Diagramming know-how for Artifacts - when a picture earns its place, how…"}, {"name": "simplify", "src": "builtin", "srcLabel": "官方內建", "chars": 188, "tok": 51, "used": 0, "action": "可評估關閉", "note": "Review the changed code for reuse, simplification, efficiency, and altit…"}, {"name": "security-review", "src": "builtin", "srcLabel": "官方內建", "chars": 90, "tok": 24, "used": 0, "action": "可評估關閉", "note": "Complete a security review of the pending changes on the current branch"}, {"name": "dataviz", "src": "builtin", "srcLabel": "官方內建", "chars": 1447, "tok": 391, "used": 1, "action": "保留", "note": "Use this skill whenever you are about to create ANY chart, graph, plot, …"}, {"name": "loop", "src": "builtin", "srcLabel": "官方內建", "chars": 344, "tok": 93, "used": 1, "action": "保留", "note": "Run a prompt or slash command on a recurring interval (e.g. /loop 5m /fo…"}, {"name": "fewer-permission-prompts", "src": "builtin", "srcLabel": "官方內建", "chars": 191, "tok": 52, "used": 1, "action": "保留", "note": "Scan your transcripts for common read-only Bash and MCP tool calls, then…"}, {"name": "init", "src": "builtin", "srcLabel": "官方內建", "chars": 67, "tok": 18, "used": 1, "action": "保留", "note": "Initialize a new CLAUDE.md file with codebase documentation"}, {"name": "artifact-capabilities", "src": "builtin", "srcLabel": "官方內建", "chars": 734, "tok": 198, "used": 2, "action": "保留", "note": "Runtime capabilities a published Artifact page can be granted — behavior…"}, {"name": "claude-api", "src": "builtin", "srcLabel": "官方內建", "chars": 164, "tok": 44, "used": 3, "action": "保留", "note": "Reference for the Claude API / Anthropic SDK — model ids, pricing, param…"}, {"name": "update-config", "src": "builtin", "srcLabel": "官方內建", "chars": 707, "tok": 191, "used": 8, "action": "保留", "note": "Use this skill to configure the Claude Code harness via settings.json. A…"}, {"name": "artifact-design", "src": "builtin", "srcLabel": "官方內建", "chars": 197, "tok": 53, "used": 12, "action": "保留", "note": "Design guidance and fundamentals for Artifacts. - Load before writing an…"}, {"name": "macos-headless-chrome-keychain", "src": "user", "srcLabel": "教練自訂", "chars": 239, "tok": 102, "used": 0, "action": "保留", "note": "macOS 上用 headless Chrome 自動化抓「需要登入的網站」（cookie 登入）時，踩到 cookie 解不開、被導去登入頁的…"}, {"name": "cron-verification", "src": "user", "srcLabel": "教練自訂", "chars": 225, "tok": 61, "used": 0, "action": "可歸檔", "note": "Use whenever creating, editing, or relying on a scheduled/cron job. The …"}, {"name": "commit-on-promise", "src": "user", "srcLabel": "教練自訂", "chars": 189, "tok": 66, "used": 0, "action": "可歸檔", "note": "Use immediately whenever you tell 教練 \"我來做\"/\"我會處理\"/\"我幫你弄好\" or report a ta…"}, {"name": "coach-verbatim-report", "src": "user", "srcLabel": "教練自訂", "chars": 128, "tok": 123, "used": 0, "action": "保留", "note": "教練要保留這場對話自己說過的每一句話時使用——「原話報告書」「逐字報告」「把我說的話一字不漏做成網頁」「下一個對話要完整保留我說過的話」「教練原…"}, {"name": "bni-training-invoice", "src": "user", "srcLabel": "教練自訂", "chars": 127, "tok": 115, "used": 0, "action": "保留", "note": "BNI 培訓費／入會續約發票相關時使用——「某某開過票沒」「是二聯還是三聯」「統編多少」「欠多少」「幫某某開發票」「開票」「ezPay」。先查紀…"}, {"name": "existence-verification-voice-correction", "src": "user", "srcLabel": "教練自訂", "chars": 86, "tok": 58, "used": 0, "action": "可歸檔", "note": "教練說出陌生詞、疑似語音諧音或上下文接不上時使用：先問不猜（#18），查證存在再動手。"}, {"name": "engineering-verification-discipline", "src": "user", "srcLabel": "教練自訂", "chars": 76, "tok": 50, "used": 0, "action": "可歸檔", "note": "多步驟程式開發任務：改前說清假設、做小步驗證、跑完真實測試才報完工（#03"}, {"name": "image-visual-delivery-check", "src": "user", "srcLabel": "教練自訂", "chars": 68, "tok": 46, "used": 0, "action": "可歸檔", "note": "交付任何截圖、AI 出圖或圖表給教練前，必須自己先開圖親眼驗收（#03）。"}, {"name": "reverse-engineer-anything", "src": "user", "srcLabel": "教練自訂", "chars": 67, "tok": 38, "used": 0, "action": "可歸檔", "note": "針對原生／Electron／網頁／套件執行逆向分析時使用（REA MCP）。"}, {"name": "project-context-glossary", "src": "user", "srcLabel": "教練自訂", "chars": 66, "tok": 49, "used": 0, "action": "可歸檔", "note": "進入含資料庫／前後端的大型軟體專案前，先讀取專案術語表與架構地圖（#02）。"}, {"name": "pre-commit-code-review", "src": "user", "srcLabel": "教練自訂", "chars": 61, "tok": 42, "used": 0, "action": "可歸檔", "note": "提交非微小程式碼修改或互動網頁前，先做 diff 審查與邊界條件檢查。"}, {"name": "subeasy-mcp", "src": "user", "srcLabel": "教練自訂", "chars": 55, "tok": 36, "used": 0, "action": "可歸檔", "note": "字幕 SRT 匯入、影音下載轉錄、翻譯校對與媒體轉檔（SubEasy MCP）。"}, {"name": "memory-write-discipline", "src": "user", "srcLabel": "教練自訂", "chars": 235, "tok": 66, "used": 1, "action": "可歸檔", "note": "Use whenever deciding whether to write something into 試金石/distill/memory…"}, {"name": "web-showcase-motion", "src": "user", "srcLabel": "教練自訂", "chars": 232, "tok": 201, "used": 1, "action": "保留", "note": "教練要做「品牌展示型網頁」的動態手法時使用——「做像 taroil 那種展示網頁」「滾輪數字」「滿版影片捲動縮成卡片」「跑馬燈客戶牆」「文字升起…"}, {"name": "disk-space-ssd-offload", "src": "user", "srcLabel": "教練自訂", "chars": 192, "tok": 157, "used": 1, "action": "保留", "note": "本機磁碟（C 槽／Mac 內建硬碟）不夠、要評估或把東西搬到外接 SSD 時使用——「磁碟滿了」「空間不夠」「哪些可以搬到 SSD」「搬過去」「…"}, {"name": "pptx-brand-background", "src": "user", "srcLabel": "教練自訂", "chars": 188, "tok": 160, "used": 1, "action": "保留", "note": "把「每頁一張圖」的簡報（NotebookLM 匯出的 PDF、或一資料夾圖片）套進指定底圖，輸出 .pptx。底圖不限品牌（BNI、公司版型、邊…"}, {"name": "netlify-deploy-rules", "src": "user", "srcLabel": "教練自訂", "chars": 138, "tok": 75, "used": 1, "action": "保留", "note": "要部署或更新任何 Netlify 網站時使用（zip＋curl API 推送、_headers、Content-Type、Windows 打包）…"}, {"name": "task-kickoff-identity-and-direction", "src": "user", "srcLabel": "教練自訂", "chars": 78, "tok": 50, "used": 1, "action": "可歸檔", "note": "新任務開工確認所在環境（Mac／終端機／手機）與目標方向，避免做錯方向（#02"}, {"name": "citation-verification", "src": "user", "srcLabel": "教練自訂", "chars": 68, "tok": 54, "used": 1, "action": "可歸檔", "note": "引用《特助心法》守則原文、過往對話或先前承諾時，必須直接讀原檔核對一字不差（#21）。"}, {"name": "image-fix-text", "src": "user", "srcLabel": "教練自訂", "chars": 116, "tok": 103, "used": 2, "action": "保留", "note": "教練要改圖上的字時使用——「名字打錯」「這幾個字改一下」「EDM 上的字錯了」「LOGO 換掉」「圖上錯字」。一行程式擦掉錯字重畫、換 LOGO…"}, {"name": "danger-command-five-gates", "src": "user", "srcLabel": "教練自訂", "chars": 79, "tok": 46, "used": 2, "action": "保留", "note": "執行不可逆高風險指令（rm -rf／git reset --hard／清資料庫）前必過五道確認閘門。"}, {"name": "bigtree-event-signup", "src": "user", "srcLabel": "教練自訂", "chars": 129, "tok": 122, "used": 3, "action": "保留", "note": "教練要活動頁能報名、或要做新場次時使用——「線上報名 SOP」「加上報名」「加一個立即報名」「網路報名」「做一場新的」「照上次那場複製」「新增場…"}, {"name": "system-health-check", "src": "user", "srcLabel": "教練自訂", "chars": 160, "tok": 158, "used": 4, "action": "保留", "note": "教練說「健康檢查」「系統檢查」「盤查一下」「一切都正常嗎」「東西有沒有不見」「登出／重開機之後檢查」「網站是不是掛了」時使用。一次跑完兩個主資料…"}, {"name": "tava-phone-to-curated", "src": "user", "srcLabel": "教練自訂", "chars": 241, "tok": 166, "used": 6, "action": "保留", "note": "教練人不在電腦前、用手機走「TAVA 做網頁 → Claude 出圖、組合、打包 → 上架策展中心 → 公開連結」時使用。觸發：教練貼 tava…"}, {"name": "bigtree-web-feature-clone", "src": "user", "srcLabel": "教練自訂", "chars": 209, "tok": 178, "used": 7, "action": "保留", "note": "教練丟一個網頁/網站，說「我想做出這個功能」「這個特效怎麼做的」「照這個網站做一個」「拆解這個網頁」「逆向工程」「用 REA」時使用。用 REA…"}, {"name": "jarvis-self-optimize", "src": "user", "srcLabel": "教練自訂", "chars": 200, "tok": 191, "used": 12, "action": "保留", "note": "教練說「賈維斯自檢」「賈維斯智慧體的自我檢測系統」「優化系統」「最佳化系統」「規則有沒有重複／矛盾／太多」「檢查系統會不會越用越笨」時使用。依《…"}, {"name": "lk888-project-style-images", "src": "user", "srcLabel": "教練自訂", "chars": 161, "tok": 144, "used": 16, "action": "保留", "note": "網頁、簡報、文件等專案需要圖片時使用。先讀懂「當下這個專案」既有的畫風、色彩與調性，整理成風格卡，再用 LK888（gpt-image-2）自己…"}, {"name": "bigtree-publish-site", "src": "user", "srcLabel": "教練自訂", "chars": 157, "tok": 130, "used": 20, "action": "保留", "note": "教練要把一個網站／作品放上 event.bymyway.com 時使用——「上架」「走大樹創作 SOP」「走策展 SOP」「放到策展中心」「收進…"}, {"name": "bigtree-web-edit", "src": "user", "srcLabel": "教練自訂", "chars": 158, "tok": 161, "used": 39, "action": "保留", "note": "教練要改既有網頁時使用——「改網頁」「這頁改一下」「字太小」「照片換一張」「這段文字改成…」「為什麼網頁沒變」「手機版跑掉」。從找到網頁背後的檔…"}, {"name": "junshi-shutdown-summary", "src": "user", "srcLabel": "教練自訂", "chars": 133, "tok": 112, "used": 111, "action": "保留", "note": "教練說「總結」「總結上傳」「總結一下」「收工」「總」「我要開新對話」時使用。照執行細則 N9 收工：寫一個檔、跑一支程式，commit＋push…"}];
+const BASE_TOK = 96700;
+
+function updateSim() {
+  let saved = 0;
+  let safeCount = 0;
+  document.querySelectorAll('.cut-cb').forEach(cb => {
+    if (cb.checked) {
+      saved += Number(cb.dataset.tok);
+      safeCount++;
+    }
+  });
+  const q1 = document.querySelector('input[name="q1"]:checked');
+  const q2 = document.querySelector('input[name="q2"]:checked');
+  const q3 = document.querySelector('input[name="q3"]:checked');
+  saved += Number(q1.dataset.tok) + Number(q2.dataset.tok) + Number(q3.dataset.tok);
+
+  document.querySelectorAll('.q-opt').forEach(el => {
+    const inp = el.querySelector('input');
+    el.classList.toggle('selected', inp && inp.checked);
+  });
+
+  const after = Math.max(30000, BASE_TOK - saved);
+  const pct = (saved / BASE_TOK * 100).toFixed(1);
+  document.getElementById('sim-after').textContent = `~${after.toLocaleString()} tok`;
+  const note2B = q2.value === 'B' ? '（切換純終端機模式時）' : '';
+  document.getElementById('sim-saved').textContent = `共省下 ~${saved.toLocaleString()} tokens（-${pct}%）${note2B}｜基準：96,700 tok`;
+  document.getElementById('sim-bar').style.width = `${Math.max(15, (after / BASE_TOK) * 100).toFixed(1)}%`;
+
+  const safeLabel = safeCount === 6 ? '全選無損刀' : (safeCount === 0 ? '不做無損刀' : `勾選 ${safeCount} 把無損刀`);
+  const recTail = (q1.value === 'A' && q2.value === 'A' && q3.value === 'A' && safeCount === 6) ? '（照推薦執行）' : '';
+  document.getElementById('sim-reply').textContent = `${safeLabel} ＋ 1${q1.value} 2${q2.value} 3${q3.value}${recTail}`;
+}
+
+document.querySelectorAll('.cut-cb, input[name="q1"], input[name="q2"], input[name="q3"]').forEach(el => {
+  el.addEventListener('change', updateSim);
+});
+updateSim();
+
+function copyReply() {
+  const txt = document.getElementById('sim-reply').textContent;
+  navigator.clipboard.writeText(txt).then(() => {
+    const btn = document.getElementById('copy-btn');
+    btn.textContent = '✅ 已複製！貼到對話框即可';
+    setTimeout(() => btn.textContent = '📋 一鍵複製指令', 2000);
+  }).catch(() => {
+    prompt('請手動複製這句回覆：', txt);
+  });
+}
+
+// Render skills table
+const tbody = document.getElementById('skill-tbody');
+function renderSkills(filter) {
+  const list = SKILLS.filter(s => {
+    if (filter === 'all') return true;
+    if (filter === 'unused') return s.action !== '保留';
+    return s.src === filter;
+  });
+  tbody.innerHTML = list.map(s => {
+    const srcCls = s.src === 'synced' ? 'src-synced' : (s.src === 'builtin' ? 'src-builtin' : 'src-user');
+    const actCls = s.action === '保留' ? 'act-keep' : (s.action === '可評估關閉' ? 'act-eval' : 'act-cut');
+    return `<tr>
+      <td><span class="src-pill ${srcCls}">${s.srcLabel}</span></td>
+      <td><code>${s.name}</code></td>
+      <td>${s.chars}</td>
+      <td>~${s.tok}</td>
+      <td>${s.used === 0 ? '<span style="color:#b83227;font-weight:700;">0</span>' : s.used}</td>
+      <td class="${actCls}">${s.action}</td>
+    </tr>`;
+  }).join('');
+}
+renderSkills('all');
+
+document.querySelectorAll('#skill-filters .f-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#skill-filters .f-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderSkills(btn.dataset.filter);
+  });
+});
+
+// Scroll progress bar
+window.addEventListener('scroll', () => {
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = h > 0 ? (window.scrollY / h) * 100 : 0;
+  document.getElementById('scroll-progress').style.width = pct + '%';
+}, { passive: true });
+
+// Reveal on scroll
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
