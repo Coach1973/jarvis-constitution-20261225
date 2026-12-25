@@ -738,7 +738,7 @@
     <h1>Mac 版 Claude Code 第二輪大瘦身・實測完工報告</h1>
     <p class="lead">
       已依教練親口拍板（<strong>6 把無損刀全選 ＋ 1A 平衡守護 ＋ 2B 本機優先按需遠端 ＋ 3A 精準關零使用技能</strong>）完成施工、語法驗證、<strong>《特助心法》SHA-256 逐字零變動比對</strong>與真實開工實測！
-      純本機開工首輪從遠端 <strong>96,700 tokens</strong> 大降為 <strong>48,822 tokens（-49.5%，接近腰斬！）</strong>，且目前 3 個活著的手機遠端對話完好無傷。
+      純本機開工首輪從遠端 <strong>96,700 tokens</strong> 大降為 <strong>46,679 tokens（-51.7%，正式突破腰斬！）</strong>（含追加關閉 7 個零用／低頻＋Plaud 雲端連接器，聯想端 Plaud 完好不受影響），且目前 3 個活著的手機遠端對話完好無傷。
     </p>
     <div class="kpi-grid">
       <div class="kpi-card">
@@ -753,13 +753,13 @@
       </div>
       <div class="kpi-card" style="border-color:#6ee7b7;background:rgba(23,111,67,0.22);">
         <div class="kpi-label">瘦身後・純本機實測</div>
-        <div class="kpi-value" style="color:#6ee7b7;">48,822</div>
-        <div class="kpi-sub">7bf88c3a・Sonnet 5[1m]</div>
+        <div class="kpi-value" style="color:#6ee7b7;">46,679</div>
+        <div class="kpi-sub">9693cd59・Sonnet 5[1m]</div>
       </div>
       <div class="kpi-card" style="border-color:#f8dfa5;">
         <div class="kpi-label">真實降幅（vs 遠端）</div>
-        <div class="kpi-value" style="color:#f8dfa5;">-49.5%</div>
-        <div class="kpi-sub">省 47,878 tok｜vs 本機 -9.8%</div>
+        <div class="kpi-value" style="color:#f8dfa5;">-51.7%</div>
+        <div class="kpi-sub">省 50,021 tok｜vs 本機 -13.8%</div>
       </div>
     </div>
   </div>
@@ -791,11 +791,18 @@
       </div>
       <div class="bar-row">
         <div class="bar-head">
-          <strong>After・純本機終端機（<code>7bf88c3a</code>・Sonnet 5[1m]・本輪完工實測）</strong>
-          <span class="bar-tag tag-good">48,822 tok（-49.5%・大省 47,878 tok！）</span>
+          <strong>After・第二輪完工（<code>7bf88c3a</code>・Sonnet 5[1m]・純本機）</strong>
+          <span class="bar-tag tag-good">48,822 tok（-49.5%）</span>
         </div>
-        <div class="bar-track"><div class="bar-fill" style="width:50.5%;background:linear-gradient(90deg,#176f43,#10b981);">48,822</div></div>
-        <div class="bar-note">實際組成：<code>cache_creation_input_tokens=48,820</code> ＋ <code>input_tokens=2</code> ＋ <code>cache_read=0</code>；開工回報 4 行乾淨利落、零擅自開跑！</div>
+        <div class="bar-track"><div class="bar-fill" style="width:50.5%;background:linear-gradient(90deg,#0f766e,#14b8a6);">48,822</div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-head">
+          <strong>After・最終完工（<code>9693cd59</code>・追加關 7 個雲端連接器）</strong>
+          <span class="bar-tag tag-good">46,679 tok（-51.7%・大省 50,021 tok！）</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:48.3%;background:linear-gradient(90deg,#176f43,#10b981);">46,679</div></div>
+        <div class="bar-note">實際組成：<code>cache_creation=23,951</code> ＋ <code>cache_read=22,726</code> ＋ <code>input=2</code>（總計 46,679 tok）；較純本機瘦身前（54,134）再大省 <strong>7,455 tok（-13.8%）</strong>！</div>
       </div>
     </div>
 
@@ -854,6 +861,11 @@
             <td>實測 <code>disableBundledSkills</code> 只能全關；但原生 <strong><code>skillOverrides</code> 支援逐支精準關閉</strong>！已實測 <strong>17/17 支（8 內建＋9 雲端同步）</strong>於 <code>system.init</code> 全數隱藏（62 支 → <strong>37 支</strong>）</td>
             <td class="act-keep">✅ 17/17 生效</td>
           </tr>
+          <tr>
+            <td><strong>追加第三輪・雲端連接器瘦身</strong><br><code>disabledMcpServers</code>（僅本機）</td>
+            <td>掃描 3,127 份歷史紀錄後，本機關閉 <strong>7 個零用／低頻＋Plaud</strong>（Slack 0次、Google Slides 0次、Google Sheets 0次、Google Docs 1次、Plaud 7次留聯想、Calendar 9次、Trello 15次），只留 <strong>Claude Docs（463次）、Google Drive（77次）、Gmail（32次）</strong>；工具數 <code>123 → 79</code>，再省 <strong>2,143 tok</strong>（聯想端 Plaud 完好不受影響）</td>
+            <td class="act-keep">✅ 7/7 已關閉</td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -862,7 +874,7 @@
       <div class="duo-card highlight">
         <div style="font-size:13px;font-weight:700;color:var(--green);">⚡ 2B 日常指令速查卡（已寫入 <code>~/.zshrc</code>）</div>
         <ul style="padding-left:18px;margin:8px 0 0;font-size:14.5px;">
-          <li><strong>電腦日常：</strong>直接打 <code>claude</code>（0 遠端工具，首輪僅 ~4.88 萬 tok）</li>
+          <li><strong>電腦日常：</strong>直接打 <code>claude</code>（0 遠端工具，首輪僅 ~4.67 萬 tok）</li>
           <li><strong>查狀態：</strong><code>rc-status</code>（顯示開機自啟與活著的手機對話數）</li>
           <li><strong>出門前開啟遠端：</strong><code>rc-on</code>（按需啟動，不重設開機常駐）</li>
           <li><strong>收工關閉遠端：</strong><code>rc-off</code>（若仍有活著的手機對話會自動擋下提醒）</li>
@@ -884,7 +896,7 @@
       <strong>雲端留痕與 10 秒還原：</strong><br>
       • Workspace commit：<code>d92e3da28e</code>（7 支腳本＋<code>cloud_sync/GLOBAL_CLAUDE.md</code>）＆ <code>2836c58aee</code>（同步時間戳記），已推上 <code>Coach1973/mac-openclaw-workflows</code>。<br>
       • 完整備份位置：<code>~/.claude/backups/slim-r2-20261226/</code>；若任何情況想回到執刀前狀態，只需執行：<code>bash ~/.claude/backups/slim-r2-20261226/restore.sh</code>。<br>
-      • <strong>第三輪潛力發現（順手備忘，未動手）：</strong>本機 <code>system.init</code> 另偵測到帳號帶入 <strong>10 個 claude.ai 雲端連接器</strong>（含 Trello、Slack〔needs-auth〕、Google Slides/Sheets/Docs、Plaud 等共 <strong>97 支延遲工具</strong>），未來若想再進一步瘦身，可關閉不常用的雲端連接器。
+      • <strong>第三輪雲端連接器已收官：</strong>已透過本機 <code>~/.claude.json</code> 的 <code>disabledMcpServers</code> 精準關閉 7 個連接器（備份檔：<code>~/.claude/backups/slim-r2-20261226/claude.json.before-r3-connectors</code>）；隨時可在 Claude 內輸入 <code>/mcp enable</code> 1 秒重開，且<strong>不影響聯想電腦使用 Plaud</strong>。
     </div>
   </section>
 
@@ -1363,7 +1375,7 @@
 </main>
 
 <footer>
-  大樹教練特助系統・Mac Claude Code 第二輪大瘦身藍圖｜依據 <code>5f3ba3e8.jsonl</code>、<code>203e1128.jsonl</code>、<code>~/.claude/CLAUDE.md</code> 與 <code>~/.claude.json</code> 實測產出（2026-12-26）｜已於 2026-12-26 執刀完工並以 <code>7bf88c3a.jsonl</code> 實測驗收（commit <code>d92e3da28e</code> / <code>2836c58aee</code>）
+  大樹教練特助系統・Mac Claude Code 第二輪大瘦身藍圖｜依據 <code>5f3ba3e8.jsonl</code>、<code>203e1128.jsonl</code>、<code>~/.claude/CLAUDE.md</code> 與 <code>~/.claude.json</code> 實測產出（2026-12-26）｜已於 2026-12-26 執刀完工並以 <code>7bf88c3a.jsonl</code> 與 <code>9693cd59.jsonl</code> 實測驗收（commit <code>d92e3da28e</code> / <code>2836c58aee</code>）
 </footer>
 
 <script>
