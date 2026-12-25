@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>賈維斯自檢系統 v2.0｜雙體系雲端架構重構報告</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #FAF8F4;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F3EFE6;
+      --navy-deep: #0E172A;
+      --navy-mid: #1A2742;
+      --navy-soft: #283A5E;
+      --ink-main: #182230;
+      --ink-sub: #475467;
+      --ink-muted: #667085;
+      --gold: #C5962E;
+      --gold-bright: #E5B94E;
+      --gold-bg: #FDF7E7;
+      --emerald: #0E8A5F;
+      --emerald-bg: #ECFDF5;
+      --amber: #C97A12;
+      --amber-bg: #FFF7E6;
+      --crimson: #C93535;
+      --crimson-bg: #FEF2F2;
+      --border: #E6E0D4;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow-sm: 0 2px 10px rgba(14, 23, 42, 0.05);
+      --shadow-md: 0 12px 32px rgba(14, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-page);
+      color: var(--ink-main);
+      line-height: 1.75;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 1. 頂部捲動閱讀進度條 */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-bright), #10B981);
+      z-index: 9999;
+      transition: width 0.08s linear;
+    }
+
+    /* 頂部系列導覽列 */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      background: rgba(14, 23, 42, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(229, 185, 78, 0.22);
+    }
+    .top-nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      box-shadow: 0 0 0 0 rgba(229, 185, 78, 0.7);
+      animation: pulseRing 2.4s infinite;
+    }
+    .series-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .series-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      color: #CBD5E1;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: all 0.22s ease;
+    }
+    .series-pill:hover {
+      color: #FFFFFF;
+      border-color: var(--gold-bright);
+      transform: translateY(-1px);
+    }
+    .series-pill.active {
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: var(--navy-deep);
+      border-color: transparent;
+      box-shadow: 0 4px 16px rgba(229, 185, 78, 0.35);
+    }
+
+    /* 2. 首屏英雄區 + 光環漂浮呼吸 */
+    .hero {
+      position: relative;
+      background: radial-gradient(circle at 18% 20%, #1F3256 0%, var(--navy-deep) 62%);
+      color: #FFFFFF;
+      padding: 64px 20px 72px;
+      overflow: hidden;
+    }
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(55px);
+      pointer-events: none;
+      opacity: 0.35;
+      animation: ambientFloat 9s ease-in-out infinite;
+    }
+    .hero-orb-1 {
+      width: 360px;
+      height: 360px;
+      background: #E5B94E;
+      top: -120px;
+      right: -80px;
+    }
+    .hero-orb-2 {
+      width: 300px;
+      height: 300px;
+      background: #10B981;
+      bottom: -140px;
+      left: -60px;
+      animation-delay: -4.5s;
+    }
+    .hero-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 42px 42px;
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(229, 185, 78, 0.14);
+      border: 1px solid rgba(229, 185, 78, 0.45);
+      color: #FDE68A;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(30px, 5vw, 50px);
+      font-weight: 900;
+      line-height: 1.2;
+      letter-spacing: 0.02em;
+      margin-bottom: 16px;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, #FDE68A, #E5B94E, #6EE7B7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-lead {
+      font-size: clamp(16px, 2.2vw, 20px);
+      color: #E2E8F0;
+      max-width: 780px;
+      margin-bottom: 34px;
+      line-height: 1.75;
+    }
+
+    /* 首屏四格真實 KPI 卡片 */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .kpi-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-md);
+      padding: 20px 18px;
+      backdrop-filter: blur(8px);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .kpi-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(229, 185, 78, 0.55);
+    }
+    .kpi-label {
+      font-size: 13px;
+      color: #CBD5E1;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+    .kpi-num {
+      font-family: 'JetBrains Mono', 'Noto Sans TC', monospace;
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 800;
+      color: #FDE68A;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+    .kpi-num.green { color: #6EE7B7; }
+    .kpi-sub {
+      font-size: 12.5px;
+      color: #94A3B8;
+      line-height: 1.5;
+    }
+
+    /* 主內容區 */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 48px 20px 84px;
+    }
+    section {
+      margin-bottom: 64px;
+    }
+    .sec-head {
+      margin-bottom: 24px;
+    }
+    .sec-kicker {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .sec-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(24px, 3.2vw, 34px);
+      font-weight: 900;
+      color: var(--navy-deep);
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+    .sec-desc {
+      font-size: 16px;
+      color: var(--ink-sub);
+      max-width: 820px;
+    }
+
+    /* 進場顯影動畫（預設可見防截圖留白，進入視口時平滑微升） */
+    .reveal {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.will-animate {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    .reveal.will-animate.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 新舊對比兩欄卡片 */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .compare-box {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 26px 24px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .compare-box.old {
+      border-top: 5px solid var(--crimson);
+      background: linear-gradient(180deg, #FFF9F9 0%, #FFFFFF 30%);
+    }
+    .compare-box.new {
+      border-top: 5px solid var(--emerald);
+      background: linear-gradient(180deg, #F3FDF8 0%, #FFFFFF 30%);
+      box-shadow: var(--shadow-md);
+    }
+    .compare-box h3 {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .compare-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .compare-list li {
+      font-size: 15px;
+      color: var(--ink-main);
+      padding-left: 26px;
+      position: relative;
+      line-height: 1.65;
+    }
+    .compare-list li::before {
+      position: absolute;
+      left: 0;
+      top: 1px;
+      font-weight: 900;
+    }
+    .compare-box.old .compare-list li::before { content: "✕"; color: var(--crimson); }
+    .compare-box.new .compare-list li::before { content: "✓"; color: var(--emerald); }
+
+    /* 三大原典座標羅盤區 */
+    .compass-wrap {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .compass-visual {
+      background: var(--navy-deep);
+      border-radius: var(--radius-lg);
+      padding: 24px 18px;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+    .compass-svg {
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+      margin-bottom: 14px;
+    }
+    .orbit-spin {
+      transform-origin: 150px 150px;
+      animation: slowSpin 32s linear infinite;
+    }
+    .compass-caption {
+      font-size: 13px;
+      color: #CBD5E1;
+      line-height: 1.6;
+    }
+    .pillars-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .pillar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .pillar-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--gold-bg);
+      color: #8A620F;
+      border: 1px solid rgba(197, 150, 46, 0.3);
+      margin-bottom: 10px;
+    }
+    .pillar-card h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy-deep);
+      margin-bottom: 10px;
+    }
+    .verbatim-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .verbatim-chip {
+      background: var(--bg-soft);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      border-left: 3px solid var(--gold);
+    }
+    .verbatim-chip strong {
+      display: block;
+      color: var(--navy-deep);
+      font-size: 12.5px;
+      margin-bottom: 2px;
+    }
+    .quad-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .quad-item {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+    }
+    .quad-item strong {
+      color: var(--navy-deep);
+      display: block;
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+    .attribution-note {
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      text-align: right;
+    }
+
+    /* 六大方向互動體檢儀表板 */
+    .dir-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .dir-tab {
+      text-align: left;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 16px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      font-family: inherit;
+      position: relative;
+    }
+    .dir-tab:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      box-shadow: var(--shadow-sm);
+    }
+    .dir-tab.active {
+      background: var(--navy-deep);
+      border-color: var(--gold-bright);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-md);
+    }
+    .dir-tab-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .dir-num {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+    }
+    .dir-tab.active .dir-num { color: var(--gold-bright); }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+    .st-green { background: var(--emerald-bg); color: var(--emerald); }
+    .st-yellow { background: var(--amber-bg); color: var(--amber); }
+    .st-red { background: var(--crimson-bg); color: var(--crimson); }
+    .dir-tab-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: var(--navy-deep);
+    }
+    .dir-tab.active .dir-tab-title { color: #FFFFFF; }
+    .dir-tab-mini {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+    .dir-tab.active .dir-tab-mini { color: #CBD5E1; }
+
+    .dir-detail-panel {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 26px;
+      box-shadow: var(--shadow-md);
+    }
+    .dir-detail-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .dir-detail-header h3 {
+      font-size: 21px;
+      font-weight: 900;
+      color: var(--navy-deep);
+      margin-bottom: 4px;
+    }
+    .dir-detail-meta {
+      font-size: 13.5px;
+      color: var(--ink-sub);
+    }
+    .detail-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .detail-box {
+      background: var(--bg-page);
+      border-radius: 12px;
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+    }
+    .detail-box h4 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy-deep);
+      margin-bottom: 8px;
+    }
+    .detail-box ul {
+      padding-left: 18px;
+      font-size: 14px;
+      color: var(--ink-main);
+    }
+    .detail-box li { margin-bottom: 6px; }
+
+    /* 四問入庫閘門流程＋互動模擬器 */
+    .gate-flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .gate-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 18px;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s ease;
+    }
+    .gate-card:hover { transform: translateY(-3px); }
+    .gate-step {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--navy-deep);
+      color: var(--gold-bright);
+      font-weight: 900;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .gate-card h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy-deep);
+      margin-bottom: 8px;
+    }
+    .gate-card p {
+      font-size: 13.5px;
+      color: var(--ink-sub);
+      line-height: 1.6;
+    }
+
+    .sim-box {
+      background: linear-gradient(135deg, #0F172A 0%, #1B2B4B 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 26px 24px;
+      box-shadow: var(--shadow-md);
+    }
+    .sim-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #FDE68A;
+      margin-bottom: 6px;
+    }
+    .sim-sub {
+      font-size: 14px;
+      color: #CBD5E1;
+      margin-bottom: 16px;
+    }
+    .sim-btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .sim-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #E2E8F0;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+    .sim-btn:hover { border-color: var(--gold-bright); color: #FFFFFF; }
+    .sim-btn.active {
+      background: var(--gold-bright);
+      color: var(--navy-deep);
+      border-color: transparent;
+      box-shadow: 0 0 0 0 rgba(229, 185, 78, 0.55);
+      animation: pulseRing 2.2s infinite;
+    }
+    .sim-result {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(229, 185, 78, 0.35);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    .sim-quote {
+      font-size: 16px;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 12px;
+    }
+    .sim-verdict-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .sim-cell {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      color: #E2E8F0;
+      line-height: 1.55;
+    }
+    .sim-cell strong {
+      display: block;
+      color: #FDE68A;
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
+    /* 雙體系落地表格 */
+    .table-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+    }
+    th, td {
+      padding: 15px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 14.5px;
+      vertical-align: top;
+    }
+    th {
+      background: var(--bg-soft);
+      color: var(--navy-deep);
+      font-weight: 800;
+      font-size: 13.5px;
+    }
+    tr:last-child td { border-bottom: none; }
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      background: #F1F5F9;
+      color: #0F172A;
+      padding: 2px 6px;
+      border-radius: 6px;
+      word-break: break-all;
+    }
+
+    /* 教練一句話使用卡 */
+    .usage-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .usage-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .usage-say {
+      display: inline-block;
+      background: var(--gold-bg);
+      color: #7C5508;
+      font-weight: 800;
+      font-size: 15px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .usage-card p {
+      font-size: 14px;
+      color: var(--ink-sub);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px 44px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--ink-muted);
+      background: var(--bg-soft);
+    }
+
+    @keyframes ambientFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(18px, -16px) scale(1.07); }
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(229, 185, 78, 0.65); }
+      70% { box-shadow: 0 0 0 9px rgba(229, 185, 78, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(229, 185, 78, 0); }
+    }
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* 手機版響應式最佳化（390px 零溢出） */
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .compare-grid, .compass-wrap, .detail-two-col, .sim-verdict-row, .usage-grid {
+        grid-template-columns: 1fr;
+      }
+      .dir-tabs { grid-template-columns: repeat(2, 1fr); }
+      .gate-flow { grid-template-columns: repeat(2, 1fr); }
+      .verbatim-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .top-nav-inner { padding: 10px 14px; }
+      .series-pill { font-size: 12px; padding: 5px 10px; }
+      .hero { padding: 42px 16px 48px; }
+      main { padding: 34px 16px 64px; }
+      .dir-tabs, .gate-flow, .quad-grid { grid-template-columns: 1fr; }
+      .kpi-card { padding: 16px 14px; }
+      .dir-detail-panel, .sim-box { padding: 18px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <nav class="top-nav" aria-label="賈維斯系列報告導覽">
+    <div class="top-nav-inner">
+      <a class="brand-mark" href="./self-check-v2.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>大樹教練 AI 雲端架構中心</span>
+      </a>
+      <div class="series-links">
+        <a class="series-pill" href="./index.html">① 極簡作戰憲法</a>
+        <a class="series-pill" href="./audit.html">② 300+ 條徹查拆彈</a>
+        <a class="series-pill active" href="./self-check-v2.html">③ 賈維斯自檢 v2.0</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
+    <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-badge">2026-12-25 雲端架構師重構上線・Mac 軍師 × 四機安提雙體系共用</div>
+      <h1>賈維斯自檢系統 <span>v2.0</span></h1>
+      <p class="hero-lead">
+        過去舊版跑了 15 次只盯字數，卻漏掉 12 顆規則互打與死板口語地雷。
+        新版回到《特助心法》三大原典座標，用 <strong>6 大實檢方向</strong> ＋ <strong>新口語指令 4 問入庫閘門</strong>，
+        確保未來您越給越多口語指令，AI 越懂您、越省額度、絕不越用越笨。
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">原典心法一字不差校驗</div>
+          <div class="kpi-num green"><span class="count-num" data-target="21" data-suffix="/21">21/21</span></div>
+          <div class="kpi-sub">11 條核心錨點＋21 守則全數鎖定，雙體系零漂移</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">雙體系零額度實檢方向</div>
+          <div class="kpi-num"><span class="count-num" data-target="6" data-suffix=" 大方向">6 大方向</span></div>
+          <div class="kpi-sub">純 Python 引擎 2 秒跑完 Mac 軍師＋四機安提，0 AI 消耗</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">自檢技能本身先做真減法</div>
+          <div class="kpi-num green"><span class="count-num" data-target="37.5" data-prefix="-" data-suffix="%">-37.5%</span></div>
+          <div class="kpi-sub">技能檔 4,282 → 2,675 字，能力倍增、負擔反而大降</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">安提常駐規則超精瘦體重</div>
+          <div class="kpi-num"><span class="count-num" data-target="5817" data-suffix=" 字">5,817 字</span></div>
+          <div class="kpi-sub">低於 6,500 字警戒線，僅 1 支額度監控 Hook，自檢按需載入</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 第一章：為什麼要重寫 -->
+    <section class="reveal">
+      <div class="sec-head">
+        <div class="sec-kicker">01 / Root Cause Diagnosis</div>
+        <h2 class="sec-title">為什麼舊版跑了 15 次，卻還是漏掉 12 顆地雷？</h2>
+        <p class="sec-desc">問題不在模型變笨，而是舊版自檢系統把「表面物理字數」當成健康指標，忽略了底層語意矛盾與口語指令膨脹。</p>
+      </div>
+      <div class="compare-grid">
+        <div class="compare-box old">
+          <h3>舊版賈維斯自檢（v1.0）四大盲區</h3>
+          <ul class="compare-list">
+            <li><strong>只數字數，沒查語意互打：</strong>只看路徑存不存在、字數多寡，結果「開工直接做」跟「開工不准動手」同台打架完全抓不到。</li>
+            <li><strong>喊減法卻一直在做加法：</strong>每次犯錯就多加一條反射或一支 Hook，膨脹到 46 支 Hook、開局第一輪先吃掉 10.8 萬 token。</li>
+            <li><strong>把口語寫死成無腦開關：</strong>把「你覺得呢／好不好／算了」寫成死板關鍵字，不是盲目爆衝，就是把教練反問當成違規硬鎖。</li>
+            <li><strong>只管 Mac 軍師、沒入庫閘門：</strong>沒納管四機安提，且未來教練每多說一句新指令就被直接硬塞進規則庫，久了必變笨。</li>
+          </ul>
+        </div>
+        <div class="compare-box new">
+          <h3>新版賈維斯自檢（v2.0）四大治本設計</h3>
+          <ul class="compare-list">
+            <li><strong>三大原典羅盤先對齊：</strong>先核對願景使命價值觀、靈魂三問與 21 守則，確認每條規則都服務「讓老闆更省力」。</li>
+            <li><strong>專抓真正傷人的 6 大病灶：</strong>自動掃描死板口語開關、跨檔同主題衝突、Stop 硬擋空轉率、高頻 AI 空轉輪詢與失效文字提醒。</li>
+            <li><strong>新口語指令 4 問入庫閘門：</strong>未來寫任何新規前先跑 <code>--intake</code>，先分層、寫意圖、改舊取代加新，根治越用越笨。</li>
+            <li><strong>Mac 軍師 × 四機安提雙體系合一：</strong>一套 0 額度腳本同時體檢兩邊，安提採「按需技能」平常零負擔，報告一律公開 HTTPS 圖文驗收。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第二章：三大原典座標 -->
+    <section class="reveal">
+      <div class="sec-head">
+        <div class="sec-kicker">02 / Core Soul Coordinates</div>
+        <h2 class="sec-title">三大靈魂原典座標：自檢永遠對準的北極星</h2>
+        <p class="sec-desc">所有規則都是手段，以下三層原典才是最高裁判——凡是違背這三層的複雜機制，不論當初寫得多用心，一律精簡或淘汰。</p>
+      </div>
+      <div class="compass-wrap">
+        <div class="compass-visual">
+          <svg class="compass-svg" viewBox="0 0 300 300" role="img" aria-label="賈維斯三大原典同心圓羅盤圖">
+            <defs>
+              <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.95" />
+                <stop offset="100%" stop-color="#C5962E" stop-opacity="0.2" />
+              </radialGradient>
+            </defs>
+            <circle cx="150" cy="150" r="132" fill="none" stroke="rgba(229,185,78,0.28)" stroke-width="1.5" stroke-dasharray="6 6" class="orbit-spin" />
+            <circle cx="150" cy="150" r="98" fill="rgba(16,185,129,0.08)" stroke="#34D399" stroke-width="1.8" />
+            <circle cx="150" cy="150" r="62" fill="rgba(229,185,78,0.12)" stroke="#E5B94E" stroke-width="2" />
+            <circle cx="150" cy="150" r="28" fill="url(#coreGlow)" />
+            <text x="150" y="147" text-anchor="middle" fill="#0E172A" font-size="11" font-weight="900">最高原則</text>
+            <text x="150" y="161" text-anchor="middle" fill="#0E172A" font-size="10" font-weight="700">三大信念</text>
+            <text x="150" y="102" text-anchor="middle" fill="#FDE68A" font-size="11.5" font-weight="800">靈魂三問：為誰・為何・終極</text>
+            <text x="150" y="67" text-anchor="middle" fill="#6EE7B7" font-size="11.5" font-weight="800">特助 21 守則四大診斷象限</text>
+            <text x="150" y="264" text-anchor="middle" fill="#CBD5E1" font-size="11" font-weight="700">外環：6 大自檢方向 ＋ 4 問入庫閘門</text>
+          </svg>
+          <p class="compass-caption">
+            由內而外校準：內圈原典永不妥協，外圈規則與程式隨時可減法重構，絕不本末倒置。
+          </p>
+        </div>
+
+        <div class="pillars-stack">
+          <div class="pillar-card">
+            <span class="pillar-tag">座標一｜願景・使命・價值觀・終極目標</span>
+            <h3>最高指導原則與三大信念（一字不差鎖定）</h3>
+            <div class="verbatim-grid">
+              <div class="verbatim-chip"><strong>使命</strong>成為最懂老闆的 AI 特助</div>
+              <div class="verbatim-chip"><strong>願景</strong>成為老闆最喜歡的 AI 特助</div>
+              <div class="verbatim-chip"><strong>理念</strong>有效溝通就是無價之寶</div>
+            </div>
+            <div class="verbatim-grid">
+              <div class="verbatim-chip"><strong>信念一・創世主道德標準</strong>真誠（說真話辦真事）、善良（利他）、忍讓（向內找自己原因）</div>
+              <div class="verbatim-chip"><strong>信念二・時間就是生命</strong>善用證明有效的經驗（OPE），不浪費額度與生命重造輪子</div>
+              <div class="verbatim-chip"><strong>信念三・長期有好處的事</strong>經得起歷史與時間檢驗，從現在到未來長期有益</div>
+            </div>
+          </div>
+
+          <div class="pillar-card">
+            <span class="pillar-tag">座標二｜為誰而戰・為何而戰</span>
+            <h3>靈魂三問：系統存在的唯一驗收標準</h3>
+            <div class="verbatim-grid">
+              <div class="verbatim-chip"><strong>為誰而戰</strong>追求高溝通品質的老闆</div>
+              <div class="verbatim-chip"><strong>為何而戰</strong>讓 AI 落地成為生產力</div>
+              <div class="verbatim-chip"><strong>終極任務</strong>老闆動嘴，AI 全自動執行（讓老闆只要說話，就能享受 AI 自動化工作流程）</div>
+            </div>
+          </div>
+
+          <div class="pillar-card">
+            <span class="pillar-tag">座標三｜特助 21 守則（四大實戰診斷象限）</span>
+            <h3>把 21 條守則化為自檢的四把照妖鏡</h3>
+            <div class="quad-grid">
+              <div class="quad-item"><strong>① 懂老闆與溝通力（#01 #10 #13 #14 #18）</strong>記住重點、說 3 歲小孩懂的白話、聽懂比喻背後的線索、提煉 300～500 字、語音怪詞必問不猜。</div>
+              <div class="quad-item"><strong>② 真落地與交付力（#02 #03 #04 #05 #06 #08 #12）</strong>地圖明確、先親眼驗證、修好比道歉重要、留 commit 痕跡、完美交接、可逆即執行、絕不叫老闆搬運。</div>
+              <div class="quad-item"><strong>③ 真判斷與減法力（#07 #09 #15 #16）</strong>不二過、知道為什麼才有判斷力、不懂就誠實說不知道、複雜解法不一定對——簡單才是唯一道理。</div>
+              <div class="quad-item"><strong>④ 活系統與常態警覺（#11 #17 #19 #20 #21）</strong>主動關懷、環境自檢、心跳三省吾身、啟動即最佳狀態、核心理念原文一字不差。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="attribution-note">出處：海餅乾俱樂部 / 大樹教練《特助心法》（原典鎖定，禁止任何 AI 自行詮釋或改寫）</div>
+    </section>
+
+    <!-- 第三章：六大實檢方向 + 今日真實體檢儀表板 -->
+    <section class="reveal">
+      <div class="sec-head">
+        <div class="sec-kicker">03 / Six Audit Dimensions &amp; Live Snapshot</div>
+        <h2 class="sec-title">真正該查的「六大實檢方向」＋今日實跑真實結果</h2>
+        <p class="sec-desc">點選下方任一方向卡片，查看 2026-12-25 16:46 以零額度引擎 <code>jarvis_v2_audit.py</code> 實跑雙體系的真實證據與建議。</p>
+      </div>
+
+      <div class="dir-tabs" role="tablist" aria-label="六大自檢方向切換">
+        <button class="dir-tab active" data-dir="d1" role="tab" aria-selected="true">
+          <div class="dir-tab-top">
+            <span class="dir-num">方向 1</span>
+            <span class="status-badge st-green">🟢 全部通過</span>
+          </div>
+          <div class="dir-tab-title">靈魂與原典對齊</div>
+          <div class="dir-tab-mini">21 守則一字不差・雙體系 0 漂移</div>
+        </button>
+
+        <button class="dir-tab" data-dir="d2" role="tab" aria-selected="false">
+          <div class="dir-tab-top">
+            <span class="dir-num">方向 2</span>
+            <span class="status-badge st-green">🟢 全部通過</span>
+          </div>
+          <div class="dir-tab-title">死板關鍵字掃雷</div>
+          <div class="dir-tab-mini">212 條反射＋腳本 0 無腦開關</div>
+        </button>
+
+        <button class="dir-tab" data-dir="d3" role="tab" aria-selected="false">
+          <div class="dir-tab-top">
+            <span class="dir-num">方向 3</span>
+            <span class="status-badge st-green">🟢 全部通過</span>
+          </div>
+          <div class="dir-tab-title">規則互打與殘黨</div>
+          <div class="dir-tab-mini">開工衝突 0・過時地址 0・過期 0</div>
+        </button>
+
+        <button class="dir-tab" data-dir="d4" role="tab" aria-selected="false">
+          <div class="dir-tab-top">
+            <span class="dir-num">方向 4</span>
+            <span class="status-badge st-red">🔴 1 紅 3 黃</span>
+          </div>
+          <div class="dir-tab-title">內耗與燒額度體檢</div>
+          <div class="dir-tab-mini">歷史硬擋 37.5%・軍師 46 支 Hook</div>
+        </button>
+
+        <button class="dir-tab" data-dir="d5" role="tab" aria-selected="false">
+          <div class="dir-tab-top">
+            <span class="dir-num">方向 5</span>
+            <span class="status-badge st-yellow">🟡 1 黃提醒</span>
+          </div>
+          <div class="dir-tab-title">老闆省力與真交付</div>
+          <div class="dir-tab-mini">揪出 3 條響了仍被糾正的失效提醒</div>
+        </button>
+
+        <button class="dir-tab" data-dir="d6" role="tab" aria-selected="false">
+          <div class="dir-tab-top">
+            <span class="dir-num">方向 6</span>
+            <span class="status-badge st-green">🟢 已上線實測</span>
+          </div>
+          <div class="dir-tab-title">新口語指令入庫閘門</div>
+          <div class="dir-tab-mini">0.1 秒跨系統掃衝突＋防呆口語詞</div>
+        </button>
+      </div>
+
+      <div class="dir-detail-panel" id="dir-detail-panel" aria-live="polite">
+        <!-- 預設顯示方向 1，JS 切換 -->
+      </div>
+    </section>
+
+    <!-- 第四章：新口語指令四問入庫閘門 -->
+    <section class="reveal">
+      <div class="sec-head">
+        <div class="sec-kicker">04 / Future-Proof Intake Gate</div>
+        <h2 class="sec-title">專治「未來指令越來越多」：新口語指令 4 問入庫閘門</h2>
+        <p class="sec-desc">您越用越順，自然會給出更多口語偏好與糾正。從今天起，任何 AI 要把您的話寫成規則前，都必須先過這四道關卡，徹底根絕「越定越多、越用越笨」。</p>
+      </div>
+
+      <div class="gate-flow">
+        <div class="gate-card">
+          <div class="gate-step">1</div>
+          <h3>分層分流</h3>
+          <p><strong>L0 一次性任務</strong>（做完即止，絕不入規則庫）｜<strong>L1 單專案知識</strong>（放專案記憶）｜<strong>L2 長期原則</strong>（進閘門 2～4）｜<strong>L3 最高憲法</strong>（永遠 ≤10 條）。</p>
+        </div>
+        <div class="gate-card">
+          <div class="gate-step">2</div>
+          <h3>寫意圖，禁死開關</h3>
+          <p>記清楚「為什麼對老闆長期有益＋例外情境」（#09 #13），<strong>嚴禁</strong>把「你覺得呢／好不好／算了」等日常口語寫成無腦自動開關。</p>
+        </div>
+        <div class="gate-card">
+          <div class="gate-step">3</div>
+          <h3>改舊優先於加新</h3>
+          <p>寫前必跑 <code>--intake</code> 掃出同主題舊條：有衝突直接覆蓋刪舊、有類似合併縮短，絕不新舊並存打架；常駐檔嚴守「一進一出」。</p>
+        </div>
+        <div class="gate-card">
+          <div class="gate-step">4</div>
+          <h3>最小層掛載＋退役</h3>
+          <p>能寫 0 額度防呆程式或按需 Skill，絕不塞進每場必讀檔；90 天無貢獻或失效率過高的提醒定期自然淘汰。</p>
+        </div>
+      </div>
+
+      <div class="sim-box">
+        <div class="sim-title">互動體驗：未來您隨口說一句話，v2.0 入庫閘門怎麼處理？</div>
+        <div class="sim-sub">點選下方三個真實情境，看看新版系統如何在 3 秒內分辨「做完就好」與「升級規則」：</div>
+        <div class="sim-btns">
+          <button class="sim-btn active" data-sim="s1">情境 A：「這頁標題放大一點、按鈕亮一點」</button>
+          <button class="sim-btn" data-sim="s2">情境 B：「你覺得這樣改好不好？」</button>
+          <button class="sim-btn" data-sim="s3">情境 C：「以後更新品牌頁都要先逐條核對舊事實」</button>
+        </div>
+        <div class="sim-result" id="sim-result" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 第五章：落地檔案與一句話怎麼用 -->
+    <section class="reveal">
+      <div class="sec-head">
+        <div class="sec-kicker">05 / Deployment &amp; Daily Usage</div>
+        <h2 class="sec-title">雙體系落地清單與教練一句話啟動方式</h2>
+        <p class="sec-desc">不只寫成文件，核心引擎、雙體系技能、全隊套件與全域通知已全部推上雲端並留下 commit 紀錄（#05 凡走過必留痕跡）。</p>
+      </div>
+
+      <div class="usage-grid" style="margin-bottom: 24px;">
+        <div class="usage-card">
+          <div class="usage-say">「跑一下賈維斯自檢」</div>
+          <p>無論對 Mac 軍師或安提說這句話，都會立刻用 0 額度引擎跑完 6 大方向、揪出隱藏矛盾與燒額度點，並交給您公開圖文報告。</p>
+        </div>
+        <div class="usage-card">
+          <div class="usage-say">「以後每次都要……」</div>
+          <p>當您下達長期新規偏好時，AI 會自動先跑 <code>--intake</code> 掃衝突、過四問閘門，優先合併舊規、絕不再把新舊規則疊在一起打架。</p>
+        </div>
+        <div class="usage-card">
+          <div class="usage-say">零背景輪詢・純事件觸發</div>
+          <p>嚴守 ESG 與省額度原則：平常完全不背景空轉、不偷跑 AI，安提端僅透過按需 Skill 掛載，需要時一秒出動。</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>落地元件</th>
+              <th>負責範圍</th>
+              <th>雲端位置與留痕（Commit）</th>
+              <th>核心改變</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>雙體系零額度引擎</strong></td>
+              <td>Mac 軍師 ＋ 四機安提</td>
+              <td><code>mac-openclaw-workflows</code><br /><code>scripts/jarvis_v2_audit.py</code>（<code>8082453</code>）</td>
+              <td>純 Python 秒跑 6 大方向＋<code>--intake</code> 入庫掃雷，永遠只讀、零 AI 消耗。</td>
+            </tr>
+            <tr>
+              <td><strong>首輪真實體檢存底</strong></td>
+              <td>雙體系基準紀錄</td>
+              <td><code>mac-openclaw-workflows</code><br /><code>distill/jarvis_v2_audit_report.md</code>（<code>0f37b7f</code>）</td>
+              <td>留存 2026-12-25 16:46 實跑基準數據，供下一次體檢比對進步幅度。</td>
+            </tr>
+            <tr>
+              <td><strong>Mac 軍師自檢技能 v2</strong></td>
+              <td>Claude 桌面版／終端機</td>
+              <td><code>~/.claude/skills/jarvis-self-optimize/SKILL.md</code></td>
+              <td>字數從 4,282 → 2,675 字（瘦身 37.5%），改用公開 HTTPS 交付，不再綁需登入頁。</td>
+            </tr>
+            <tr>
+              <td><strong>安提按需自檢技能</strong></td>
+              <td>四機安提共用套件</td>
+              <td><code>dashu-coach-ai-lessons</code><br /><code>cross-agent/antigravity-kit/skills/jarvis-self-audit/</code>（<code>119cebf</code>）</td>
+              <td>平常零額度負擔，需要體檢或寫新規時按需喚醒。</td>
+            </tr>
+            <tr>
+              <td><strong>安提核心入庫閘門＋全域通知</strong></td>
+              <td>全隊 AI 同步生效</td>
+              <td><code>dashu-coach-ai-lessons</code><br /><code>coach-architect-core.md</code>（<code>35ada7e</code>）＋全域通知（<code>fc84b00</code>）</td>
+              <td>全隊統一遵守四問入庫閘門，寫新規前先掃雷、改舊優先於加新。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>大樹教練 AI 特助雲端架構團隊｜賈維斯自檢系統 v2.0（2026-12-25 定案）</p>
+    <p style="margin-top: 4px;">原典出處：海餅乾俱樂部 / 大樹教練《特助心法》・一字不差校準・所有改動均已完成改前備份與雲端留痕</p>
+  </footer>
+
+  <script>
+    // 1. 頂部閱讀進度條
+    const progressEl = document.getElementById('scroll-progress');
+    function updateProgress() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      progressEl.style.width = pct.toFixed(1) + '%';
+    }
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+
+    // 2. 進場升起顯影（對視口下方區塊優雅動效，絕不讓畫面留白）
+    const reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      reveals.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top > window.innerHeight * 0.92) {
+          el.classList.add('will-animate');
+        }
+      });
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      reveals.forEach(el => {
+        if (el.classList.contains('will-animate')) io.observe(el);
+      });
+    }
+
+    // 3. KPI 數字跳動（HTML 預設即最終值，載入時流暢計數跳動）
+    function animateCounters() {
+      document.querySelectorAll('.count-num').forEach(el => {
+        const target = parseFloat(el.dataset.target);
+        const prefix = el.dataset.prefix || '';
+        const suffix = el.dataset.suffix || '';
+        const isFloat = String(el.dataset.target).includes('.');
+        const duration = 950;
+        const startTime = performance.now();
+
+        function tick(now) {
+          const p = Math.min(1, (now - startTime) / duration);
+          const eased = 1 - Math.pow(1 - p, 3);
+          const cur = target * eased;
+          const formatted = isFloat
+            ? cur.toFixed(1)
+            : Math.round(cur).toLocaleString('en-US');
+          el.textContent = prefix + formatted + suffix;
+          if (p < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+    }
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setTimeout(animateCounters, 180);
+    }
+
+    // 4. 六大方向互動診斷資料
+    const dirData = {
+      d1: {
+        title: '方向 1｜靈魂與原典對齊（Soul & Verbatim Integrity）',
+        badge: '<span class="status-badge st-green">🟢 全部通過（0 紅 0 黃）</span>',
+        meta: '對應原典：最高指導原則・三大信念・靈魂三問・守則 #19 #21',
+        what: [
+          '核對《特助心法.md》11 條核心錨點與 21 條守則原文是否一字不差。',
+          '比對 Mac 軍師全域 <code>~/.claude/CLAUDE.md</code> 的自動鏡像是否與原典一致。',
+          '比對四機安提 <code>~/.gemini/config/rules/</code> 與雲端 <code>antigravity-kit</code> 是否有版本漂移。'
+        ],
+        live: [
+          '《特助心法.md》核心錨點 <strong>11 / 11</strong> 完整、21 守則 <strong>21 / 21</strong> 一字未動。',
+          '全域 <code>CLAUDE.md</code> 鏡像校驗：<strong>一致通過</strong>。',
+          '安提核心規則 <strong>5 份全數同步</strong>（漂移數：0），四台電腦規格完全對齊。'
+        ]
+      },
+      d2: {
+        title: '方向 2｜死板關鍵字掃雷（Dumb-Trigger Detector）',
+        badge: '<span class="status-badge st-green">🟢 全部通過（0 顆無腦開關）</span>',
+        meta: '對應原典：使命「最懂老闆」・守則 #09 判斷力・#13 客戶線索・#16 簡單',
+        what: [
+          '掃描 212 條 <code>反射索引.json</code> 與 <code>pre_task_hook.sh</code>，揪出把「你覺得呢／好不好／可以嗎／算了／檢查一下」硬綁成無腦自動開關的規則。',
+          '檢查是否出現 <code>.*</code> 等每句都觸發的萬用正則，避免無意義灌水。',
+          '確認口語問句都走「問句智慧評估律」二選一分流（有道理就做／有漏洞先提醒）。'
+        ],
+        live: [
+          '已掃描 212 條反射（其中 Prompt 級 93 條）：<strong>0 顆死板無腦開關</strong>、<strong>0 條萬用正則</strong>。',
+          '<code>pre_task_hook.sh</code> 口語提醒區塊已確認導入「問句智慧評估律」分流，不再無腦爆衝。',
+          '未來只要任何 AI 偷加死板口語關鍵字，下次自檢 2 秒內即亮紅燈攔截。'
+        ]
+      },
+      d3: {
+        title: '方向 3｜規則互打與殘黨掃描（Conflict & Zombie Scanner）',
+        badge: '<span class="status-badge st-green">🟢 全部通過（0 衝突 0 殘黨）</span>',
+        meta: '對應原典：守則 #02 明確就是力量・#06 完美交接・#07 不二過',
+        what: [
+          '跨 Mac 軍師與安提規則按 8 大高碰撞主題（開工、問句、HTML 交付、信箱、特效、品牌頁、額度、自檢）並排檢查。',
+          '掃描過時網址（如舊版需登入的 <code>claude.ai/artifact</code>）、過時信箱與禁用的全碟掃描指令。',
+          '揪出已過期的「觀察期」或一次性專案臨時反射。'
+        ],
+        live: [
+          '開工殘黨衝突：<strong>0 筆</strong>（四檔口徑已統一為「讀完列出問先做哪件」）。',
+          '過時網址／過時信箱殘留：<strong>0 筆</strong>；過期觀察期臨時規則：<strong>0 筆</strong>。',
+          '已自動建檔 8 大主題跨檔分佈清單，供未來「改舊取代加新」精準定位。'
+        ]
+      },
+      d4: {
+        title: '方向 4｜內耗與燒額度體檢（Friction & Token Burn Audit）',
+        badge: '<span class="status-badge st-red">🔴 1 紅 3 黃（真病灶已現形）</span>',
+        meta: '對應原典：三大信念二「時間就是生命」・信念三「長期有益」・#16 簡單',
+        what: [
+          '實測真實對話紀錄的「開局第一輪 token 中位數」與「收尾 Stop 硬擋率」（>25% 亮紅、>15% 亮黃）。',
+          '盤點 Mac 軍師與安提掛載 Hook 總數與每場常駐字數，檢查是否喊減法卻變肥。',
+          '掃描本機 <code>LaunchAgents</code> 是否存在每 ≤5 分鐘偷跑 AI CLI 的空轉輪詢。'
+        ],
+        live: [
+          '🔴 <strong>近 8 場歷史對話收尾硬擋率 37.5%（6/16 句）</strong>：多數發生在今天拆除 A3 亮燈紅牌之前，新對話累積後將顯著下降。',
+          '🟡 <strong>Mac 軍師掛載 46 支 Hook</strong>（UserPromptSubmit 16 支）與開局中位 <strong>108,762 token</strong>：列入下一波合併瘦身目標（≤35 支）。',
+          '🟢 <strong>高頻 AI 空轉輪詢：0 支</strong>；<strong>安提體系超精瘦</strong>（常駐 5,817 字、僅 1 支額度監控 Hook）。'
+        ]
+      },
+      d5: {
+        title: '方向 5｜老闆省力與真實交付（Boss-End Reality Check）',
+        badge: '<span class="status-badge st-yellow">🟡 1 黃提醒（3 條失效文字提醒）</span>',
+        meta: '對應原典：靈魂三問「老闆動嘴、AI 全自動」・#03 自我驗證・#04 解決問題・#12 不當搬運工',
+        what: [
+          '不只看規則寫得多好，而是查「提醒響了 30 分鐘內，教練是不是還是親口糾正？」——這叫無效雜訊。',
+          '串接《試金石案例庫》最新 5 案與每週成績單，抓出反覆出現的真正痛點。',
+          '確認所有交付均落實「教練那端親眼看到結果」與公開 HTML 雙端驗收。'
+        ],
+        live: [
+          '🟡 揪出 3 條「響了仍常被糾正」的提醒：<code>R-VERIFY-BEFORE-ANSWER</code>（38/502）、<code>R-ERROR-IS-NOT-NOT-FOUND</code>（13/271）、<code>R-SEARCH-HISTORY-FIRST</code>（9/46，失效率 19.6%）。',
+          '啟示：光靠文字提醒管不住這三類失誤，後續優化應改由工具前查證流程取代長篇說教。',
+          '近 5 案痛點聚焦：回答放大範圍、開工自作主張、品牌頁漏核舊事實——今日皆已建立對症機制。'
+        ]
+      },
+      d6: {
+        title: '方向 6｜新口語指令入庫閘門（4-Gate Intake Scanner）',
+        badge: '<span class="status-badge st-green">🟢 已實裝並通過實測</span>',
+        meta: '對應原典：#01 在乎・#07 不二過・#09 判斷力・#14 提煉・#16 簡單',
+        what: [
+          '任何 AI 準備把教練新講的一句話變成長期規則前，先跑 <code>jarvis_v2_audit.py --intake "&lt;主題&gt;"</code>。',
+          '0.1 秒內跨 Mac 軍師與安提規則庫撈出所有同主題舊條目，強迫「先改舊、再合併、最後才新增」。',
+          '自動偵測日常口語詞陷阱，並即時顯示雙體系常駐字數預算。'
+        ],
+        live: [
+          '今日實測輸入：「以後教練說好不好或更新品牌頁的時候要怎麼做」。',
+          '引擎 0.1 秒精準觸發 <strong>閘門 2 警訊（偵測到口語「好不好」）</strong>，禁止寫成死開關。',
+          '同時跨系統撈出 <strong>7 筆高度相關既有規則</strong>（涵蓋全域 CLAUDE、執行細則、安提核心規則與反射索引），徹底杜絕新舊並存打架。'
+        ]
+      }
+    };
+
+    const panel = document.getElementById('dir-detail-panel');
+    function renderDir(key) {
+      const d = dirData[key];
+      panel.innerHTML = `
+        <div class="dir-detail-header">
+          <div>
+            <h3>${d.title}</h3>
+            <div class="dir-detail-meta">${d.meta}</div>
+          </div>
+          <div>${d.badge}</div>
+        </div>
+        <div class="detail-two-col">
+          <div class="detail-box">
+            <h4>這個方向真正查什麼？</h4>
+            <ul>${d.what.map(x => `<li>${x}</li>`).join('')}</ul>
+          </div>
+          <div class="detail-box">
+            <h4>2026-12-25 16:46 實跑真實數據</h4>
+            <ul>${d.live.map(x => `<li>${x}</li>`).join('')}</ul>
+          </div>
+        </div>
+      `;
+    }
+    document.querySelectorAll('.dir-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.dir-tab').forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        renderDir(btn.dataset.dir);
+      });
+    });
+    renderDir('d1');
+
+    // 5. 四問入庫閘門互動模擬器
+    const simData = {
+      s1: {
+        quote: '教練說：「這頁的字放大一點，按鈕顏色再亮一點。」',
+        level: 'L0 一次性任務指示',
+        gate: '閘門 1 直接分流放行：當場改完並截圖驗收即可，完全不寫入任何全域規則或反射檔。',
+        effect: '規則庫增重 0 字！系統不會為了單一網頁配色記住一堆過期雜訊。'
+      },
+      s2: {
+        quote: '教練問：「你覺得這樣改好不好？」',
+        level: '日常問句（觸發閘門 2 防呆）',
+        gate: '嚴禁把「好不好」寫成自動執行開關！直接套用「問句智慧評估律」：沒漏洞可逆就說理由並做完；有漏洞或更省額度做法就先停手坦誠指出。',
+        effect: '保有特助最高判斷力，絕不變笨機器人。'
+      },
+      s3: {
+        quote: '教練說：「以後更新品牌頁都要先逐條核對本人最新資料跟頁面舊事實！」',
+        level: 'L2 跨任務長期原則',
+        gate: '先跑 --intake 掃出「品牌頁」既有規則，直接把新要求合併進原有品牌頁規範（改舊不加新）＋發全域通知同步全隊。',
+        effect: '全隊一次學會不二過，而且沒有新舊規則互相打架！'
+      }
+    };
+    const simResult = document.getElementById('sim-result');
+    function renderSim(key) {
+      const s = simData[key];
+      simResult.innerHTML = `
+        <div class="sim-quote">${s.quote}</div>
+        <div class="sim-verdict-row">
+          <div class="sim-cell"><strong>① 分層判定</strong>${s.level}</div>
+          <div class="sim-cell"><strong>② 閘門處置方式</strong>${s.gate}</div>
+          <div class="sim-cell"><strong>③ 長期好處</strong>${s.effect}</div>
+        </div>
+      `;
+    }
+    document.querySelectorAll('.sim-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.sim-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderSim(btn.dataset.sim);
+      });
+    });
+    renderSim('s1');
+  </script>
+</body>
+</html>
